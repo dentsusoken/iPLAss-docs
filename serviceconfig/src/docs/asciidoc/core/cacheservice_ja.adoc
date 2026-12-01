@@ -345,13 +345,14 @@ classにorg.iplass.mtp.impl.metadata.MetaDataSyncServerCacheListenerを指定し
 
 [[CacheService_metadata_tuning]]
 ===== メタデータキャッシュ（metadata / metadataList）の有効期限
-標準設定では、`metadata` および `metadataList` の `timeToLive` に `43200000`（12時間）が設定されています。
+デフォルト設定では、`metadata` および `metadataList` の `timeToLive` に `43200000`（12時間）が指定されています。 +
+そのため、有効期限切れの直後はメタデータの再読み込みにより初回アクセスが遅くなることがあります。
 
-以下の条件をすべて満たす場合は、`timeToLive` を `-1`（無期限）に設定することで、有効期限切れ後の再読み込みによる初回アクセス遅延を回避できます。
+次の条件をどちらも満たす環境では、`timeToLive` を `-1`（無期限）に変更することで、有効期限切れに伴う初回アクセスの遅延を防げます。
 
-* マルチテナント運用を行わないこと +
-`metadata` の `store` は `size` が未指定（無制限）のため、`-1` にすると全テナント分のメタデータが解放されず、メモリ使用量が増え続けます。
-* ネットワークトラブル時（クラスタ通知失敗）の影響度合いが僅少と見積もれること +
-クラスタ通知に失敗したサーバーでは、再起動するまで古いメタデータが使われ続けます（APサーバーが1台構成の場合は該当しません）。
+* **マルチテナント運用を行っていないこと** +
+`metadata` の `store` は `size` が未指定（無制限）であるため、`-1` にすると全テナント分のメタデータがキャッシュから解放されず、メモリ使用量が増加し続けます。
+* **クラスタ間の通知失敗による影響を許容できること（またはAPサーバー1台構成であること）** +
+ネットワーク障害などでクラスタ通知に失敗した場合、`-1` の設定では自動リフレッシュが行われず、再起動するまで古いメタデータが使われ続けます。
 
-NOTE: `-1` に設定しても、サーバーの再起動直後はキャッシュが空のため初回アクセスが遅くなります。これを避けるには、<<../developerguide/performance/index.adoc#application_warmup, アプリケーション暖気>>（<<WarmupService, WarmupService>> / <<MetaDataWarmupTask, MetaDataWarmupTask>>）を併用してください。
+NOTE: `-1` に設定しても、APサーバーの再起動直後はキャッシュが空になるため初回アクセスが遅くなります。再起動後の遅延も抑えたい場合は、<<../developerguide/performance/index.adoc#application_warmup, アプリケーション暖気>>（<<WarmupService, WarmupService>> / <<MetaDataWarmupTask, MetaDataWarmupTask>>）を併用してください。
