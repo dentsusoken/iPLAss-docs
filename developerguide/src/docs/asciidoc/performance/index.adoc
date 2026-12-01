@@ -156,7 +156,7 @@ Service-Config 設定の詳細については、<<../../serviceconfig/index.adoc
 
 * <<../../serviceconfig/index.adoc#HttpClientConfig_pn, HttpClientConfig>>のhttpコネクションのプールの最大数、ドメイン単位のhttpコネクションの最大数 +
 ※ HttpClientConfigの設定は、複数箇所に設定されているので、各箇所の設定の見直しを行ってください。
-* <<../../serviceconfig/index.adoc#CacheService, CacheService>>に設定されているauthBuiltin、metadataのキャッシュの有効期限
+* <<../../serviceconfig/index.adoc#CacheService, CacheService>>に設定されているauthBuiltin、<<../../serviceconfig/index.adoc#CacheService_metadata_tuning, metadataのキャッシュの有効期限>>（metadataはデフォルト12時間）
 * <<../../serviceconfig/index.adoc#RdbQueueService, RdbQueueService WorkerConfig>>のキューを並列で処理するワーカーの数、キューに割り当てるワーカーの数
 * <<../../serviceconfig/index.adoc#ODataService, ODataService>>に設定されているODataのQuery操作時のデフォルトのページングサイズ
 * <<../../serviceconfig/index.adoc#MailService, MailService>>のSendGridMailServiceImplの設定にて、checkBounce（バウンスリスト、ブロックリストチェック）の有効/無効 +
