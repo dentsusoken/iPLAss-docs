@@ -351,9 +351,11 @@ It will Synchronize metadata. There is no configurable items.
 ===== Metadata Cache (metadata / metadataList) Expiration
 In the default configuration, `timeToLive` for `metadata` and `metadataList` is set to `43200000` (12 hours).
 
-If all of the following conditions are met, setting `timeToLive` to `-1` (infinite) avoids slow initial access after cache expiration:
+If all of the following conditions are met, setting `timeToLive` to `-1` (infinite) avoids initial access delays caused by reloading after cache expiration:
 
-* Multi-tenant operation is not used
-* The impact of network trouble (cluster notification failure) is estimated to be negligible
+* Multi-tenant operation is not used +
+Because `size` is not specified on the `metadata` `store` (unlimited by default), setting `timeToLive` to `-1` prevents metadata for all tenants from being evicted and causes memory usage to grow continuously.
+* The impact of network trouble (cluster notification failure) is estimated to be negligible +
+On a server where cluster notification fails, stale metadata continues to be used until the server is restarted (this condition does not apply in a single-AP-server configuration).
 
-NOTE: After a server restart, use this in combination with <<../developerguide/performance/index.adoc#application_warmup, Application Warmup>> (<<WarmupService, WarmupService>> / <<MetaDataWarmupTask, MetaDataWarmupTask>>).
+NOTE: Even when set to `-1`, the cache is empty immediately after a server restart, making initial access slow. To avoid this, use <<../developerguide/performance/index.adoc#application_warmup, Application Warmup>> (<<WarmupService, WarmupService>> / <<MetaDataWarmupTask, MetaDataWarmupTask>>) in combination.
