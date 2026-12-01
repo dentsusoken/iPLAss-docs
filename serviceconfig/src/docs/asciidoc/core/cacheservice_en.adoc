@@ -355,8 +355,8 @@ As a result, initial access immediately after cache expiration may become slow d
 If your environment meets both of the following conditions, setting `timeToLive` to `-1` (infinite) prevents initial access delays caused by cache expiration:
 
 * **Single-tenant operation (not multi-tenant)** +
-Because `size` is not specified on the `metadata` `store` (unlimited), setting `timeToLive` to `-1` prevents tenant metadata from being evicted and causes memory usage to grow continuously.
+Because `size` is not specified on the `metadata` and `metadataList` stores (unlimited), setting `timeToLive` to `-1` prevents tenant metadata from being evicted and causes memory usage to grow continuously.
 * **Impact of cluster notification failure is acceptable (or single-AP-server configuration)** +
-If cluster notification fails due to a network issue, stale metadata continues to be used until the server is restarted when `timeToLive` is `-1`.
+When `timeToLive` is `-1`, if cluster notification fails due to a network issue, the cache is not refreshed automatically and stale metadata continues to be used until the server is restarted.
 
 NOTE: Even when set to `-1`, the cache is empty immediately after an AP server restart, making initial access slow. To prevent delays after a restart as well, use <<../developerguide/performance/index.adoc#application_warmup, Application Warmup>> (<<WarmupService, WarmupService>> / <<MetaDataWarmupTask, MetaDataWarmupTask>>) together.
