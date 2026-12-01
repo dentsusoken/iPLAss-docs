@@ -342,3 +342,14 @@ classにorg.iplass.mtp.impl.metadata.MetaDataSyncServerCacheListenerを指定し
 	</property>
 </service>
 ----
+
+[[CacheService_metadata_tuning]]
+===== メタデータキャッシュ（metadata / metadataList）の有効期限
+標準設定では、`metadata` および `metadataList` の `timeToLive` に `43200000`（12時間）が設定されています。
+
+以下の条件をすべて満たす場合は、`timeToLive` を `-1`（無期限）に設定することで、キャッシュアウト後の初回アクセスが重くなる状態を回避できます。
+
+* マルチテナント運用を行わない場合
+* ネットワークトラブル時（クラスタ通知失敗）の影響度合いが僅少と見積もれる場合
+
+NOTE: サーバーの再起動後に関しては、<<../developerguide/performance/index.adoc#application_warmup, アプリケーション暖気>>（<<WarmupService, WarmupService>> / <<MetaDataWarmupTask, MetaDataWarmupTask>>）と組み合わせて利用してください。

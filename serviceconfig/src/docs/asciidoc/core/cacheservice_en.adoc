@@ -346,3 +346,14 @@ It will Synchronize metadata. There is no configurable items.
 	</property>
 </service>
 ----
+
+[[CacheService_metadata_tuning]]
+===== Metadata Cache (metadata / metadataList) Expiration
+In the default configuration, `timeToLive` for `metadata` and `metadataList` is set to `43200000` (12 hours).
+
+If all of the following conditions are met, setting `timeToLive` to `-1` (infinite) avoids slow initial access after cache expiration:
+
+* Multi-tenant operation is not used
+* The impact of network trouble (cluster notification failure) is estimated to be negligible
+
+NOTE: After a server restart, use this in combination with <<../developerguide/performance/index.adoc#application_warmup, Application Warmup>> (<<WarmupService, WarmupService>> / <<MetaDataWarmupTask, MetaDataWarmupTask>>).
