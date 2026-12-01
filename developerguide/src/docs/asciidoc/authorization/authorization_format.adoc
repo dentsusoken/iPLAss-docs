@@ -83,6 +83,20 @@ groups.oid in (${toIn(toGroupOid(['G01','G02']))})
 GroovyScript形式の場合は `user.プロパティ名` で取得可能です。
 PreparedQueryの場合は `${user.プロパティ名}` と変数を `${}` で囲う必要があります。
 
+[NOTE]
+====
+未ログイン状態では `AnonymousUserContext` が使用されるため、Groovy のバインド変数 `user` から Userエンティティの情報を取得できません（ダミーデータまたは `null` が返されます）。 +
+`NullPointerException` を防ぐため、`?.` や `?[]` を使用してください。
+
+[source,groovy]
+----
+// セーフナビゲーション演算子
+user.プロパティ名?.func()
+// セーフインデックス演算子
+user?['プロパティ名']?.func()
+----
+====
+
 ユーザーEntityに設定済のプロパティ以外にも取得可能な情報は以下になります。
 
 [cols="1,3a", options="header"]
