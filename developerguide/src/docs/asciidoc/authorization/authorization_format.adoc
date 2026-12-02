@@ -85,16 +85,20 @@ PreparedQueryの場合は `${user.プロパティ名}` と変数を `${}` で囲
 
 [NOTE]
 ====
-未ログイン状態では `AnonymousUserContext` が使用されるため、Groovy のバインド変数 `user` から Userエンティティの情報を取得できません（ダミーデータまたは `null` が返されます）。 +
-`NullPointerException` を防ぐため、`?.` や `?[]` を使用してください。
+未ログイン状態（anonymousユーザー）では、ユーザーEntityのプロパティ（`accountId`、`name` など）や `groupCode`、`groupOid` 系は `null` を返します。 +
+`user.anonymous` で未ログインかどうかを判定し、分岐させてください。
 
 [source,groovy]
 ----
-// セーフナビゲーション演算子
-user.プロパティ名?.func()
-// セーフインデックス演算子
-user?['プロパティ名']?.func()
+if (user.anonymous) {
+    // 未ログイン時の条件
+} else {
+    // ログイン時の条件（user.プロパティ名 を利用）
+}
 ----
+
+分岐させずにプロパティを参照する場合は、`NullPointerException` を防ぐためにセーフナビゲーション演算子（`user.プロパティ名?.func()`）を使用してください。 +
+PreparedQuery形式の場合も同様に、未ログイン時は `${user.プロパティ名}` に `null` が展開されるため、`user.anonymous` での分岐や `null` を考慮した条件を記述してください。
 ====
 
 ユーザーEntityに設定済のプロパティ以外にも取得可能な情報は以下になります。
