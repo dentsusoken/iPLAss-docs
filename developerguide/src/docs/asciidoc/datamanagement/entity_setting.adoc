@@ -558,7 +558,8 @@ AdminConsoleの `Create Java Class` を実行することで、
 
 NOTE: MappingするJavaクラスは、クラスパス上に配置する必要があります。
 
-WARNING: 標準提供のEntity（<<ref_entity_standard, 一覧>>）のうち、標準でMapping Classが設定されていないもの（例：`mtp.auth.Role`）には、プロジェクト側でMapping Classを設定しないでください。Admin ConsoleはGWT-RPCでデータを送受信するため、設定するとシリアライズエラー（`SerializationException`）となり、PermissionExplorerなどの機能が利用できなくなります。
+WARNING: AdminConsoleのPermissionExplorerでは、ロールとロール条件（`mtp.auth.Role`、`mtp.auth.RoleCondition`）、各権限（`mtp.auth.ActionPermission`、`mtp.auth.EntityPermission`、`mtp.auth.WebApiPermission`、EEでは `mtp.auth.CubePermission`、`mtp.auth.WorkflowPermission`、`mtp.auth.UserTaskPermission`）の検索・ロード結果を `GenericEntity` に変換せずにGWT-RPCで返します。
+これらのEntityには標準でMapping Classが設定されていません。プロジェクト側でMapping Classを設定すると、取得した独自クラスのインスタンスがシリアライズできず、`SerializationException` により該当するロールや権限の表示・編集ができなくなるおそれがあるため、設定しないでください。
 
 [[ref_entity_event_listener]]
 ==== EventListener
@@ -958,7 +959,6 @@ Entityデータ自体に対する多言語設定が行えます。多言語設�
 詳細については、 <<../i18n/index.adoc#data_localize, データの多言語化>>を参照してください。
 
 
-[[ref_entity_standard]]
 === 標準提供のEntity
 
 標準で提供されるEntityについて説明します。
