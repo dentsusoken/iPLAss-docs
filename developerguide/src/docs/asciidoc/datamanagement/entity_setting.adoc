@@ -558,8 +558,9 @@ AdminConsoleの `Create Java Class` を実行することで、
 
 NOTE: MappingするJavaクラスは、クラスパス上に配置する必要があります。
 
-WARNING: AdminConsoleのPermissionExplorerでは、ロールとロール条件（`mtp.auth.Role`、`mtp.auth.RoleCondition`）、各権限（`mtp.auth.ActionPermission`、`mtp.auth.EntityPermission`、`mtp.auth.WebApiPermission`、EEでは `mtp.auth.CubePermission`、`mtp.auth.WorkflowPermission`、`mtp.auth.UserTaskPermission`）の検索・ロード結果を `GenericEntity` に変換せずにGWT-RPCで返します。
-これらのEntityには標準でMapping Classが設定されていません。プロジェクト側でMapping Classを設定すると、取得した独自クラスのインスタンスがシリアライズできず、`SerializationException` により該当するロールや権限の表示・編集ができなくなるおそれがあるため、設定しないでください。
+WARNING: AdminConsoleのPermissionExplorerで使用する以下のEntityには、プロジェクト側でMapping Classを設定しないでください。
+ロールとロール条件（`mtp.auth.Role`、`mtp.auth.RoleCondition`）、各権限（`mtp.auth.ActionPermission`、`mtp.auth.EntityPermission`、`mtp.auth.WebApiPermission`、EEでは `mtp.auth.CubePermission`、`mtp.auth.WorkflowPermission`、`mtp.auth.UserTaskPermission`）が対象です。
+これらのEntityにMapping Classを設定すると、`SerializationException` が発生し、該当するロールや権限の表示・編集ができなくなるおそれがあります。
 
 [[ref_entity_event_listener]]
 ==== EventListener
