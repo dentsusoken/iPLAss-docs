@@ -26,7 +26,6 @@ MessageServiceを設定します。
 .ResourceBundleConfig
 classはorg.iplass.mtp.impl.message.ResourceBundleConfigを指定します。
 
-標準でorg.iplass.mtp.impl.query.QuerySyntaxRegisterを提供しています。
 以下の項目を設定可能です。
 [cols="1,1,3", options="header"]
 |===
