@@ -58,13 +58,11 @@ classはorg.iplass.mtp.impl.message.ResourceBundleConfigを指定します。
 ----
 
 [[MessageService_mtp_message]]
-===== `mtp.message` によるメッセージの上書き
+==== `mtp.message` によるメッセージの上書き
 デフォルト設定では、iPLAss 標準のメッセージリソースバンドルに対して `mtp.message` が有効になっていません。 +
-そのため、標準項目名や標準メッセージを管理画面の Message定義で上書きしたい場合は、`mtp-service-config.xml` の `MessageService` 設定で対象バンドルに `mtp.message` を指定する必要があります。
+そのため、標準項目名や標準メッセージを AdminConsole の Message定義で上書きしたい場合は、`mtp-service-config.xml` の `MessageService` 設定で対象バンドルに `mtp.message` を指定する必要があります。
 
 .`properties` ファイルとの優先順位
-`formats` は記述した順に優先して参照されます。
-
 * **`mtp.message` を `java.properties` より前に指定した場合** +
 Message定義が `.properties` ファイルより優先されます。後ろに指定したフォーマットはフォールバック先として扱われるため、Message定義には上書きしたいキーだけを登録すれば、未登録のキーは自動的に `.properties` ファイルから取得されます。
 * **`java.properties` を `mtp.message` より前に指定した場合** +
@@ -72,6 +70,7 @@ Message定義が `.properties` ファイルより優先されます。後ろに�
 
 .標準メッセージを上書きする設定例
 `resourceBundle` は上から最初に一致した設定が適用されます。 +
+`mtp-service-config.xml` に `resourceBundle` を定義すると標準設定は置き換えられるため、標準設定も含めてすべて記述してください（<<Property, property要素のadditional属性>>で `true` を指定すると末尾に追加され、既存の標準設定に先に一致するため上書きされません）。 +
 特定の標準バンドル（例：`mtp-gem-messages`）のみを上書き対象にする場合は、次のように既存の標準設定より前に定義してください。
 
 [source,xml]
@@ -103,4 +102,4 @@ Message定義が `.properties` ファイルより優先されます。後ろに�
 </service>
 ----
 
-設定後、管理画面の Message定義でバンドル名と同名（例：`mtp-gem-messages`）のカテゴリを作成し、上書きしたいメッセージIDと文言を登録してください。
+設定後、AdminConsole の Message定義でバンドル名と同名（例：`mtp-gem-messages`）のカテゴリを作成し、上書きしたいメッセージIDと文言を登録してください。

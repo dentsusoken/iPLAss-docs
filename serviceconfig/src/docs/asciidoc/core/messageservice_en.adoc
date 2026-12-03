@@ -58,13 +58,11 @@ The following items can be configured.
 ----
 
 [[MessageService_mtp_message]]
-===== Overriding Messages Using `mtp.message`
+==== Overriding Messages Using `mtp.message`
 By default, `mtp.message` is not enabled for standard iPLAss message resource bundles. +
 Therefore, to override standard item names or standard messages using Message definitions in AdminConsole, you need to specify `mtp.message` for the target bundle in the `MessageService` configuration in `mtp-service-config.xml`.
 
 .Priority with `.properties` Files
-`formats` are referenced in the order they are specified.
-
 * **When `mtp.message` is specified before `java.properties`** +
 Message definitions take precedence over `.properties` files. Formats listed after `mtp.message` act as fallbacks, so you only need to register the keys you want to override in the Message definition; unregistered keys are automatically loaded from the `.properties` files.
 * **When `java.properties` is specified before `mtp.message`** +
@@ -72,6 +70,7 @@ Message definitions take precedence over `.properties` files. Formats listed aft
 
 .Configuration Example for Overriding Standard Messages
 `resourceBundle` entries are evaluated from top to bottom, and the first matching entry is applied. +
+Defining `resourceBundle` in `mtp-service-config.xml` replaces the default settings, so be sure to include the default settings as well (specifying `true` for the <<Property, additional attribute of the property element>> appends to the end, which matches the existing default settings first and will not override them). +
 To target only a specific standard bundle (for example, `mtp-gem-messages`), define it before the existing standard settings as shown below.
 
 [source,xml]
