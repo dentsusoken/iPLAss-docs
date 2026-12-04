@@ -118,7 +118,9 @@ image::images/savedlist_menu.png[]
 
 image::images/savedlist_view.png[]
 
-標準動作を変更したい場合、ActionMenuItemをコピーし、下記パラメータを指定する必要があります。
+Menu定義に紐づくTopView定義に「SavedList」Partsが定義されている場合はその設定が適用されます。
+設定を変更する場合はActionMenuItemをコピーし、下記のパラメータを指定してください。
+「SavedList」PartsとActionMenuItemのいずれにも設定がない場合は、下記パラメータのデフォルト値が適用されます。
 
 [cols="1,3", options="header"]
 |===
