@@ -293,6 +293,36 @@ $sl{ ... }:出力する文字はEQLにおけるLIKE文のワイルドカード�
 各メタデータに定義するGroovyTemplateにおいて、暗黙変数（バインド変数）があり、それらは変数宣言せずとも利用可能です。 +
 バインドされている値については、各メタデータの説明、AdminConsoleのnoteを参照ください。
 
+GroovyTemplate 共通で利用可能な変数は以下の通りです。
+
+.GroovyTemplate 共通で利用可能な変数
+[cols="1,2,3a",options="header"]
+|===
+|変数
+|型
+|説明
+
+|out
+|java.io.Writer
+|テンプレート実行結果を出力するための Writer インスタンス。
+
+|em
+|EntityManager
+|エンティティマネージャー。
+
+|edm
+|EntityDefinitionManager
+|エンティティ定義マネージャー。
+
+|auth
+|AuthContext
+|認証コンテキスト。認証・認可に関する情報を取得できます。
+
+|rc
+|RuntimeContext
+|言語や日時など、実行時点で決定する情報を取得します。
+|===
+
 == GroovyTemplateの関数
 GroovyTemplateにおいて、記述を簡便化するための関数を定義しています。
 Scriptlet、Expressionにて利用可能です。
