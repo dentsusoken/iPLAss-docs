@@ -69,7 +69,8 @@ Message定義が `.properties` ファイルより優先されます。後ろに�
 
 .標準メッセージを上書きする設定例
 `resourceBundle` は上から最初に一致した設定が適用されます。 +
-`mtp-service-config.xml` に `resourceBundle` を定義すると標準設定は置き換えられるため、標準設定も含めてすべて記述してください（<<Property, property要素のadditional属性>>で `true` を指定すると末尾に追加され、既存の標準設定に先に一致するため上書きされません）。 +
+`mtp-service-config.xml` に `resourceBundle` を定義すると標準設定は置き換えられるため、標準設定も含めてすべて記述してください。 +
+<<Property, property要素のadditional属性>>で `true` を指定した場合は末尾に追加されるため、既存の標準設定に先に一致し、上書きされません。 +
 特定の標準バンドル（例：`mtp-gem-messages`）のみを上書き対象にする場合は、次のように既存の標準設定より前に定義してください。
 
 [source,xml]
