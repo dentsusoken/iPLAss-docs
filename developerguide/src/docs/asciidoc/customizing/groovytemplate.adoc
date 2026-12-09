@@ -318,9 +318,9 @@ GroovyTemplate 共通で利用可能な変数は以下の通りです。
 |AuthContext
 |認証コンテキスト。認証・認可に関する情報を取得できます。
 
-|rc
-|RuntimeContext
-|言語や日時など、実行時点で決定する情報を取得します。
+|eci
+|ExecuteContextInfo
+|言語や日時など、現在の実行コンテキストの情報を参照します。
 |===
 
 == GroovyTemplateの関数
