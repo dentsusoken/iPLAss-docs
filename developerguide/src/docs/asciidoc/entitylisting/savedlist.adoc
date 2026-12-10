@@ -22,11 +22,11 @@ image::images/savedlist_parts.png[]
 フォルダの作成や名前変更、削除、保存データの名前変更、削除が可能です。
 フォルダや保存データを編集する機能はPartsでのみ提供しています。
 
-`所有するリスト` については、Parts上で `共有` 、 `他者編集` のON・OFFを設定することができます。
+`所有リスト` については、Parts上で `共有` 、 `他者編集` のON・OFFを設定することができます。
 
 image::images/savedlist_parts-own.png[]
 
-[[savedlist_setitng]]
+[[savedlist_setting]]
 === 設定
 TopViewのSavedListパーツでは以下の設定が可能です。
 
@@ -109,7 +109,7 @@ Downloadボタンの表示を制御していますが、保存リスト一覧上
 === 表示方法
 ==== メニューへの登録
 TopViewの一部としてではなく、専用の保存リスト画面を表示したい場合は、保存リスト画面表示用のActionMenuItemを利用します。
-雛形として `ViewSavedListAction` が用意されているので、これをメニューに追加してください。
+雛型として `gem/template/listing/ViewSavedListAction` が用意されているので、これをメニューに追加してください。
 
 image::images/savedlist_menu.png[]
 
@@ -117,7 +117,7 @@ image::images/savedlist_menu.png[]
 
 image::images/savedlist_view.png[]
 
-デフォルトの動作を変更したい場合は、 `ViewSavedListAction` をコピーしたActionMenuItemを作成し、下記のパラメータを設定してください。
+デフォルトの動作を変更したい場合は、 `gem/template/listing/ViewSavedListAction` をコピーしたActionMenuItemを作成し、下記のパラメータを設定してください。
 
 [cols="1,3", options="header"]
 |===
@@ -125,7 +125,7 @@ image::images/savedlist_view.png[]
 |設定値
 
 |listingTitle
-|画面タイトルをカスタマイズする場合に設定します。
+|画面タイトルをカスタマイズする場合に設定します
 
 |canCreateFolder
 |フォルダを作成可能かを設定します（デフォルト：false） +
@@ -137,40 +137,8 @@ image::images/savedlist_view.png[]
 `画面遷移` の場合は、右クリックで別タブ表示などが行える状態になります。
 |===
 
-MenuとTopViewは<<../genericentitymanager/topview/index.adoc#role, ロールと連動>>しているため、メニューから開いた保存リスト画面にも、TopViewの「SavedList」Partsの設定が反映されます。
-ActionMenuItemのパラメータ値と「SavedList」Partsの設定のどちらが適用されるかは、パラメータごとに次の表のとおり決まります。
-
-[cols="1,1,1", options="header"]
-|===
-|Menuのパラメータ設定
-|「SavedList」Partsの有無
-|適用される設定
-
-|有
-|有
-|Menuのパラメータ
-
-|有
-|無
-|Menuのパラメータ
-
-|無
-|有
-|「SavedList」Partsの設定
-
-|無
-|無
-|上記表(`ViewSavedListAction` の各パラメータ)のデフォルト値
-|===
-
-つまりパラメータごとに、Menuに値が設定されていればそれが優先され、設定されていなければ「SavedList」Partsの設定が使われます。
-例えば、Menuで `linkActionMode` のみを設定した場合、 `linkActionMode` はMenuの値、 `listingTitle` 、 `canCreateFolder` は「SavedList」Partsの設定に従います。
-
-[NOTE]
-====
-Menuのパラメータ設定「有」とは、パラメータに実際に値を入力している状態を指します。 +
-`ViewSavedListAction` をコピーしたActionMenuItemを使っていても、パラメータが空欄であれば「無」として扱われる点にご留意ください。
-====
+MenuとTopViewは<<../genericentitymanager/topview/index.adoc#role, ロールと連動>>しているため、メニューから開いた保存リスト画面にもTopViewの「SavedList」Partsの設定が反映されます。
+各パラメータは、ActionMenuItemに指定した値、「SavedList」Partsの設定、上記表のデフォルト値の順に優先して適用されます。
 
 ==== TopViewでの表示
 TopViewの一部として保存リストを表示したい場合は、TopViewに「SavedList」をドロップしてください。
@@ -236,12 +204,13 @@ org.iplass.mtp.view.top.parts.listing.SavedListInterrupter
 ----
 package sample.listing;
 
+import java.util.List;
+
 import org.iplass.mtp.listing.SavedList;
 import org.iplass.mtp.listing.SavedListFolder;
 import org.iplass.mtp.view.top.parts.listing.SavedListFolderPermission;
 import org.iplass.mtp.view.top.parts.listing.SavedListInterrupter;
 import org.iplass.mtp.view.top.parts.listing.SavedListPermission;
-
 import org.iplass.mtp.auth.AuthContext;
 
 public class SampleSavedListInterrupter implements SavedListInterrupter {
