@@ -26,13 +26,12 @@ MessageServiceを設定します。
 .ResourceBundleConfig
 classはorg.iplass.mtp.impl.message.ResourceBundleConfigを指定します。
 
-標準でorg.iplass.mtp.impl.query.QuerySyntaxRegisterを提供しています。
 以下の項目を設定可能です。
 [cols="1,1,3", options="header"]
 |===
 | 項目 | 値 | 説明
 | baseBundleNamePattern | String | バンドル名のパターン。
-| formats | String、複数指定可 | ファイルのフォーマット。`mtp.message` を指定した場合はMessage定義をリソースバンドルとして扱います。
+| formats | String、複数指定可 | ファイルのフォーマット。指定した順序で優先的に参照されます。`mtp.message` を指定した場合はMessage定義をリソースバンドルとして扱います。
 | fallbackToSystemLocale | boolean | リソースバンドルを検索する際にシステムロケールをフォールバックするか。
 |===
 
@@ -56,3 +55,51 @@ classはorg.iplass.mtp.impl.message.ResourceBundleConfigを指定します。
 	</property>
 </service>
 ----
+
+[[MessageService_mtp_message]]
+==== `mtp.message` によるメッセージの上書き
+デフォルト設定では、iPLAss 標準のメッセージリソースバンドルに対して `mtp.message` が有効になっていません。 +
+そのため、標準項目名や標準メッセージを AdminConsole の Message定義で上書きしたい場合は、`mtp-service-config.xml` の `MessageService` 設定で対象バンドルに `mtp.message` を指定する必要があります。
+
+.`properties` ファイルとの優先順位
+* **`mtp.message` を `java.properties` より前に指定した場合** +
+Message定義が `.properties` ファイルより優先されます。後ろに指定したフォーマットはフォールバック先として扱われるため、Message定義には上書きしたいキーだけを登録すれば、未登録のキーは自動的に `.properties` ファイルから取得されます。
+* **`java.properties` を `mtp.message` より前に指定した場合** +
+`.properties` ファイルが優先されます。対象の `.properties` ファイルが存在する場合、Message定義は参照されません。
+
+.標準メッセージを上書きする設定例
+`resourceBundle` は上から最初に一致した設定が適用されます。 +
+`mtp-service-config.xml` に `resourceBundle` を定義すると標準設定は置き換えられるため、標準設定も含めてすべて記述してください。 +
+<<Property, property要素のadditional属性>>で `true` を指定した場合は末尾に追加されるため、既存の標準設定に先に一致し、上書きされません。 +
+特定の標準バンドル（例：`mtp-gem-messages`）のみを上書き対象にする場合は、次のように既存の標準設定より前に定義してください。
+
+[source,xml]
+----
+<service>
+	<interface>org.iplass.mtp.impl.message.MessageService</interface>
+	<class>org.iplass.mtp.impl.message.MessageService</class>
+	<!-- 上書き対象（例：mtp-gem-messages）を標準設定より前に追加 -->
+	<property name="resourceBundle">
+		<property name="baseBundleNamePattern" value="^mtp-gem-messages$" />
+		<property name="formats" value="mtp.message" />
+		<property name="formats" value="java.class" />
+		<property name="formats" value="java.properties" />
+		<property name="fallbackToSystemLocale" value="false" />
+	</property>
+	<!-- 以下、標準設定 -->
+	<property name="resourceBundle">
+		<property name="baseBundleNamePattern" value="^mtp-.*$" />
+		<property name="formats" value="java.class" />
+		<property name="formats" value="java.properties" />
+		<property name="fallbackToSystemLocale" value="false" />
+	</property>
+	<property name="resourceBundle">
+		<property name="formats" value="mtp.message" />
+		<property name="formats" value="java.class" />
+		<property name="formats" value="java.properties" />
+		<property name="fallbackToSystemLocale" value="false" />
+	</property>
+</service>
+----
+
+設定後、AdminConsole の Message定義でバンドル名と同名（例：`mtp-gem-messages`）のカテゴリを作成し、上書きしたいメッセージIDと文言を登録してください。
