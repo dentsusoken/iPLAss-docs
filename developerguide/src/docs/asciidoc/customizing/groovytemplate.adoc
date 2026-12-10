@@ -293,10 +293,10 @@ $sl{ ... }:出力する文字はEQLにおけるLIKE文のワイルドカード�
 各メタデータに定義するGroovyTemplateにおいて、暗黙変数（バインド変数）があり、それらは変数宣言せずとも利用可能です。 +
 バインドされている値については、各メタデータの説明、AdminConsoleのnoteを参照ください。
 
-GroovyTemplate 共通で利用可能な変数は以下の通りです。
+GroovyTemplate共通で利用可能な変数は以下の通りです。
 
 .GroovyTemplate 共通で利用可能な変数
-[cols="1,2,3a",options="header"]
+[cols="1,3,5",options="header"]
 |===
 |変数
 |型
@@ -304,23 +304,25 @@ GroovyTemplate 共通で利用可能な変数は以下の通りです。
 
 |out
 |java.io.Writer
-|テンプレート実行結果を出力するための Writer インスタンス。
+|テンプレート実行結果を出力するためのWriterインスタンス。
 
 |em
-|EntityManager
+|org.iplass.mtp.entity.EntityManager
 |エンティティマネージャー。
 
 |edm
-|EntityDefinitionManager
+|org.iplass.mtp.entity.definition.EntityDefinitionManager
 |エンティティ定義マネージャー。
 
 |auth
-|AuthContext
-|認証コンテキスト。認証・認可に関する情報を取得できます。
+|org.iplass.mtp.auth.AuthContext
+|認証コンテキスト。認証・認可に関する情報を取得できます。 +
+取得可能な項目は、 `org.iplass.mtp.auth.AuthContext` のjavadocを参照してください。
 
 |eci
-|ExecuteContextInfo
-|言語や日時など、現在の実行コンテキストの情報を参照します。
+|org.iplass.mtp.util.ExecuteContextInfo
+|現在の実行コンテキストの情報を参照します。以下を利用可能です。 +
+取得可能な項目は、 `org.iplass.mtp.util.ExecuteContextInfo` のjavadocを参照してください。
 |===
 
 == GroovyTemplateの関数
