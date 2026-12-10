@@ -22,7 +22,7 @@ image::images/savedlist_parts.png[]
 フォルダの作成や名前変更、削除、保存データの名前変更、削除が可能です。
 フォルダや保存データを編集する機能はPartsでのみ提供しています。
 
-`所有リスト` については、Parts上で `共有` 、 `他者編集` のON・OFFを設定することができます。
+`所有するリスト` については、Parts上で `共有` 、 `他者編集` のON・OFFを設定することができます。
 
 image::images/savedlist_parts-own.png[]
 
@@ -206,12 +206,12 @@ package sample.listing;
 
 import java.util.List;
 
+import org.iplass.mtp.auth.AuthContext;
 import org.iplass.mtp.listing.SavedList;
 import org.iplass.mtp.listing.SavedListFolder;
 import org.iplass.mtp.view.top.parts.listing.SavedListFolderPermission;
 import org.iplass.mtp.view.top.parts.listing.SavedListInterrupter;
 import org.iplass.mtp.view.top.parts.listing.SavedListPermission;
-import org.iplass.mtp.auth.AuthContext;
 
 public class SampleSavedListInterrupter implements SavedListInterrupter {
 
