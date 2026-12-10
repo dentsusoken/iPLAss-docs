@@ -125,7 +125,7 @@ image::images/savedlist_view.png[]
 |設定値
 
 |listingTitle
-|画面タイトルをカスタマイズする場合に設定します
+|画面タイトルをカスタマイズする場合に設定します。
 
 |canCreateFolder
 |フォルダを作成可能かを設定します（デフォルト：false） +
