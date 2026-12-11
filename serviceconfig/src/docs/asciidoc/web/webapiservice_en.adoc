@@ -42,6 +42,19 @@ See <<WebFrontendService, WebFrontendService uploadFileTypeDetector>>, <<FileTyp
 WARNING: This config item is not recommended. Please utilize the requestRestriction item from WebFrontendService instead.
 
 This item will specify the trusted domain for XHR2(CORS).
+| enableDefaultSecurityHeaders | boolean a| Specify whether to add security headers to the WebApi response. +
+If true is specified, security headers will be added. The headers added are as follows.
+
+X-Content-Type-Options:: nosniff
+Content-Security-Policy:: The value of `defaultContentSecurityPolicy` property setting
+
+If false is specified, all security headers including X-Content-Type-Options will not be added. +
+The default is true.
+| defaultContentSecurityPolicy | String | Specify the value of the Content-Security-Policy header to be added to the WebApi response. +
+The default value is `sandbox; default-src 'none'; style-src 'unsafe-inline'`.
+| contentSecurityPolicyExcludedContentTypes | String, Multiple | Specify the content types to exclude from adding the Content-Security-Policy header. +
+The parameterized content type will be judged by the lowercase content type excluding the parameter. For example, `text/html; charset=UTF-8` will be judged as `text/html`.
+Even if this setting item is excluded, the X-Content-Type-Options header will still be added.
 |===
 
 [[StatusMap]]
@@ -51,7 +64,7 @@ The following items are configurable.
 [cols="1,1,3", options="header"]
 |===
 | Item | Value | Description
-| exception | String | Exception class anme
+| exception | String | Exception class name
 | status | int | Exception status code of the occurrence.
 |===
 
@@ -106,5 +119,20 @@ The following items are configurable.
 		<property name="exception" value="org.iplass.mtp.SystemException" />
 		<property name="status" value="500" />
 	</property>
+
+	<!-- Security header settings for WebApi -->
+	<!-- Whether to enable security header settings -->
+	<!--
+	<property name="enableDefaultSecurityHeaders" value="true" />
+	-->
+	<!-- The value of the CSP to be set -->
+	<!--
+	<property name="defaultContentSecurityPolicy" value="sandbox; default-src 'none'; style-src 'unsafe-inline'" />
+	-->
+	<!-- Content types to be excluded when security header settings are enabled. Multiple settings are possible. -->
+	<!--
+	<property name="contentSecurityPolicyExcludedContentTypes" value="content/type1" />
+	<property name="contentSecurityPolicyExcludedContentTypes" value="content/type2" />
+	-->
 </service>
 ----

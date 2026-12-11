@@ -103,6 +103,19 @@ sessionId:: リクエスト開始時のセッションIDをセットします
 
 | maxMultipartParameterCount | long | ファイルアップロード等のマルチパートリクエスト時のパラメータ数を制限する最大値を設定します。パラメータ数が制限を超過したリクエストは拒否されます。
 パラメータ数を制限しない場合は -1 を設定します。デフォルト値は 10,000 です。
+| enableStreamResultSecurityHeaders | boolean a| ActionのレスポンスとしてStreamResultを返す際に、セキュリティヘッダーを付与するかどうかを指定します。 +
+true が指定された場合、セキュリティヘッダーが付与されます。設定されるヘッダーの内容は、以下の通りです。
+
+X-Content-Type-Options:: nosniff
+Content-Security-Policy:: `streamResultContentSecurityPolicy` プロパティの設定値
+
+false が指定された場合、X-Content-Type-Optionsも含めすべてのセキュリティヘッダーを付与しません。 +
+既定値は true です。
+| streamResultContentSecurityPolicy | String | StreamResult のレスポンスに付与する Content-Security-Policy ヘッダーの値を指定します。 +
+既定値は `sandbox; default-src 'none'; style-src 'unsafe-inline'` です。
+| contentSecurityPolicyExcludedContentTypes | String、複数指定可 | Content-Security-Policy ヘッダーの付与を除外するコンテンツタイプを指定します。 +
+パラメータ付きのコンテンツタイプを指定しても、パラメータを除いた小文字のコンテンツタイプが判定されます。例えば、`text/html; charset=UTF-8` の場合は `text/html` を判定します。 +
+本設定項目で除外対象となった場合でも、X-Content-Type-Optionsヘッダーは付与されます。
 |===
 
 [[RequestRestriction]]
@@ -626,5 +639,20 @@ HTTPヘッダーに設定されているX-Amzn-Trace-Idの値の特定のフィ�
 		<property name="ipaddress" value="remoteAddr" />
 		<property name="ua" value="header.User-Agent" />
 	</property>
+
+	<!-- StreamResult におけるセキュリティヘッダー設定 -->
+	<!-- セキュリティヘッダー設定を有効にするか -->
+	<!--
+	<property name="enableStreamResultSecurityHeaders" value="true" />
+	-->
+	<!-- 設定するCSPの値 -->
+	<!--
+	<property name="streamResultContentSecurityPolicy" value="sandbox; default-src 'none'; style-src 'unsafe-inline'" />
+	-->
+	<!-- CSP設定が有効な場合に、設定対象外とするcontent-type。複数設定可能。 -->
+	<!--
+	<property name="contentSecurityPolicyExcludedContentTypes" value="content/type1" />
+	<property name="contentSecurityPolicyExcludedContentTypes" value="content/type2" />
+	-->
 </service>
 ----

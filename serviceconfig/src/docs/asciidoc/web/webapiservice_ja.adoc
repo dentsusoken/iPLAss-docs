@@ -42,6 +42,19 @@ WebApiを設定します。
 WARNING: 本設定項目は非推奨となります。WebFrontendServiceのrequestRestrictionを利用ください。
 
 XHR2(CORS)する際の許可ドメイン設定。
+| enableDefaultSecurityHeaders | boolean a| WebApiのレスポンスに、セキュリティヘッダーを付与するかどうかを指定します。 +
+true が指定された場合、セキュリティヘッダーが付与されます。設定されるヘッダーの内容は、以下の通りです。
+
+X-Content-Type-Options:: nosniff
+Content-Security-Policy:: `defaultContentSecurityPolicy` プロパティの設定値
+
+false が指定された場合、X-Content-Type-Optionsも含めすべてのセキュリティヘッダーを付与しません。 +
+既定値は true です。
+| defaultContentSecurityPolicy | String | WebApiのレスポンスに付与するContent-Security-Policyヘッダーの値を指定します。 +
+既定値は `sandbox; default-src 'none'; style-src 'unsafe-inline'` です。
+| contentSecurityPolicyExcludedContentTypes | String、複数指定可 | Content-Security-Policyヘッダーの付与を除外するコンテンツタイプを指定します。 +
+パラメータ付きのコンテンツタイプを指定しても、パラメータを除いた小文字のコンテンツタイプが判定されます。例えば、`text/html; charset=UTF-8` の場合は `text/html` を判定します。
+本設定項目で除外対象となった場合でも、X-Content-Type-Optionsヘッダーは付与されます。
 |===
 
 [[StatusMap]]
@@ -106,5 +119,20 @@ XHR2(CORS)する際の許可ドメイン設定。
 		<property name="exception" value="org.iplass.mtp.SystemException" />
 		<property name="status" value="500" />
 	</property>
+
+	<!-- WebApi におけるセキュリティヘッダー設定 -->
+	<!-- セキュリティヘッダー設定を有効にするか -->
+	<!--
+	<property name="enableDefaultSecurityHeaders" value="true" />
+	-->
+	<!-- 設定するCSPの値 -->
+	<!--
+	<property name="defaultContentSecurityPolicy" value="sandbox; default-src 'none'; style-src 'unsafe-inline'" />
+	-->
+	<!-- セキュリティヘッダー設定が有効な場合に、設定対象外とするcontent-type。複数設定可能。 -->
+	<!--
+	<property name="contentSecurityPolicyExcludedContentTypes" value="content/type1" />
+	<property name="contentSecurityPolicyExcludedContentTypes" value="content/type2" />
+	-->
 </service>
 ----

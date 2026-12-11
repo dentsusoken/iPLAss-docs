@@ -103,6 +103,19 @@ sessionId:: Set the session ID at the start of the request.
 
 | maxMultipartParameterCount | long | Sets the maximum number of parameters to be limited for multipart requests such as file uploads. Requests exceeding the parameter limit will be rejected.
 If you do not want to limit the number of parameters, set -1. The default value is 10,000.
+| enableStreamResultSecurityHeaders | boolean a| Specify whether to add security headers when returning StreamResult as the response of an Action. +
+If true is specified, security headers will be added. The headers added are as follows.
+
+X-Content-Type-Options:: nosniff
+Content-Security-Policy:: The value of `streamResultContentSecurityPolicy` property setting
+
+If false is specified, all security headers including X-Content-Type-Options will not be added. +
+The default is true.
+| streamResultContentSecurityPolicy | String | Specify the value of the Content-Security-Policy header to be added to the StreamResult response. +
+The default value is `sandbox; default-src 'none'; style-src 'unsafe-inline'`.
+| contentSecurityPolicyExcludedContentTypes | String, Multiple | Specify the content types to exclude from adding the Content-Security-Policy header. +
+The parameterized content type will be judged by the lowercase content type excluding the parameter. For example, `text/html; charset=UTF-8` will be judged as `text/html`.
+Even if this setting item is excluded, the X-Content-Type-Options header will still be added.
 |===
 
 [[RequestRestriction]]
@@ -630,5 +643,20 @@ Gets the specific field value of the X-Amzn-Trace-Id value set in the HTTP heade
 		<property name="ipaddress" value="remoteAddr" />
 		<property name="ua" value="header.User-Agent" />
 	</property>
+
+	<!-- Security header settings for StreamResult -->
+	<!-- Whether to enable security header settings -->
+	<!--
+	<property name="enableStreamResultSecurityHeaders" value="true" />
+	-->
+	<!-- The value of the CSP to be set -->
+	<!--
+	<property name="streamResultContentSecurityPolicy" value="sandbox; default-src 'none'; style-src 'unsafe-inline'" />
+	-->
+	<!-- Content types to be excluded when CSP settings are enabled. Multiple settings are possible. -->
+	<!--
+	<property name="contentSecurityPolicyExcludedContentTypes" value="content/type1" />
+	<property name="contentSecurityPolicyExcludedContentTypes" value="content/type2" />
+	-->
 </service>
 ----
