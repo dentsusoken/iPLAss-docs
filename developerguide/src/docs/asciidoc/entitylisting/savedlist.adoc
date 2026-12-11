@@ -26,7 +26,7 @@ image::images/savedlist_parts.png[]
 
 image::images/savedlist_parts-own.png[]
 
-[[savedlist_setitng]]
+[[savedlist_setting]]
 === 設定
 TopViewのSavedListパーツでは以下の設定が可能です。
 
@@ -108,9 +108,8 @@ Downloadボタンの表示を制御していますが、保存リスト一覧上
 [[viewsavedlist]]
 === 表示方法
 ==== メニューへの登録
-TopViewの一部としてではなく、専用の保存リスト画面を表示したい場合は、保存リスト画面表示用のActionを利用します（メニューにActionMenuItemを登録します）。
-
-フォルダの作成や他ユーザーの作成したデータの削除など、標準動作を変更しない場合は、ActionMenuItemにあらかじめ登録されている `ViewSavedListAction` という雛型のメニューアイテムをメニューに追加してください。
+TopViewの一部としてではなく、専用の保存リスト画面を表示したい場合は、保存リスト画面表示用のActionMenuItemを利用します。
+雛型として `gem/template/listing/ViewSavedListAction` が用意されているので、これをメニューに追加してください。
 
 image::images/savedlist_menu.png[]
 
@@ -118,7 +117,7 @@ image::images/savedlist_menu.png[]
 
 image::images/savedlist_view.png[]
 
-標準動作を変更したい場合、ActionMenuItemをコピーし、下記パラメータを指定する必要があります。
+デフォルトの動作を変更したい場合は、 `gem/template/listing/ViewSavedListAction` をコピーしたActionMenuItemを作成し、下記のパラメータを設定してください。
 
 [cols="1,3", options="header"]
 |===
@@ -129,7 +128,7 @@ image::images/savedlist_view.png[]
 |画面タイトルをカスタマイズする場合に設定します。
 
 |canCreateFolder
-|フォルダを作成可能かを設定します（デフォルト：true） +
+|フォルダを作成可能かを設定します（デフォルト：false） +
 作成可能とした場合は、 `保存リスト` のタブに `フォルダの作成` ボタンが表示されます。
 
 |linkActionMode
@@ -138,13 +137,16 @@ image::images/savedlist_view.png[]
 `画面遷移` の場合は、右クリックで別タブ表示などが行える状態になります。
 |===
 
+MenuとTopViewは<<../genericentitymanager/topview/index.adoc#role, ロールと連動>>しているため、メニューから開いた保存リスト画面にもTopViewの「SavedList」Partsの設定が反映されます。
+各パラメータは、ActionMenuItemに指定した値、「SavedList」Partsの設定、上記表のデフォルト値の順に優先して適用されます。
+
 ==== TopViewでの表示
-TopViewの一部として保存リストを表示させたい場合は、以下のようにItemをドロップしてください。
+TopViewの一部として保存リストを表示したい場合は、TopViewに「SavedList」をドロップしてください。
 
 image::images/savedlist_topview.png[]
 
-Widget、Parts、または両方を設定することができます。
-この設定によりTop画面から保存されたデータを参照することができます。
+Widget、Parts、またはその両方を設定できます。
+これにより、Top画面から保存リストのデータを参照できます。
 
 [[savedlist_customize]]
 === カスタム処理の組み込み
@@ -202,13 +204,14 @@ org.iplass.mtp.view.top.parts.listing.SavedListInterrupter
 ----
 package sample.listing;
 
+import java.util.List;
+
+import org.iplass.mtp.auth.AuthContext;
 import org.iplass.mtp.listing.SavedList;
 import org.iplass.mtp.listing.SavedListFolder;
 import org.iplass.mtp.view.top.parts.listing.SavedListFolderPermission;
 import org.iplass.mtp.view.top.parts.listing.SavedListInterrupter;
 import org.iplass.mtp.view.top.parts.listing.SavedListPermission;
-
-import org.iplass.mtp.auth.AuthContext;
 
 public class SampleSavedListInterrupter implements SavedListInterrupter {
 
