@@ -153,6 +153,18 @@ Know Narrator マルチ業務ナレッジエージェントを利用する場合
 |非同期実行の完了を待機する際のタイムアウト（ミリ秒）を設定します。1000 から 3600000 の範囲の整数を設定してください。 +
 未設定の場合は 600000 ミリ秒（10分）となります。任意項目です。
 
+|Structured Output Config - Schema Name
+|構造化されたデータのスキーマの名前を設定します。 +
+マルチ業務ナレッジエージェントAPI のリクエストでは利用しません。
+
+|Structured Output Config - Schema Description
+|構造化されたデータのスキーマの説明を設定します。 +
+マルチ業務ナレッジエージェントAPI のリクエストでは利用しません。
+
+|Structured Output Config - Json Schema
+|AIリクエストを実行した際の応答を構造化されたデータとして受け取るための設定項目です。 +
+構造化されたデータのスキーマを Json Schema 形式で設定します。設定した内容は、リクエストの `response_format` として送信されます。任意項目です。
+
 |Request Before Customize
 |AIリクエストを実行する前に、リクエストの内容をカスタマイズするための設定項目です。 +
 AdminConsole で設定できない内容を設定する場合に利用します。 +
@@ -166,6 +178,20 @@ Code Interpreter で利用するファイル（`code_interpreter_files`）はリ
 マルチ業務ナレッジエージェントAPI にはシステムプロンプトを指定するパラメータがないため、システムプロンプトはプロンプトに連結して送信されます。 +
 継続した対話の場合、システムプロンプトは送信されません。
 
+Tools、Include Citations、Structured Output Config - Json Schema の設定値は、リクエストごとに上書きすることができます。 +
+`AiPlatformKnowNarratorKnowledgeAgentRequest` の以下のメソッドで値を指定した場合は、AIプラットフォームの設定値よりもリクエストの値が優先されます。
+
+.リクエストで上書き可能な項目
+* `setTools(String)`: サーバーツール設定（JSON形式の文字列）
+* `setIncludeCitations(Boolean)`: 引用情報の付与有無
+* `setResponseFormat(String)`: 構造化出力のスキーマ（Json Schema 形式の文字列）
+
+[NOTE]
+====
+構造化出力を指定した場合でも、応答テキストは JSON オブジェクトではなく JSON 形式の文字列として返却されます。 +
+レスポンスから取得したテキストを JSON としてパースして利用してください。
+====
+
 [[prompt_setting_platform_knownarrator_knowledge_agent_async]]
 ====== 非同期実行とレスポンスの取得
 マルチ業務ナレッジエージェントAPI は非同期で実行されます。 +
@@ -176,7 +202,9 @@ Code Interpreter で利用するファイル（`code_interpreter_files`）はリ
 
 .実行完了を待機しないメソッド
 * `getConversationId()`: 対話IDを取得します。
-* `getRunStatus()`: ステータス取得API を1回呼び出し、実行ステータス（`queued`、`running`、`completed`、`failed`）を取得します。
+* `getAgentId()`: エージェントIDを取得します。
+* `getRunStatus()`: ステータス取得API を1回呼び出し、実行ステータス（`queued`、`running`、`completed`、`failed`）を取得します。 +
+実行が終了した後は、保持した結果を返却し、ステータス取得API は呼び出しません。
 * `isDone()`: 実行が終了（`completed` もしくは `failed`）しているかを取得します。
 
 .実行完了を待機するメソッド
@@ -187,7 +215,17 @@ Code Interpreter で利用するファイル（`code_interpreter_files`）はリ
 
 実行完了を待機するメソッドは、Polling Interval (ms) の間隔でステータスを確認し、実行が終了したのちに対話詳細を取得します。 +
 待機は呼び出し元のスレッドで行われます。実行時間の長いエージェントの完了を、画面リクエストの処理中に待機しないよう注意してください。 +
+対話詳細の取得は1回のみ行われ、以降は保持した結果を返却します。 +
 実行ステータスが `failed` となった場合や、Polling Timeout (ms) を超えても実行が終了しない場合は、`SystemException` がスローされます。
+
+対話詳細のメッセージ（`KnowNarratorKnowledgeAgentConversationResponse.Message`）からは、以下の情報を参照することができます。
+
+.メッセージから参照できる主な情報
+* 引用情報（`citationData()`）: 応答の根拠となった業務ナレッジのチャンクや、データソース（ファイル、Web）の情報です。Include Citations を有効にした場合に付与されます。
+* サーバーツールの実行結果（`serverToolResults()`）: エージェントが自動的に実行した業務ナレッジツール（業務ナレッジ検索、業務ナレッジファイル内容取得、業務ナレッジデータソース一覧取得）の入力と出力です。 +
+ツールの実行に失敗した場合も出力は設定されるため、成否は `error()` が `null` であるかで判定してください。
+* 構造化出力かどうか（`isStructuredOutputs()`）
+* トークン使用量（`usage()`）
 
 別のリクエストで開始した実行の結果のみを取得する場合は、保存した状態から `AiPlatformKnowNarratorKnowledgeAgentRequest.attach(state)` でリクエストを作成してください。 +
 このリクエストでは新たな実行は開始されず、指定した対話のステータスと対話詳細を取得することができます。
