@@ -1,3 +1,7 @@
+IIS版では、以下の点に注意してください。
+
+* IISはURLパスの大文字小文字を区別しないため、 `protectedPathPattern` の先頭に `(?i)` を付けてください。また、<<wam_wampreference_manageSite, manageSite>>の `lowerCaseResourcePath` をtrueにしてください。
+
 ==== 初期設定
 
 . 事前準備/前提 +
