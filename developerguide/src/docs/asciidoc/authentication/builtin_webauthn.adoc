@@ -59,7 +59,7 @@ WebAuthnによる認証を有効化した場合、ログイン画面において
 認証器・パスキーの登録は、ユーザーメニューのユーザー情報変更画面にて行うことが可能です。
 
 ==== Web API
-カスタム画面などにおいてWebAuthnによる認証や登録機能の実装を容易にするため、WebAuthnによる認証・登録用のWebAPIを提供します。
+カスタム画面などでWebAuthnによる認証や、認証器・パスキーの登録・管理を行うためのWebAPIを提供します。
 
 各WebAPIのエンドポイントを以下に示します。
 
@@ -407,6 +407,7 @@ content-type: application/json
 }
 ----
 
+[[webauthn_list_api]]
 ===== リストAPI
 WebAuthnによる認証において、既に登録済みの認証器・パスキーのリストを取得するためのAPIです。
 
@@ -429,10 +430,20 @@ x-requested-with: XMLHttpRequest +
 |===
 |項目 |内容
 |status |リクエスト結果。成功時はokが返却されます。
-|list |認証器・パスキーのリスト。各要素には、ユーザーが設定したキー名（`keyName`）も含まれます。キー名が未設定の場合、AAGUIDから自動決定された認証器の表示名が返却されます。
+|list |認証器・パスキーのリスト。各要素の主な項目は以下のとおりです。
 |registrationLimit |認証器・パスキーの登録上限数。
 |===
 
+.listの要素の主な項目
+[caption="",cols="1,3a",options="header"]
+|===
+|項目 |内容
+|key |認証器・パスキーのキーID。
+|keyName |ユーザーが設定したキー名。キー名を設定していない場合は `authenticatorDisplayName` と同じ値が返却されます。
+|authenticatorDisplayName |AAGUIDから自動決定された認証器の表示名。
+|startDate |認証器・パスキーの登録日時。
+|lastLoginDate |認証器・パスキーによる最終認証日時。再認証も含みます。認証に使用していない場合はnull、または項目が省略されます。
+|===
 
 .リクエスト例
 [source,text]
@@ -490,9 +501,16 @@ http(s)://[server]/[appContext]/[tenantName]/api/webauthn/key/update
 |リクエストヘッダー |content-type: application/json +
 x-requested-with: XMLHttpRequest +
 を指定します。
-|keyId |必須。リクエストボディのJSONで、キー一覧APIの `key` に対応するキーIDを指定します。存在しないキーまたは他ユーザーのキーを指定した場合はエラーになります。
-|keyName |前後の空白を除去した値を、50コードポイント以内で指定します。未指定、空文字または空白文字のみの場合は、AAGUIDから自動決定された認証器の表示名に戻ります。50コードポイントを超えた場合はエラーになります。
+|keyId |必須。変更対象のキーIDを指定します。<<webauthn_list_api,リストAPI>>の `key` に対応します。
+|keyName |変更後のキー名を指定します。
 |===
+
+[NOTE]
+====
+* `keyId` には、ログイン中のユーザーが登録した認証器・パスキーのキーIDを指定してください。
+* `keyName` の前後の空白はサーバーで除去されます。除去後の文字数が50文字を超える場合はエラーになります。文字数はUnicodeのコードポイント単位で数えます（絵文字などのサロゲートペアも1文字として数えます）。
+* `keyName` が未指定、空文字または空白文字のみの場合は、AAGUIDから自動決定された認証器の表示名に戻ります。
+====
 
 ====== レスポンス
 [cols="1,3a",options="header"]
@@ -527,6 +545,15 @@ content-type: application/json
   "status": "ok"
 }
 ----
+
+====== エラー応答
+次の場合はエラーになります。標準設定では、HTTPステータスコード `500` が返却されます。
+
+* `keyId` が未指定、空文字または空白文字のみの場合。
+* `keyId` に対応する認証器・パスキーが存在しない場合、または他ユーザーが登録したものの場合。
+* `keyName` の前後の空白を除去した後の文字数が50文字を超える場合。
+
+レスポンスボディはJSON形式で、`status` に `FAILURE`、`exceptionType` に例外のクラス名、`exceptionMessage` にエラーの内容が返却されます。
 
 ===== 登録解除API
 WebAuthnによる認証において、既に登録済みの認証器・パスキーを登録解除するAPIです。
