@@ -549,10 +549,10 @@ Off : 検証をスキップ +
 |-
 
 |IplassSslVerifyHost
-|WAMからiPLAssへのHTTP/HTTPS通信時、通信先のドメイン名の検証(証明書のcommonNameの定義と一致しているか)するか否かを設定します。 +
+|WAMからiPLAssへのHTTP/HTTPS通信時、通信先のドメイン名の検証(※)するか否かを設定します。 +
 On : 検証する +
 Off : 検証をスキップ +
-※ テスト環境では `IplassSslVerifyPeer` 項目の設定値と同じ値を設定してください。
+※ 証明書のサブジェクト代替名、または（libcurl 8.24.0未満を使用する場合のみ）commonNameの定義と一致しているかを確認します。Onにする場合は、iPLAssのサーバー証明書のサブジェクト代替名に、 `IplassWamBaseUrl` のドメイン名を含めてください。加えて、テスト環境では `IplassSslVerifyPeer` 項目の設定値と同じ値を設定してください。
 |On
 |-
 |○

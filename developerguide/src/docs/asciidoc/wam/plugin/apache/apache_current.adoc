@@ -69,13 +69,14 @@ LD_LIBRARY_PATH=/opt/iplass-wam/lib httpd -M 2>/dev/null | grep iplass
 ===== WAMシステムライブラリ
 
 Apache版WAMプラグインモジュールが依存するライブラリは以下のとおりです。
+なお、libcurl、JsonCpp、APR-iconvのバージョンは、配布パッケージ内の `VERSIONS.txt` を参照してください。
 
 [cols="2,2,4", options="header"]
 |===
 |ライブラリ |バージョン |提供形態
-|libcurl |8.21.0 |WAMプラグインモジュールへ静的リンク
-|JsonCpp |1.9.7 |配布パッケージのlib/に同梱
-|APR-iconv |1.2.2 |配布パッケージのlib/に同梱
+|libcurl |`VERSIONS.txt` を参照 |WAMプラグインモジュールへ静的リンク
+|JsonCpp |`VERSIONS.txt` を参照 |配布パッケージのlib/に同梱
+|APR-iconv |`VERSIONS.txt` を参照 |配布パッケージのlib/に同梱
 |Boost（regex/random） |1.75 |システム参照
 |GMP |6.2 |システム参照
 |APR |1.7 |システム参照
@@ -85,8 +86,7 @@ Apache版WAMプラグインモジュールが依存するライブラリは以�
 |libidn2 |2.3 |システム参照
 |===
 
-「システム参照」は、OSが提供するライブラリを使用することを示します。 +
-上表のバージョンは、RHEL9系の標準リポジトリが供給するバージョンです。 +
+「システム参照」は、RHEL9系の標準リポジトリから提供されるライブラリを使用することを示します。 +
 JsonCpp・APR-iconvは、RHEL9系の標準リポジトリで取得できないため配布パッケージに同梱しています。
 
 NOTE: OpenSSL・zlib・libidn2・APR・APR-utilは、httpdプロセス自身が使用するライブラリのため同梱していません。 +
@@ -146,16 +146,16 @@ C++コンパイラ・make・autoconf・automake・libtool・cmakeに加え、htt
 利用しているパッケージマネージャで取得できる場合は、そちらを使用しても構いません。インストール先（この例では `/opt/wam-build` ）は任意です。
 
 ----
-# tar zxf apr-iconv-1.2.2.tar.gz
-# cd apr-iconv-1.2.2
+# tar zxf apr-iconv-[ライブラリバージョン].tar.gz
+# cd apr-iconv-[ライブラリバージョン]
 # ./configure --prefix=/opt/wam-build/apr-iconv --with-apr=[apr-1-configのパス]
 # make
 # make install
 ----
 
 ----
-# tar zxf jsoncpp-1.9.7.tar.gz
-# cd jsoncpp-1.9.7
+# tar zxf jsoncpp-[ライブラリバージョン].tar.gz
+# cd jsoncpp-[ライブラリバージョン]
 # mkdir build
 # cd build
 # cmake .. -DCMAKE_INSTALL_PREFIX=/opt/wam-build/jsoncpp -DBUILD_SHARED_LIBS=ON
@@ -168,8 +168,8 @@ C++コンパイラ・make・autoconf・automake・libtool・cmakeに加え、htt
 静的ライブラリとしてビルドします。OpenSSL・zlib・libidn2を有効にし、HTTP/HTTPS以外のプロトコルと不要な機能は無効化してください。
 
 ----
-# tar zxf curl-8.21.0.tar.gz
-# cd curl-8.21.0
+# tar zxf curl-[ライブラリバージョン].tar.gz
+# cd curl-[ライブラリバージョン]
 # ./configure --prefix=/opt/wam-build/curl \
     --disable-shared --enable-static --with-pic \
     --with-openssl --with-zlib --with-libidn2 \
