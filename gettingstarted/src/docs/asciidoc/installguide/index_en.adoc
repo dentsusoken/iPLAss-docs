@@ -82,10 +82,10 @@ Create a new repository from `Use this template` and clone it, or please downloa
 The project can be created by the following steps.
 
 .Make a new repository 
-. At `Use this template, click on `Create a new repository` to move to the repository creation page.
+. At `Use this template`, click on `Create a new repository` to move to the repository creation page.
 . Specify `Owner` and `Repository name` on the repository creation page to create a repository.
 
-. Import the project.
+.Import the Project
 . Copy the URL from Clone option.
 . Select `File > Import...` from the Eclipse menu bar.
 . Then choose `Git > Projects from Git`.
