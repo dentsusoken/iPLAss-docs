@@ -65,8 +65,9 @@ JDKのインストール先にある `javaw.exe` を選択してください。
 `General > Workspace` のText file encodingを `Other（UTF-8）` に変更します。
 
 .. JDKの設定 +
-`Java > Installed JREs` にインストールしたJDKがあるか確認してください。 
-ない場合はJDKを追加し、デフォルトに設定します。
+`Java > Installed JREs` にインストールしたJDKがあるか確認してください。
+ない場合は `Add...` からJDKを追加します。
+一覧でインストールしたJDKにチェックを入れ、デフォルトに設定してください。
 続いて `Java > Compiler` を開き、`Compiler compliance level` が `21` となっていることを確認してください。
 
 .. Tomcatの設定 +
@@ -83,9 +84,9 @@ TIP: 本手順は、 `Eclipse IDE for Enterprise Java and Web Developers(2023-09
 === テンプレートから作成
 以下の手順でプロジェクトを作成します。
 
-.テンプレートから新しいレポジトリを作成
+.テンプレートから新しいリポジトリを作成
 . `Use this template` で `Create a new repository` をクリックし、リポジトリ作成画面に遷移します。
-. リポジトリ作成画面で `Owner` と `Repository name` を指定し、レポジトリを作成します。
+. リポジトリ作成画面で `Owner` と `Repository name` を指定し、リポジトリを作成します。
 
 .プロジェクトのインポート
 . クローン先のURLをコピーします。
