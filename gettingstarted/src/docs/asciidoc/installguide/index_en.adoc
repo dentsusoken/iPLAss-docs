@@ -62,8 +62,9 @@ Please select the `javaw.exe` in the directory of the installed JDK.
 At `General > Workspace` , change the Text file encoding to `Other（UTF-8）` .
 
 .. Settings for JDK +
-Make sure the installed JDK shows in `Java > Installed JREs` . 
-If it was not there, add the JDK manually and set it to default.
+Make sure the installed JDK shows in `Java > Installed JREs`.
+If it is not there, add it via `Add...`.
+Then check the installed JDK in the list to set it as the default.
 Then, open `Java > Compiler` and check if `Compiler compliance level` is `21`.
 
 .. Setting for Tomcat +
