@@ -135,7 +135,7 @@ TIP: 有償版の `gradle.properties` には、契約時に配布されるユー
 . `General > Projects from Folder or Archive` を選択します。
 . `Import source` にワークスペースに移動したフォルダを指定し、`Detect and configure project nature` のチェックを外し、`Finish` をクリックします。
 
-=== インポート後の共通設定 
+=== インポート後の共通設定
 .アプリケーション名の変更
 . アプリケーション名を決め、`Refactor > Rename` でプロジェクトの名前を変更します。
 . `Refactor > Move` でプロジェクトフォルダをプロジェクト名にあわせて移動します。
@@ -196,7 +196,7 @@ TIP: プロキシサーバーを利用する場合は、以下を参考に `grad
 	-->
 
 	・・・
-	
+
 	<service>
 		<interface>org.iplass.mtp.impl.rdb.connection.ConnectionFactory</interface>
 		<!-- DriverManager base ConnectionFactory -->
@@ -210,11 +210,11 @@ TIP: プロキシサーバーを利用する場合は、以下を参考に `grad
 		<property name="driver" value="oracle.jdbc.driver.OracleDriver" />
 
         ・・・
-    
+
     </service>
-    
+
     ・・・
-    
+
 	<service>
 		<interface>org.iplass.mtp.impl.lob.LobStoreService</interface>
 
@@ -234,7 +234,7 @@ TIP: プロキシサーバーを利用する場合は、以下を参考に `grad
 		-->
 
         ・・・
-    
+
     </service>
 
     ・・・
@@ -243,7 +243,7 @@ TIP: プロキシサーバーを利用する場合は、以下を参考に `grad
 		<interface>org.iplass.mtp.impl.mail.MailService</interface>
 
         ・・・
-        
+
 		<!-- ■ for develop only (additional="true) ■ -->
 		<!-- 送信メールをデバッグ出力する場合、以下を有効にしてください。 -->
 		<!--
