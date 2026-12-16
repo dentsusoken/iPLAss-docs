@@ -106,7 +106,7 @@ TIP: テンプレートから作成する場合、予めGitHubアカウントを
 以下の手順でプロジェクトを作成します。
 
 .ZIPファイルの取得
-. `Clone or download` で `Download ZIP` をクリックし、ZIPファイルをダウンロードします。
+. `Code` で `Download ZIP` をクリックし、ZIPファイルをダウンロードします。
 . ZIPファイルを解凍し、ワークスペースの直下に `iplass-skeleton` フォルダを移動します。
 
 .プロジェクトのインポート
