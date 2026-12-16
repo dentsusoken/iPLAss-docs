@@ -289,7 +289,7 @@ TIP: 管理者ユーザーIDには4文字以上の英数字および `-` (マイ
 . プロジェクトのルートで右クリックし、 `Run As > Run on Server` を実行します。
 （次回以降は `Server` Viewから起動できます。）
 
-. `Tomcat v10.1 Server` を選択して、[Finish]をクリックしてください。
+. `Tomcat v10.1 Server` を選択して、 `Finish` をクリックしてください。
 `Always use this server when running this project` をチェックしておくと、次回Server起動時にそのまま実行できます。
 +
 TIP: `Tomcat admin port` の設定が「-」になっている場合、Tomcatの起動に失敗します。使用されていない適当なポート「8015」などを設定してください。

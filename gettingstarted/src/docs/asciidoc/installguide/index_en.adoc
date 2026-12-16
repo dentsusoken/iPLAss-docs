@@ -4,7 +4,7 @@
 [[ConstructionEnvironment]]
 == Construct Eclipse Development Environment
 To develop web applications based on iPLAss, the Gradle project skeleton for Eclipse is provided. +
-This guide will go through the process starting from setting up the Eclipse and compiling the projects, until eventually start the web applications after all the configurations.
+This guide explains the steps from setting up Eclipse and importing the project, through the various configurations, to starting the web application.
 
 == Prerequisite
 In order to construct the development environment, please have the following environment prepared.
@@ -26,15 +26,15 @@ In order to construct the development environment, please have the following env
 |===
 
 === Setting Tomcat
-Install/Decompress the downloaded installer or compressed files to any directory.
+Install Tomcat to any directory from the downloaded installer or compressed file.
 
 
 .Place the JDBC Driver
 Put the JDBC driver of the corresponding database being used in the `lib` folder at Tomcat's directory.
 
-TIP: In real-life production environment, there are cases that the database rely on DataSource for connections.
-To use DataSource, it is necessary to place the JDBC driver in the directory of Tomcat. +
-This document does not use DataSource, but for the reason depicted above, we want to place the JDBC driver at Tomcat side rather than the project side.
+TIP: In a production environment, the database connection may be made via a DataSource.
+To use a DataSource, the JDBC driver must be placed on the classpath referenced by Tomcat. +
+This document does not use a DataSource, but for the reason above, the JDBC driver is placed on the Tomcat side rather than the project side.
 
 === DB Configuration
 If there is no existing database and tables for iPLAss, then it is necessary to configure the DB in order to start with.
@@ -116,12 +116,12 @@ Create the project with the skeleton project included in iPLAss SDK.
 
 .Get iPLAss SDK
 . Download from https://iplass.org/en/downloads/[download site^] or from the URL given along with the Enterprise Edition's contracts.
-. Decompress the iPLAss SDK, place the `iplass-skeleton` folder to the workspace of Eclipse.
+. Decompress the iPLAss SDK, and move the `iplass-skeleton` folder to the root directory of your workspace.
 
 TIP: For the Enterprise Edition, it is `iplass-ee-skeleton`.
 
 .[.eeonly]#Replace the configuration file#
-. Open the `iplass-ee-skeleton` folder and overwrite the existed `gradle.properties` by the one provided along with the Enterprise Edition's contracts.
+. Open the `iplass-ee-skeleton` folder and overwrite the existing `gradle.properties` with the one provided with the Enterprise Edition contract.
 
 TIP: You need to add the username and password distributed at the time of contract to `gradle.properties` of the Enterprise Edition. +
 `iPLAssMavenRepoUsername=xxxxx` +
@@ -145,7 +145,7 @@ TIP: You need to add the username and password distributed at the time of contra
 From the vendor's download site, you can download the jar file, please put it in the lib folder directly under the directory of the project.
 
 * Any of MySQL, PostgreSQL, SQL Server +
-Uncomment the relative line from build.gradle.
+Uncomment the relevant commented-out lines in build.gradle.
 
 .Enable the Gradle
 . Right click the project, and click `Configure > Add Gradle Nature` to turn the project to a Gradle project.
@@ -260,7 +260,7 @@ Please change the following items.
 <6> Uncomment it only for development environment.
 
 
-At this point, the project is successfully deployed.
+This completes the project creation.
 
 == Create the Tenant
 Tenant is like the conceptual division of the server. We have to specify which tenant to access when using iPLAss.
@@ -275,8 +275,8 @@ After confirming that "Execute Result : SUCCESS" is displayed in the log of the 
 
 TIP: Before creating the tenant, please make sure to configure mtp-service-config.xml and set the DBA user with corresponding privileges.
 
-TIP: AdminUserId should be at least 4 characters long and can be composed only by English characters, numbers, and the specific special character of `-`, `@`, `\_`, `.` +
-AdminUserPassword should be at least 6 characters long and only be composed by English characters, numbers, and the following special character: `~!#\\$^&*+;:?/|{}\\.=_,-`.
+TIP: AdminUserId should be at least 4 characters long and can be composed only of English characters, numbers, and the special characters `-`, `@`, `\_`, `.` +
+AdminUserPassword should be at least 6 characters long and can be composed only of English characters, numbers, and the following special characters:`~!#\\$^&*+;:?/|{}\\.=_,-`.
 
 == Execution
 
@@ -286,8 +286,8 @@ We will start the server, and access the tenant from the browser.
 . Right click the root of the project in Eclipse, choose `Run As > Run on Server`.
 (Later on you can start from `Server` tab)
 
-. Select `Tomcat v10.1 Server` then click on [Finish].
-If `Always use this server when running this project` is checked, the server will directly go for the same setting on forth.
+. Select `Tomcat v10.1 Server` and click `Finish`.
+If `Always use this server when running this project` is checked, the server will start directly with this setting from the next time.
 +
 TIP: If the `Tomcat admin port` setting is "-", Tomcat will fail to start. Please set an appropriate unused port such as "8015".
 
