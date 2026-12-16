@@ -3,7 +3,7 @@
 
 [[ConstructionEnvironment]]
 == Construct Eclipse Development Environment
-To develop web applications based on iPLAss, the gradle project skeleton for Eclipse is provided. +
+To develop web applications based on iPLAss, the Gradle project skeleton for Eclipse is provided. +
 This guide will go through the process starting from setting up the Eclipse and compiling the projects, until eventually start the web applications after all the configurations.
 
 == Prerequisite
@@ -30,9 +30,9 @@ Install/Decompress the downloaded installer or compressed files to any directory
 
 
 .Place the JDBC Driver
-Put the JDBC driver of the corresponding Database being used in the `lib` folder at Tomcat's directory.
+Put the JDBC driver of the corresponding database being used in the `lib` folder at Tomcat's directory.
 
-TIP: In real-life production environment, there are cases that the Database rely on DataSource for connections.
+TIP: In real-life production environment, there are cases that the database rely on DataSource for connections.
 To use DataSource, it is necessary to place the JDBC driver in the directory of Tomcat. +
 This document does not use DataSource, but for the reason depicted above, we want to place the JDBC driver at Tomcat side rather than the project side.
 
@@ -76,7 +76,7 @@ TIP: This procedure assumes `Eclipse IDE for Enterprise Java and Web Developers(
 
 == Create the Project
 Project is using the template repository from https://github.com/dentsusoken/iplass-skeleton[GitHub^].
-Create a new repository from `Use this template` and clone it, or please download the zip file.
+Create a new repository from `Use this template` and clone it, or please download the ZIP file.
 
 === Create with Template
 The project can be created by the following steps.
@@ -96,7 +96,7 @@ The project can be created by the following steps.
 . Choose `Import as general project` at project import wizard.
 . Project Name does not need to be modified, just click `Finish`.
 
-TIP: When creating the project by template, a Github account is necessary. +
+TIP: When creating the project by template, a GitHub account is necessary. +
 "Personal access tokens" are required for login authentication, so if you have not yet created one, please create one from `Settings > Developer settings` in the GitHub menu.
 
 === Create with ZIP File
@@ -115,15 +115,15 @@ The project can be created with the following steps.
 Create the project with the skeleton project included in iPLAss SDK.
 
 .Get iPLAss SDK
-. Download from https://iplass.org/en/downloads/[Download_Site^] or from the URL given along with the enterprise edition's contracts.
-. Decompress the iPLAss SDK, place the `iplass-skeleton` folder to the workspace of eclipse.
+. Download from https://iplass.org/en/downloads/[download site^] or from the URL given along with the Enterprise Edition's contracts.
+. Decompress the iPLAss SDK, place the `iplass-skeleton` folder to the workspace of Eclipse.
 
-TIP: For the enterprise edition, it is `iplass-ee-skeleton`.
+TIP: For the Enterprise Edition, it is `iplass-ee-skeleton`.
 
 .[.eeonly]#Replace the configuration file#
 . Open the `iplass-ee-skeleton` folder and overwrite the existed `gradle.properties` by the one provided along with the Enterprise Edition's contracts.
 
-TIP: You need to add the username and password distributed at the time of contract to `gradle.properties` of the enterprise edition. +
+TIP: You need to add the username and password distributed at the time of contract to `gradle.properties` of the Enterprise Edition. +
 `iPLAssMavenRepoUsername=xxxxx` +
 `iPLAssMavenRepoPassword=xxxxxxxx`
 
@@ -136,19 +136,19 @@ TIP: You need to add the username and password distributed at the time of contra
 .Rename The Application
 . Decide the name for the projects and change it via `Refactor > Rename`.
 . Use `Refactor > Move` to move the project folder corresponding to the project name.
-. Change the `rootProject.name` from `setting.gradle` according to the project name.
+. Change the `rootProject.name` from `settings.gradle` according to the project name.
 
 .Get JDBC Driver
-. As mentioned before, the JDBC driver placed in Tomcat directories will be used when running the web applications. It is also used when running the Tenant tools which will be discussed later.
+. As mentioned before, the JDBC driver placed in Tomcat directories will be used when running the web applications. It is also used when running the tenant tools which will be discussed later.
 
 * Oracle（ojdbc8.jar）'s case +
 From the vendor's download site, you can download the jar file, please put it in the lib folder directly under the directory of the project.
 
-* Any of MySQL, PostgreSQL, SQLServer +
+* Any of MySQL, PostgreSQL, SQL Server +
 Uncomment the relative line from build.gradle.
 
 .Enable the Gradle
-. Right click the project, and click `Configure > Add Gradle Nature` to turn the project to a gradle project.
+. Right click the project, and click `Configure > Add Gradle Nature` to turn the project to a Gradle project.
 . Click the `Gradle > Refresh Gradle Project` to start downloading the dependencies.
 
 TIP: If you use a proxy server, please refer to the following and add proxy settings to `gradle.properties` and then refresh. +
@@ -255,7 +255,7 @@ Please change the following items.
 <1> Change depending on the DB in use.
 <2> Comment/Uncomment depending on the DB in use.
 <3> Change along with the created DB scheme.
-<4> Uncomment it if using MySQL or PostgresSQL.
+<4> Uncomment it if using MySQL or PostgreSQL.
 <5> Set the any path to store binary files. (For Windows, an example is `C:\iPLAss\binary`)
 <6> Uncomment it only for development environment.
 
@@ -264,7 +264,7 @@ At this point, the project is successfully deployed.
 
 == Create the Tenant
 Tenant is like the conceptual division of the server. We have to specify which tenant to access when using iPLAss.
-Let's use the GUI tools to create a Tenant.
+Let's use the GUI tools to create a tenant.
 
 . Run the Gradle task `runTenantBatch` from the command line. +
 * Execution path: Directly under the project +
@@ -280,7 +280,7 @@ AdminUserPassword should be over 6 characters long and only be composed by Engli
 
 == Execution
 
-We will start the server, and access the Tenant from the browser.
+We will start the server, and access the tenant from the browser.
 
 === Start the Server
 . Right click the root of the project in Eclipse, choose `Run As > Run on Server`.
@@ -304,7 +304,7 @@ For instance, if the project was created with context name being `sampleApp`, an
 http://localhost:8080/sampleApp/sampleTenant/gem/
 ----
 
-If the web application started normally, the following login page will be presented. Please use the manager ID and password specified when creating the tenant to log in.
+If the web application started normally, the following login page will be presented. Please use the admin user ID and password specified when creating the tenant to log in.
 
 image::images/execute_login_en.png[]
 
