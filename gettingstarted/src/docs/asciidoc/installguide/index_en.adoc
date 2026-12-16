@@ -59,7 +59,7 @@ Please select the `javaw.exe` in the directory of the installed JDK.
 . From the menu bar, choose `Window > Preferences` to open the interface for settings.
 
 .. Settings for Encoding +
-At `General > Workspace` , change the Text file encoding to `Other（UTF-8）` .
+At `General > Workspace`, change the Text file encoding to `Other（UTF-8）`.
 
 .. Settings for JDK +
 Make sure the installed JDK shows in `Java > Installed JREs`.
@@ -75,7 +75,7 @@ Choose `Apache Tomcat v10.1`, and specify the Tomcat directory that we installed
 TIP: This procedure assumes `Eclipse IDE for Enterprise Java and Web Developers(2023-09)`.
 
 == Create the Project
-Project is using the template repository from https://github.com/dentsusoken/iplass-skeleton[GitHub^] .
+Project is using the template repository from https://github.com/dentsusoken/iplass-skeleton[GitHub^].
 Create a new repository from `Use this template` and clone it, or please download the zip file.
 
 === Create with Template
@@ -97,7 +97,7 @@ The project can be created by the following steps.
 . Project Name does not need to be modified, just click `Finish`.
 
 TIP: When creating the project by template, a Github account is necessary. +
-"Personal access tokens" are required for login authentication, so if you have not yet created one, please create one from "Settings > Developer Settings" in the GitHub menu.
+"Personal access tokens" are required for login authentication, so if you have not yet created one, please create one from `Settings > Developer settings` in the GitHub menu.
 
 === Create with ZIP File
 The project can be created with the following steps.
@@ -129,7 +129,7 @@ TIP: You need to add the username and password distributed at the time of contra
 
 .Import the Project
 . Select `File > Import...` from the Eclipse menu bar.
-. Then `General > Projects from Folder or Archive` .
+. Then `General > Projects from Folder or Archive`.
 . For `Import source`, specify the folder you moved to the workspace, uncheck the `Detect and configure project nature` and then click `Finish`.
 
 === General Settings After Importing
@@ -172,7 +172,7 @@ After that, click the `Runtimes` tab in the right pane and check the Tomcat (Apa
 |===
 
 .Settings for mtp-service-config.xml
-. Modify the settings from  `src/main/resources/mtp-service-config.xml`.
+. Modify the settings from `src/main/resources/mtp-service-config.xml`.
 Please change the following items.
 
 [source,xml]
@@ -275,8 +275,8 @@ After confirming that "Execute Result: SUCCESS" is displayed in the log of the d
 
 TIP: before creating the tenant, please make sure to configure mtp-service-config.xml and set the DBA user with corresponding privileges.
 
-TIP: AdminUserId should be over 4 characters long and can be composed only by English characters, numbers, and the specific special character of `-` , `@` , `\_` , `.` +
-AdminUserPassword should be over 6 characters long and only be composed by English characters, numbers, and the following special character: `~!#\\$^&*+;:?/|{}\\.=_,-` .
+TIP: AdminUserId should be over 4 characters long and can be composed only by English characters, numbers, and the specific special character of `-`, `@`, `\_`, `.` +
+AdminUserPassword should be over 6 characters long and only be composed by English characters, numbers, and the following special character: `~!#\\$^&*+;:?/|{}\\.=_,-`.
 
 == Execution
 
