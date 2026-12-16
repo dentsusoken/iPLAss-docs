@@ -286,6 +286,21 @@ SomeType valueX = (SomeType) request.getAttribute("valueX")
 許可するレスポンスのタイプを指定します。 +
 複数ある場合はカンマで区切ってください。
 未指定の場合、 `application/json` と `application/xml` を許可します。
+
+|Response Option a|
+レスポンスのオプション設定です。
+
+Use Custom Content-Security-Policy::
+レスポンス返却時のContent-Security-Policyヘッダーの設定をコントロールします。 +
+チェックした場合、フレームワークは既定のContent-Security-Policyヘッダーを付与しません。コマンドがCSPヘッダーを設定している場合は、そのポリシーが適用されます。
+アップロードファイルなど信頼できない内容を返す場合は、コマンドで適切なCSP（sandbox など）を設定してください。 +
+チェックしない場合、既定CSPヘッダーの付与対象となります。実際に付与されるかは、実行時の設定およびレスポンスのContent-Typeに依存します。
+コマンドが独自のCSPヘッダーを設定している場合、既定CSPはそのヘッダーを置き換えずに追加され、両方のポリシーが適用されます。
++
+WebApiServiceの `enableDefaultSecurityHeaders` プロパティが `true` の場合だけ本設定項目が機能します。
+既定のヘッダー値は、WebApiServiceの `defaultContentSecurityPolicy` プロパティの値を利用します。
+特定のMIMEタイプで既定のCSP設定を除外したい場合は、 `contentSecurityPolicyExcludedContentTypes` を設定してください。 +
+詳しくは<<../../serviceconfig/index.adoc#WebApiService, WebApiServiceの説明>>のプロパティの説明を参照してください。
 |===
 
 .Parameter Mappings
@@ -323,7 +338,7 @@ WebApi呼び出し時に実行されるCommandです。 +
 |レスポンスとして返すアトリビュート名を設定します。 +
 Command内で `RequestContext#setAttribute(attribute name)` で値を設定してください。
 
-返却可能な型は以下となります。 
+返却可能な型は以下となります。
 
 * プリミティブ型（やそれに近しいクラス群、String、Date等）とその配列
 * Entity（GenericEntity）とその配列
@@ -334,7 +349,7 @@ Command内で `RequestContext#setAttribute(attribute name)` で値を設定し�
 カスタマイズについては<<WebApi-Result,返却値について>>を参照ください。
 
 |Data Type
-|任意の設定項目です。レスポンスとして返すデータの型を指定します。 + 
+|任意の設定項目です。レスポンスとして返すデータの型を指定します。 +
 設定する値は、Java の完全修飾クラス名を指定してください。 +
 設定することで OpenAPI 出力時にレスポンスのデータ型に反映されます。
 
@@ -495,7 +510,7 @@ public class CommandImpl implements Command {
     public String execute(RequestContext request) {
         Object attributeValue = request.getAttribute("attributeName"); // <1>
 
-        // : 
+        // :
         // :
 
         return "SUCCESS";
@@ -800,7 +815,7 @@ public class TutorialCommand implements Command {
     public String execute(RequestContext request) {
 
         // 処理
-        
+
         request.setAttribute("resultValue", someValue);
         request.setAttribute("anotherValue", anotherResultValue);
 
