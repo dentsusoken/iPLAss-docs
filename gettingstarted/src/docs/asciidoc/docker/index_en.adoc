@@ -68,4 +68,4 @@ Please refer to 「3. Show the setup interface screen.」of <<./../gettingstarte
 Please refer to 「6. Access the tenant」of <<./../gettingstarted/index#_installing_iplass, Install and Run>> and so on.
 
 == Next Step
-For iPLAss beginners, it would be the best to start with the <<../index.adoc#_Tutorial_,Tutorial>> to learn iPLAss's amazing features.
+For iPLAss beginners, it would be the best to start with the <<../index.adoc#_tutorials,Tutorial>> to learn iPLAss's amazing features.

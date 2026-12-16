@@ -310,4 +310,4 @@ image::images/execute_login_en.png[]
 
 
 == Next Step
-For the people who are first time with iPLAss, please begin your journey with our <<../index.adoc#_Tutorial,Tutorial>>.
+For the people who are first time with iPLAss, please begin your journey with our <<../index.adoc#_tutorials,Tutorial>>.

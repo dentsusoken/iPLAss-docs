@@ -506,4 +506,4 @@ image::./images/20.detailProduct_en.png[detailProduct,align="left"]
 
 
 == Next Step
-For iPLAss beginners, it would be the best to start with the <<../index.adoc#_Tutorial_,Tutorial>> to learn iPLAss's amazing features.
+For iPLAss beginners, it would be the best to start with the <<../index.adoc#_tutorials,Tutorial>> to learn iPLAss's amazing features.
