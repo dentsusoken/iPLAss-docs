@@ -1,0 +1,22 @@
+= Material Design Components (簡易BI)
+:lang: {_buildLang}
+:_hreflang-path: developerguide/materialdesigncomponents/simplebi/index.html
+:_relative-root-path: ../../../
+:_menu-title-ee-only: true
+
+[[mdc_simplebi]]
+== 簡易BI
+
+MDC版の簡易BIは、ユーザー自身が自由に項目を指定して、動的に集計やグラフ作成を行える機能です。 +
+簡易BIにはデータソースとしてCubeを指定したキューブ集計があります。
+
+MDCでは、Aggregation定義の集計タイプに `Cube` を指定することでキューブ集計画面を構成します。
+エンティティを対象に、集計式やグラフを管理者が事前に定義して利用する定型集計（Simple/Crosstab）とは異なり、ユーザーが画面上で集計軸や集計項目、表示方法、フィルター条件を操作して集計できます。
+
+NOTE: GEM版の簡易BIについては<<../../simplebi/index.adoc#simplebi, 簡易BI（GEM）>>を参照してください。Cube定義の内容はGEM版とMDC版で共通です。
+
+include::operationguide.adoc[]
+
+include::cube.adoc[]
+
+include::aggregation.adoc[]
