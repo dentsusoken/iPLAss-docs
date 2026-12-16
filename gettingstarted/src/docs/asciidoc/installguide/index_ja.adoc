@@ -126,7 +126,7 @@ TIP: 有償版のSDKでは `iplass-ee-skeleton` フォルダとなっていま�
 .[.eeonly]#設定ファイルの差し替え#
 . `iplass-ee-skeleton` フォルダを開き、有償版契約時に配布される `gradle.properties` を上書きします。
 
-TIP: 有償版の `gradle.properties` には、契約時に配布されるユーザ名およびパスワードを追加する必要があります。 +
+TIP: 有償版の `gradle.properties` には、契約時に配布されるユーザー名およびパスワードを追加する必要があります。 +
 `iPLAssMavenRepoUsername=xxxxx` +
 `iPLAssMavenRepoPassword=xxxxxxxx`
 
@@ -139,22 +139,22 @@ TIP: 有償版の `gradle.properties` には、契約時に配布されるユー
 .アプリケーション名の変更
 . アプリケーション名を決め、`Refactor > Rename` でプロジェクトの名前を変更します。
 . `Refactor > Move` でプロジェクトフォルダをプロジェクト名にあわせて移動します。
-. `setting.gradle` の `rootProject.name` をプロジェクト名にあわせて変更します。
+. `settings.gradle` の `rootProject.name` をプロジェクト名にあわせて変更します。
 
-.JDBC Driverの取得
+.JDBCドライバの取得
 . Webアプリケーション実行時にはTomcatに配置したJDBCドライバを利用しますが、後述のテナントの作成にて、ツール実行時にJDBCドライバが必要になります。
 
 * Oracle（ojdbc8.jar）の場合 +
 ベンダーのダウンロードサイトからjarをダウンロードし、プロジェクト直下のlibフォルダに配置します。
 
-* MySQL、PostgreSQL、SQLServerのいずれかの場合 +
+* MySQL、PostgreSQL、SQL Serverのいずれかの場合 +
 build.gradleでコメントアウトされた該当行のコメントを解除します。
 
 .Gradleの有効化
 . プロジェクトを右クリックし、`Configure > Add Gradle Nature` をクリックし、Gradleを実行できるプロジェクトに変換します。
 . `Gradle > Refresh Gradle Project` をクリックし、依存するライブラリをダウンロードします。
 
-TIP: プロキシサーバーを利用する場合は、以下を参考に `gradle.properties` にプロキシの設定を追加した後、Refreshをしてください。 +
+TIP: プロキシサーバを利用する場合は、以下を参考に `gradle.properties` にプロキシの設定を追加した後、Refreshをしてください。 +
 `systemProp.http.proxyHost=xxx.xxx.xxx.xxx` +
 `systemProp.http.proxyPort=xxxx` +
 `systemProp.https.proxyHost=xxx.xxx.xxx.xxx` +
@@ -258,7 +258,7 @@ TIP: プロキシサーバーを利用する場合は、以下を参考に `grad
 <1> 利用するDBにあわせて設定ファイルを変更
 <2> 利用するDBにあわせてコメント化またはコメント化解除
 <3> 作成したDBにあわせて変更
-<4> MySQL、PostgresSQLの場合はコメント化解除
+<4> MySQL、PostgreSQLの場合はコメント化解除
 <5> バイナリファイルの格納先に任意のパスを設定（Windowsの場合、 `C:\iPLAss\binary` 等）
 <6> コメント化解除、ただし開発環境のみ利用すること
 
