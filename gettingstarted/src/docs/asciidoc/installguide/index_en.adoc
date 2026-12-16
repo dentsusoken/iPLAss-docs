@@ -275,8 +275,8 @@ After confirming that "Execute Result : SUCCESS" is displayed in the log of the 
 
 TIP: Before creating the tenant, please make sure to configure mtp-service-config.xml and set the DBA user with corresponding privileges.
 
-TIP: AdminUserId should be over 4 characters long and can be composed only by English characters, numbers, and the specific special character of `-`, `@`, `\_`, `.` +
-AdminUserPassword should be over 6 characters long and only be composed by English characters, numbers, and the following special character: `~!#\\$^&*+;:?/|{}\\.=_,-`.
+TIP: AdminUserId should be at least 4 characters long and can be composed only by English characters, numbers, and the specific special character of `-`, `@`, `\_`, `.` +
+AdminUserPassword should be at least 6 characters long and only be composed by English characters, numbers, and the following special character: `~!#\\$^&*+;:?/|{}\\.=_,-`.
 
 == Execution
 
