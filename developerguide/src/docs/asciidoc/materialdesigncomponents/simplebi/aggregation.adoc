@@ -1086,7 +1086,7 @@ image::images/mdc_simplebi_aggregation_rawdata_tab.png[]
 
 |ファイル形式
 |ローデータのダウンロードで利用するファイル形式を指定します。 +
-CSV、EXCEL、SPECIFY（画面で選択）から選択します。未指定の場合は、<<../../../serviceconfig/index.adoc#MdcConfigService, MdcConfigService>> の `aggregationFileSupportType` によって動作します。
+ CSV、EXCEL、SPECIFY（画面で選択）から選択します。未指定の場合は、<<../../../serviceconfig/index.adoc#MdcConfigService, MdcConfigService>> の `rawDataAggregationFileSupportType` によって動作します。
 
 |ファイル名Format
 |ローデータのダウンロード時のファイル名を、GroovyTemplate書式を利用して指定します。 +
