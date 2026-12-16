@@ -93,7 +93,7 @@ TIP: 本手順は、 `Eclipse IDE for Enterprise Java and Web Developers(2023-09
 . Eclipseのメニューバーから `File > Import...` を選択します。
 . `Git > Projects from Git` を選択します。
 . `Clone URI` を選択します。
-. LocationのURIにコピーしたURIが設定されてることを確認します。AuthenticationのUserとPasswordは必要に応じて入力し、ログイン認証してください。
+. LocationのURIにコピーしたURIが設定されていることを確認します。AuthenticationのUserとPasswordは必要に応じて入力し、ログイン認証してください。
 . `master` ブランチを選択します。
 . Destinationの `Directory` にEclipse起動時に指定したワークスペースを指定します。
 . Wizard for Project importで `Import as general project` を選択します。
