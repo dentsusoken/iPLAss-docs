@@ -103,7 +103,7 @@ TIP: When creating the project by template, a GitHub account is necessary. +
 The project can be created with the following steps.
 
 .Get ZIP File
-. At `Clone or download`, click on `Download ZIP` to download the ZIP file.
+. At `Code`, click on `Download ZIP` to download the ZIP file.
 . Decompress the ZIP file, and move the `iplass-skeleton` folder to the root directory of your workspace.
 
 .Import the Project
