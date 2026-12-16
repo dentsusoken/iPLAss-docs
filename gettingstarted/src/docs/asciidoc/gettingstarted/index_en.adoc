@@ -268,8 +268,8 @@ Here, you will enter the information for the first tenant that will be used with
 |===
 +
 .About the Manager ID and password
-TIP: UserId should be over 4 characters long and can be composed only by English characters, numbers, and the specific special character of `-` , `@` , `\_` , `.` +
-Password should be over 6 characters long and only be composed by English characters, numbers, and the following special character: `~!#\\$^&*+;:?/|{}\\.=_,-` .
+TIP: UserId should be at least 4 characters long and can be composed only of English characters, numbers, and the special characters `-`, `@`, `\_`, `.` +
+Password should be at least 6 characters long and can be composed only of English characters, numbers, and the following special characters: `~!#\\$^&*+;:?/|{}\\.=_,-`.
 +
 *iPLAss Setup Interface Screen*
 +
@@ -506,4 +506,4 @@ image::./images/20.detailProduct_en.png[detailProduct,align="left"]
 
 
 == Next Step
-For iPLAss beginners, it would be the best to start with the <<../index.adoc#_Tutorial_,Tutorial>> to learn iPLAss's amazing features.
+For iPLAss beginners, it would be the best to start with the <<../index.adoc#_tutorials,Tutorial>> to learn iPLAss's amazing features.
