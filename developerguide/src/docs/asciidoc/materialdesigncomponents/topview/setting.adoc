@@ -1823,6 +1823,7 @@ org.iplass.mtp.mdc.view.topview.parts.listing.SavedListInterrupter
 .2+|フォルダに対する権限を返します。
 ルートの場合は `folder` が `null` で実行されます。
 `folder` に対して、参照、更新、削除、サブフォルダ作成、アイテム作成の権限を返します。 +
+移動時に必要な権限は<<savedlist_movement_permission, 移動時に必要な条件と権限>>を参照してください。 +
 `needFolderPathInfo` で `true` を返した場合、 `path` にルートからのフォルダ情報が渡されます。
 |path :List<SavedListFolder>
 
@@ -1853,7 +1854,7 @@ org.iplass.mtp.mdc.view.topview.parts.listing.SavedListInterrupter
 |「参照」「サブフォルダ作成」
 
 |保存リスト
-|所有者本人、または他者編集が許可されている +
+|所有者本人、または共有かつ他者編集が許可されている +
 保存リスト自身の「参照」「更新」権限
 |「参照」「アイテム作成」
 |===
