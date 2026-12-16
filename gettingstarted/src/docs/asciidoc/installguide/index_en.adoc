@@ -22,7 +22,7 @@ In order to construct the development environment, please have the following env
 |Eclipse a| One of the followings
 
 * link:http://www.eclipse.org/downloads/[Eclipse IDE for Enterprise Java and Web Developers(2023-09) and higher^] +
-* link:https://willbrains.jp/[Pleiades-Eclipse - MergeDoc Project^] 
+* link:https://willbrains.jp/[Pleiades-Eclipse - MergeDoc Project^]
 |===
 
 === Setting Tomcat
@@ -41,7 +41,7 @@ If there is no existing database and tables for iPLAss, then it is necessary to 
 
 Please follow one of the following methods to create the database and tables.
 
-* Use <<../gettingstarted/index.adoc#, Install and Run>> wizard. 
+* Use <<../gettingstarted/index.adoc#, Install and Run>> wizard.
 * Download link:https://iplass.org/en/downloads/[iPLAss SDK^], and execute the DDL included in the package to create the database and tables.
 
 TIP: When constructing production environment, please utilize the DDL files from iPLAss SDK.
@@ -65,7 +65,7 @@ At `General > Workspace` , change the Text file encoding to `Other（UTF-8）` .
 Make sure the installed JDK shows in `Java > Installed JREs`.
 If it is not there, add it via `Add...`.
 Then check the installed JDK in the list to set it as the default.
-Then, open `Java > Compiler` and check if `Compiler compliance level` is `21`.
+Next, open `Java > Compiler` and check if `Compiler compliance level` is `21`.
 
 .. Setting for Tomcat +
 Add the installed Tomcat in `Server > Runtime Environments`.
@@ -81,7 +81,7 @@ Create a new repository from `Use this template` and clone it, or please downloa
 === Create with Template
 The project can be created by the following steps.
 
-.Make a new repository 
+.Make a New Repository
 . At `Use this template`, click on `Create a new repository` to move to the repository creation page.
 . Specify `Owner` and `Repository name` on the repository creation page to create a repository.
 
@@ -102,7 +102,7 @@ TIP: When creating the project by template, a Github account is necessary. +
 === Create with ZIP File
 The project can be created with the following steps.
 
-.Get ZIP File 
+.Get ZIP File
 . At `Clone or download`, click on `Download ZIP` to download the ZIP file.
 . Decompress the ZIP file, and move the `iplass-skeleton` folder to the root directory of your workspace.
 
@@ -193,7 +193,7 @@ Please change the following items.
 	-->
 
 	・・・
-	
+
 	<service>
 		<interface>org.iplass.mtp.impl.rdb.connection.ConnectionFactory</interface>
 		<!-- DriverManager base ConnectionFactory -->
@@ -207,11 +207,11 @@ Please change the following items.
 		<property name="driver" value="oracle.jdbc.driver.OracleDriver" />
 
         ・・・
-    
+
     </service>
-    
+
     ・・・
-    
+
 	<service>
 		<interface>org.iplass.mtp.impl.lob.LobStoreService</interface>
 
@@ -231,7 +231,7 @@ Please change the following items.
 		-->
 
         ・・・
-    
+
     </service>
 
     ・・・
@@ -240,7 +240,7 @@ Please change the following items.
 		<interface>org.iplass.mtp.impl.mail.MailService</interface>
 
         ・・・
-        
+
 		<!-- ■ for develop only (additional="true) ■ -->
 		<!-- To enable the debug mode for sending mails, Please uncomment the following code.-->
 		<!--
