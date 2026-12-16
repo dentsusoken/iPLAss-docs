@@ -297,11 +297,11 @@ WAMプラグインモジュールに設定したものと同じ文字列を設�
 |local
 
 |lowerCaseResourcePath
-|管理対象サイトのコンテンツ閲覧権限チェックで、コンテンツのURLパスを小文字にしてからAction名にマッピングするかを設定します。Action名のprefix（ `mappingActionPath` ）は小文字にしません。 +
+|管理対象サイトのコンテンツ閲覧権限チェックで、コンテンツのURLパスを小文字に変換してからAction名にマッピングするかを設定します。なお、Action名のprefix（ `mappingActionPath` ）は変換されません。 +
 IISなど、URLパスの大文字小文字を区別しないサーバーの管理対象サイトでtrueにします。 +
-trueにする場合は、Action権限設定のAction名のうち、prefixより後ろを小文字で書いてください。prefixより後ろに大文字を含むAction権限設定は、該当しなくなります。 +
+trueにする場合は、Action権限設定のAction名のうち、URLパスに当たる部分を小文字で書いてください。 +
 trueにすると、Action権限の許可条件のバインド変数 `action` も、URLパスを小文字にしたAction名になります。 +
-URLパスの大文字小文字を区別するサーバー（Tomcat、Linux上のApache HTTP Server、nginx、Node.jsなど）の管理対象サイトでは、trueにしないでください。大文字小文字だけが違う別のコンテンツが、同じAction権限設定でチェックされてしまいます。 +
+URLパスの大文字小文字を区別するサーバー（Apache Tomcatなど）の管理対象サイトではfalseに設定してください。 +
 WAMプラグインモジュールの `protectedPathPattern` と `protectedPattern` の照合には影響しません。
 |false
 
