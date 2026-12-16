@@ -52,7 +52,7 @@ Install and Runによる作成は推奨していません。
 
 === Eclipseの設定
 . ダウンロードしたインストーラを起動します。 +
-`JAVA_HOME` が設定されていない場合、 `javaw.exe` を選択するダイアログが表示されます。
+`JAVA_HOME` が設定されていない場合 `javaw.exe` を選択するダイアログが表示されます。
 JDKのインストール先にある `javaw.exe` を選択してください。
 
 . 起動した画面で `Eclipse IDE for Enterprise Java and Web Developers` を選択し、任意の場所にインストールします。
@@ -75,7 +75,7 @@ JDKのインストール先にある `javaw.exe` を選択してください。
 `Apache Tomcat v10.1` を選択し、事前にインストールしたTomcatのディレクトリを指定します。
 
 +
-TIP: 本手順は、 `Eclipse IDE for Enterprise Java and Web Developers(2023-09)` および、日本語化パッチが未適用の状態であることを前提としています。
+TIP: 本手順は `Eclipse IDE for Enterprise Java and Web Developers(2023-09)` および、日本語化パッチが未適用の状態であることを前提としています。
 
 == プロジェクトの作成
 プロジェクトは https://github.com/dentsusoken/iplass-skeleton[GitHub^] 上に作成されたテンプレートリポジトリを利用します。
@@ -259,7 +259,7 @@ TIP: プロキシサーバを利用する場合は、以下を参考に `gradle.
 <2> 利用するDBにあわせてコメント化またはコメント化解除
 <3> 作成したDBにあわせて変更
 <4> MySQL、PostgreSQLの場合はコメント化解除
-<5> バイナリファイルの格納先に任意のパスを設定（Windowsの場合、 `C:\iPLAss\binary` 等）
+<5> バイナリファイルの格納先に任意のパスを設定（Windowsの場合 `C:\iPLAss\binary` 等）
 <6> コメント化解除、ただし開発環境のみ利用すること
 
 
@@ -272,7 +272,7 @@ TIP: プロキシサーバを利用する場合は、以下を参考に `gradle.
 * 実行パス： プロジェクト直下 +
 * 実行するコマンド： `gradlew runTenantBatch` +
 . 起動した画面で `Create Default Tenant` をクリックします。
-. ダイアログで `name（テナント名）` 、 `AdminUserId（管理者ユーザーID）` 、 `AdminUserPassword（管理者ユーザーパスワード）` を入力し、 `Create` をクリックします。 +
+. ダイアログで `name（テナント名）`、`AdminUserId（管理者ユーザーID）`、`AdminUserPassword（管理者ユーザーパスワード）` を入力し `Create` をクリックします。 +
 ダイアログ画面のLogに「Execute Result : SUCCESS」が表示されたことを確認後、ダイアログを閉じてください。
 
 TIP: テナント作成時はDBA権限を持つユーザーをmtp-service-config.xmlに設定してください。
@@ -286,10 +286,10 @@ TIP: 管理者ユーザーIDには4文字以上の英数字および `-` (マイ
 サーバを起動し、ブラウザからテナントにアクセスします。
 
 === サーバの起動
-. プロジェクトのルートで右クリックし、 `Run As > Run on Server` を実行します。
+. プロジェクトのルートで右クリックし `Run As > Run on Server` を実行します。
 （次回以降は `Server` Viewから起動できます。）
 
-. `Tomcat v10.1 Server` を選択して、 `Finish` をクリックしてください。
+. `Tomcat v10.1 Server` を選択して `Finish` をクリックしてください。
 `Always use this server when running this project` をチェックしておくと、次回Server起動時にそのまま実行できます。
 +
 TIP: `Tomcat admin port` の設定が「-」になっている場合、Tomcatの起動に失敗します。使用されていない適当なポート「8015」などを設定してください。
