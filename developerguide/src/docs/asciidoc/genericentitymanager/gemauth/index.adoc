@@ -29,8 +29,8 @@ GEM機能(汎用画面やTopViewなど)を利用することができる権限�
 |===
 2+|権限|AppAdmin|GemUser
 .6+|Entity権限|mtp.auth.* a|Group:: 参照更新可能
-User:: 参照更新可能 +
-* admin権限を持つユーザーの登録・更新（パスワードリセット含む）・削除は、admin権限を持つユーザーか特権実行のみ可能です。
+User:: 参照更新可能
+* 管理者権限の付与、および管理者権限を持つユーザーの登録・更新（パスワードリセット含む）・削除は、管理者権限を持つユーザーか特権実行のみ可能です。
 その他:: 参照のみ|参照のみ
 |mtp.listing.*|参照更新可能 a|SavedList:: ownerかshared=trueの参照可能、ownerかcanOthersEdit=trueの更新可能
 SavedListFolder:: 参照のみ(TopViewで更新系が可能の場合は、特権実行にて実行)
