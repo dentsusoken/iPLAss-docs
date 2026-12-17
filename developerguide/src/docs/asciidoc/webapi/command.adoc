@@ -300,7 +300,7 @@ Use Custom Content-Security-Policy::
 WebApiServiceの `enableDefaultSecurityHeaders` プロパティが `true` の場合だけ本設定項目が機能します。
 既定のヘッダー値は、WebApiServiceの `defaultContentSecurityPolicy` プロパティの値を利用します。
 特定のMIMEタイプで既定のCSP設定を除外したい場合は、 `contentSecurityPolicyExcludedContentTypes` を設定してください。 +
-詳しくは<<../../serviceconfig/index.adoc#WebApiService, WebApiServiceの説明>>のプロパティの説明を参照してください。
+詳しくは<<../../serviceconfig/index.adoc#WebApiService, WebApiService>>のプロパティの説明を参照してください。
 |===
 
 .Parameter Mappings
@@ -827,4 +827,3 @@ public class TutorialCommand implements Command {
     }
 }
 ----
-

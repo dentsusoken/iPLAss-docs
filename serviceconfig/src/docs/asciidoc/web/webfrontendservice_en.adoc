@@ -112,10 +112,11 @@ Content-Security-Policy:: The value of `streamResultContentSecurityPolicy` prope
 If false is specified, all security headers including X-Content-Type-Options will not be added. +
 The default is true.
 | streamResultContentSecurityPolicy | String | Specify the value of the Content-Security-Policy header to be added to the StreamResult response. +
-The default value is `sandbox; default-src 'none'; style-src 'unsafe-inline'`.
+The default value is `sandbox; default-src 'none'; style-src 'unsafe-inline'`. +
+If a value not containing the `sandbox` directive is specified, a warning log will be output at startup.
 | contentSecurityPolicyExcludedContentTypes | String, Multiple | Specify the content types to exclude from adding the Content-Security-Policy header. +
-The parameterized content type will be judged by the lowercase content type excluding the parameter. For example, `text/html; charset=UTF-8` will be judged as `text/html`.
-Even if this setting item is excluded, the X-Content-Type-Options header will still be added.
+Content types are compared case-insensitively, ignoring parameters. For example, `Text/HTML; charset=UTF-8` is compared as `text/html`. +
+Even for content types excluded by this setting, the X-Content-Type-Options header is still added.
 |===
 
 [[RequestRestriction]]

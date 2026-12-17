@@ -51,9 +51,10 @@ Content-Security-Policy:: `defaultContentSecurityPolicy` プロパティの設�
 false が指定された場合、X-Content-Type-Optionsも含めすべてのセキュリティヘッダーを付与しません。 +
 既定値は true です。
 | defaultContentSecurityPolicy | String | WebApiのレスポンスに付与するContent-Security-Policyヘッダーの値を指定します。 +
-既定値は `sandbox; default-src 'none'; style-src 'unsafe-inline'` です。
+既定値は `sandbox; default-src 'none'; style-src 'unsafe-inline'` です。 +
+`sandbox` ディレクティブを含まない値を指定した場合、起動時に警告ログが出力されます。
 | contentSecurityPolicyExcludedContentTypes | String、複数指定可 | Content-Security-Policyヘッダーの付与を除外するコンテンツタイプを指定します。 +
-パラメータ付きのコンテンツタイプを指定しても、パラメータを除いた小文字のコンテンツタイプが判定されます。例えば、`text/html; charset=UTF-8` の場合は `text/html` を判定します。
+パラメータおよび大文字小文字を区別せずに判定します。例えば、`Text/HTML; charset=UTF-8` は `text/html` として判定します。 +
 本設定項目で除外対象となった場合でも、X-Content-Type-Optionsヘッダーは付与されます。
 |===
 
