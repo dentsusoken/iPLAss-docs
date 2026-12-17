@@ -27,10 +27,10 @@ Know Narrator Chat API の詳細については、link:https://knownarratordocs-
 状態に対応しており、保持する値は以下の通りです。
 
 .状態に保存する内容
-* 会話ID
+* 対話ID
 
-会話IDを引き継ぐことで、前回の会話の内容を引き継いだ継続的な会話を行うことができます。 +
-継続した会話を行う場合は、レスポンスの `next` メソッドを利用して、会話IDを引き継いだ次のリクエストを作成してください。
+対話IDを引き継ぐことで、前回の対話の内容を引き継いだ継続的な対話を行うことができます。 +
+継続した対話を行う場合は、レスポンスの `next` メソッドを利用して、対話IDを引き継いだ次のリクエストを作成してください。
 
 設定項目は次の通りです。
 
@@ -67,10 +67,10 @@ Know Narrator Search API の詳細については、link:https://knownarratordoc
 状態に対応しており、保持する値は以下の通りです。
 
 .状態に保存する内容
-* 会話ID
+* 対話ID
 
-会話IDを引き継ぐことで、前回の会話の内容を引き継いだ継続的な会話を行うことができます。 +
-継続した会話を行う場合は、レスポンスの `next` メソッドを利用して、会話IDを引き継いだ次のリクエストを作成してください。
+対話IDを引き継ぐことで、前回の対話の内容を引き継いだ継続的な対話を行うことができます。 +
+継続した対話を行う場合は、レスポンスの `next` メソッドを利用して、対話IDを引き継いだ次のリクエストを作成してください。
 
 設定項目は次の通りです。
 
@@ -203,9 +203,10 @@ Tools、Include Citations、Structured Output Config - Json Schema の設定値�
 .実行完了を待機しないメソッド
 * `getConversationId()`: 対話IDを取得します。
 * `getAgentId()`: エージェントIDを取得します。
-* `getRunStatus()`: ステータス取得API を1回呼び出し、実行ステータス（`queued`、`running`、`completed`、`failed`）を取得します。 +
+* `getRunStatus()`: ステータス取得API を1回呼び出し、実行ステータス（`queued`、`running`、`completed`、`failed`、`cancelled`）を取得します。 +
+`cancelled` は、Know Narrator の画面で生成中の対話がキャンセルされた場合のステータスです。 +
 実行が終了した後は、保持した結果を返却し、ステータス取得API は呼び出しません。
-* `isDone()`: 実行が終了（`completed` もしくは `failed`）しているかを取得します。
+* `isDone()`: 実行が終了（`completed`、`failed` もしくは `cancelled`）しているかを取得します。
 
 .実行完了を待機するメソッド
 * `getText()` などの応答データ取得メソッド
@@ -216,7 +217,8 @@ Tools、Include Citations、Structured Output Config - Json Schema の設定値�
 実行完了を待機するメソッドは、Polling Interval (ms) の間隔でステータスを確認し、実行が終了したのちに対話詳細を取得します。 +
 待機は呼び出し元のスレッドで行われます。実行時間の長いエージェントの完了を、画面リクエストの処理中に待機しないよう注意してください。 +
 対話詳細の取得は1回のみ行われ、以降は保持した結果を返却します。 +
-実行ステータスが `failed` となった場合や、Polling Timeout (ms) を超えても実行が終了しない場合は、`SystemException` がスローされます。
+実行ステータスが `failed` となった場合や、Polling Timeout (ms) を超えても実行が終了しない場合は、`SystemException` がスローされます。 +
+実行ステータスが `cancelled` となった場合は、`ApplicationException` がスローされます。
 
 対話詳細のメッセージ（`KnowNarratorKnowledgeAgentConversationResponse.Message`）からは、以下の情報を参照することができます。
 
