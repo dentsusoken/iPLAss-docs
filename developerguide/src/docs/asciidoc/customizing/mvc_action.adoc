@@ -670,7 +670,7 @@ Range対応する場合は、同一リクエストパラメータで同一の結
 ※対象データが、BinaryReference、byte[]もしくは、RequestContextにContentLength AttributeNameに指定されるキーで、ContentLengthの値が設定されていること。
 
 |Use Custom Content-Security-Policy |
-レスポンス返却時のContent-Security-Policyヘッダーの設定をコントロールします。 +
+[[Result-Stream-UseCustomContentSecurityPolicy]]レスポンス返却時のContent-Security-Policyヘッダーの設定をコントロールします。 +
 チェックした場合、フレームワークは既定のContent-Security-Policyヘッダーを付与しません。コマンドがCSPヘッダーを設定している場合は、そのポリシーが適用されます。
 アップロードファイルなど信頼できない内容を返す場合は、コマンドで適切なCSP（sandbox など）を設定してください。 +
 チェックしない場合、既定CSPヘッダーの付与対象となります。実際に付与されるかは、実行時の設定およびレスポンスのContent-Typeに依存します。
