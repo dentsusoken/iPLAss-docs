@@ -1741,7 +1741,8 @@ Top画面に保存リストPartsを表示したくない場合で、保存リス
 |can create folder
 |フォルダを作成可能かを設定します（デフォルト：可） +
 作成可能とした場合は、 `保存リスト` のタブに `フォルダの作成` ボタンが表示されます。
-またポップアップに `フォルダの作成` が表示されます。
+またポップアップに `フォルダの作成` が表示されます。 +
+作成不可とした場合は、フォルダの作成に加え、フォルダの名前変更と移動もできません（保存リストの移動は可能です）。
 
 |can delete folder
 |フォルダを削除可能かを設定します（デフォルト：不可） +
@@ -1822,6 +1823,7 @@ org.iplass.mtp.mdc.view.topview.parts.listing.SavedListInterrupter
 .2+|フォルダに対する権限を返します。
 ルートの場合は `folder` が `null` で実行されます。
 `folder` に対して、参照、更新、削除、サブフォルダ作成、アイテム作成の権限を返します。 +
+移動時に必要な権限は<<savedlist_movement_permission, 移動時に必要な条件と権限>>を参照してください。 +
 `needFolderPathInfo` で `true` を返した場合、 `path` にルートからのフォルダ情報が渡されます。
 |path :List<SavedListFolder>
 
@@ -1833,6 +1835,28 @@ org.iplass.mtp.mdc.view.topview.parts.listing.SavedListInterrupter
 `savedList` に対して、参照、更新、削除の権限を返します。 +
 `needFolderPathInfo` で `true` を返した場合、 `path` にルートからのフォルダ情報が渡されます。
 |path :List<SavedListFolder>
+|===
+
+[[savedlist_movement_permission]]
+.移動時に必要な条件と権限
+フォルダまたは保存リストを移動する場合、移動元と移動先に以下の条件・権限が必要です。
+
+[cols="1,3a,3a",options="header"]
+|===
+|移動対象
+|移動元に必要な条件
+|移動先に必要な権限
+
+|フォルダ
+|`can create folder` が可 +
+ルートフォルダではない +
+移動するフォルダ自身の「参照」「更新」権限
+|「参照」「サブフォルダ作成」
+
+|保存リスト
+|所有者本人、または共有かつ他者編集が許可されている +
+保存リスト自身の「参照」「更新」権限
+|「参照」「アイテム作成」
 |===
 
 .SavedListInterrupterの例
