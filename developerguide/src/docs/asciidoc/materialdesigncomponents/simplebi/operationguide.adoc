@@ -61,7 +61,7 @@ image::images/mdc_simplebi_structure_mobile.png[]
 [[mdc_simplebi_ope_item]]
 ==== アイテムの操作
 
-`アイテム` には、Aggregation定義（集計タイプ： Cube）で設定されたアイテムと、ユーザーが追加したアイテムがツリー形式で表示されます。
+`アイテム` には、Aggregation定義（集計種別： Cube）で設定されたアイテムと、ユーザーが追加したアイテムがツリー形式で表示されます。
 
 .アイテムの選択
 アイテムをクリックすると選択状態になります。
@@ -238,7 +238,7 @@ Sum(${1}) / Count(${1})
 |表示方法|説明
 
 |ローデータ
-|集計せず、Cubeのデータをそのまま表示します。<<mdc_simplebi_aggregation_rawdata, Aggregation定義のローデータ出力>>が有効な場合のみ選択できます。
+|集計せず、Cubeのデータをそのまま表示します。<<mdc_simplebi_aggregation_rawdata, Aggregation定義のローデータの出力を許可する>>が有効な場合のみ選択できます。
 
 |単純集計
 |集計軸ごとの集計結果を表形式で表示します。
@@ -270,8 +270,8 @@ Sum(${1}) / Count(${1})
 |ピラミッド
 |ピラミッドで表示します。
 
-|ポーラエリア
-|ポーラエリアチャートで表示します。
+|ポーラーチャート
+|ポーラーチャートで表示します。
 |===
 
 表示方法を変更すると、画面右側の `集計軸と集計項目` が表示方法に合わせたものに切り替わります。
@@ -529,10 +529,6 @@ image::images/mdc_simplebi_save_dialog.png[]
 
 |他者編集
 |保存した保存リストを元に、他のユーザーが集計画面を編集できるようにします。
-
-|保存形式
-|`条件を保存` の場合は、集計条件のみ保存します。保存リストを開くと、保存された条件で最新のデータを集計します。 +
-`スナップショットを保存` の場合は、集計条件とデータを保存します。保存リストを開くと、保存時のデータが表示されます。
 |===
 
 NOTE: `保存` ボタンは、Aggregation定義で<<mdc_simplebi_aggregation_common_setting, `保存リストを使用する`>>が有効な場合のみ表示されます。また、集計結果が存在しない場合は押下できません。
@@ -542,25 +538,35 @@ NOTE: `保存` ボタンは、Aggregation定義で<<mdc_simplebi_aggregation_com
 [[mdc_simplebi_ope_result]]
 ==== 集計結果
 
-`表示方法` に応じて、集計結果が表示されます。
+`表示方法` に応じて、集計表、グラフ、ローデータのいずれかが表示されます。
+検索結果が0件の場合は、 `検索結果がありません` と表示されます。
+
+[[mdc_simplebi_ope_result_table]]
+.集計表
+
+集計データを行列形式で表示します。
 
 * 単純集計表 +
-image::images/mdc_simplebi_result_simple.png[]
+image:images/mdc_simplebi_result_simple.png[]
 +
-* 列ヘッダーをクリックすると、その列で昇順・降順のソートを切り替えられます。
-* `合計を表示する` が有効な場合は、合計行が表示されます。設定の詳細は<<mdc_simplebi_aggregation_graph_common_settings, グラフ共通設定>>を参照してください。
+** 列ヘッダーをクリックすると、その列を基準に昇順・降順のソートを切り替えられます。ヘッダーは集計が完了した後に操作できます。
+** `合計を表示する` が有効な場合は、合計行が表示されます。累計関数（累計、カウントの累計）を使用している場合は表示されません。設定の詳細は<<mdc_simplebi_aggregation_graph_common_settings, グラフ共通設定>>を参照してください。
 
 * クロス集計表 +
-image::images/mdc_simplebi_result_crosstab.png[]
+image:images/mdc_simplebi_result_crosstab.png[]
 +
-* 表頭と表側の組み合わせで、クロス集計表が表示されます。
-* `系列1` を設定すると、系列ごとにクロス集計表が作成されます。
+** 表頭と表側の組み合わせで、クロス集計表が表示されます。
+** `系列1` を設定すると、系列ごとにクロス集計表が作成されます。各クロス集計表の下に系列の値が表示されます。
+** `合計を表示する` が有効な場合は、合計行と合計列が表示されます。累計関数を使用している場合は表示されません。
 
+* グラフ表示時の集計表 +
+グラフを表示する表示方法では、 `集計表を表示する` が有効な場合に、グラフの下に単純集計表が表示されます。 `グラフと集計表を並べて表示` が有効な場合は、グラフと集計表が横に並びます。設定の詳細は<<mdc_simplebi_aggregation_displaysetting, 表示設定>>を参照してください。
+
+[[mdc_simplebi_ope_result_graph]]
 .グラフ
-image::images/mdc_simplebi_result_chart.png[]
-
 `表示方法` で指定したグラフを、 `集計軸と集計項目` を元に表示します。
-`表示設定` のグラフ設定項目を操作することで、見た目をカスタマイズできます。各設定項目の詳細は<<mdc_simplebi_aggregation_graph_common_settings, グラフ共通設定>>および各グラフタイプの説明を参照してください。
+グラフの表示内容（軸の設定や詳細な表示設定）は、Aggregation定義の集計結果設定で指定されます。利用者は `表示設定` で、系列の色や基準線などを変更できます。各設定項目の詳細は<<mdc_simplebi_aggregation_graph_common_settings, グラフ共通設定>>および各グラフタイプの説明を参照してください。
+
 以下のグラフをサポートしています。
 
 * 折れ線グラフ +
@@ -579,21 +585,18 @@ image:images/mdc_simplebi_chart_scatter.png[]
 image:images/mdc_simplebi_chart_radar.png[]
 * ピラミッド +
 image:images/mdc_simplebi_chart_pyramid.png[]
-* ポーラエリア +
+* ポーラーチャート +
 image:images/mdc_simplebi_chart_polararea.png[]
 
-* 折れ線グラフ、棒グラフ、ドーナツグラフで `系列2` を設定した場合は、系列2の値ごとにグラフが分割されて表示されます。
-* `集計表を表示する` が有効な場合は、グラフとあわせて単純集計表が表示されます。 `グラフと集計表を並べて表示` が有効な場合は、グラフと集計表が横に並びます。設定の詳細は<<mdc_simplebi_aggregation_displaysetting, 表示設定>>を参照してください。
-
+[[mdc_simplebi_ope_result_rawdata]]
 .ローデータ
+
 `表示方法` で `ローデータ` を選択した場合は、 `項目` に指定したアイテムの、集計していないデータが表示されます。
 
 image::images/mdc_simplebi_result_rawdata.png[]
 
 ローデータの取得件数は、<<mdc_simplebi_aggregation_rawdata, Aggregation定義の `ローデータ取得件数`>>で指定された件数（未指定の場合は100件）が1ページの表示件数になります。
 ページャーで、前後のページを表示できます。
-
-検索結果が0件の場合は、 `検索結果がありません` と表示されます。
 
 [[mdc_simplebi_ope_menu]]
 ==== メニュー
@@ -603,7 +606,7 @@ image::images/mdc_simplebi_result_rawdata.png[]
 image::images/mdc_simplebi_context_menu.png[]
 
 .ローデータ
-<<mdc_simplebi_aggregation_rawdata, Aggregation定義でローデータ出力>>が有効な場合に、 `ローデータ` メニューが表示されます。
+<<mdc_simplebi_aggregation_rawdata, Aggregation定義でローデータの出力を許可する>>が有効な場合に、 `ローデータ` メニューが表示されます。
 集計データの元となったローデータに関する操作です。
 
 * 表示 +
@@ -687,4 +690,4 @@ image::images/mdc_simplebi_download_dialog.png[]
 選択可能な文字コードは、<<../../../serviceconfig/index.adoc#MdcConfigService, MdcConfigService>> の `csvDownloadCharacterCode` で設定します。
 |===
 
-NOTE: ダウンロードボタンの表示は、<<mdc_simplebi_aggregation_filedownload, Aggregation定義の `ファイルダウンロードを許可`>>で制御します。ローデータのダウンロードを許可する場合は、<<mdc_simplebi_aggregation_rawdata, `ローデータ出力`>>も有効にしてください。
+NOTE: ダウンロードボタンの表示は、<<mdc_simplebi_aggregation_filedownload, Aggregation定義の `ファイルダウンロードを許可`>>で制御します。ローデータのダウンロードを許可する場合は、<<mdc_simplebi_aggregation_rawdata, `ローデータの出力を許可する`>>も有効にしてください。

@@ -8,12 +8,50 @@
 == 簡易BI
 
 MDC版の簡易BIは、ユーザー自身が自由に項目を指定して、動的に集計やグラフ作成を行える機能です。 +
-簡易BIにはデータソースとしてCubeを指定したキューブ集計があります。
+データソースとなるCubeを指定して集計する「キューブ集計」画面を提供します。
 
-MDCでは、Aggregation定義の集計タイプに `Cube` を指定することでキューブ集計画面を構成します。
-エンティティを対象に、集計式やグラフを管理者が事前に定義して利用する定型集計（Simple/Crosstab）とは異なり、ユーザーが画面上で集計軸や集計項目、表示方法、フィルター条件を操作して集計できます。
+MDCでは、Aggregation定義の集計種別に `Cube` を指定することでキューブ集計画面を構成します。
+Entityを対象に、集計式やグラフを管理者が事前に定義して利用する定型集計（Simple/Crosstab）とは異なり、ユーザーが画面上で集計軸や集計項目、表示方法、フィルター条件を操作して集計できます。
 
 NOTE: GEM版の簡易BIについては<<../../simplebi/index.adoc#simplebi, 簡易BI（GEM）>>を参照してください。Cube定義の内容はGEM版とMDC版で共通です。
+
+=== 利用までの流れ
+
+管理者が簡易BIを利用可能にするまでの流れは、次のとおりです。
+
+. <<mdc_simplebi_cube_create, Cubeを作成>>し、<<mdc_simplebi_cube_setting, 設定>>します。
+. Cubeのデータを<<mdc_simplebi_cube_load, ロード>>します。メモリへのロードを使用する場合に必要です。
+. <<mdc_simplebi_aggregation_create, Aggregationを作成>>します（集計種別： `Cube` ）。
+. <<mdc_simplebi_aggregation_setting, Aggregation定義を設定>>します（Cube Tree、フィルター項目、表示設定、集計表設定など）。
+. <<mdc_simplebi_aggregation_view, メニューへ登録>>します。
+. <<mdc_simplebi_cube_permission, 権限>>を設定します。
+
+利用者の操作方法は、<<mdc_simplebi_operationguide, 操作説明>>を参照してください。
+
+=== 用語の対応
+
+操作説明（集計画面）と設定（AdminConsole）で、同じものを異なる名称で呼んでいる場合があります。
+
+[cols="1,1,1", options="header"]
+|===
+|概念|集計画面（操作説明）|AdminConsole（設定）
+
+|集計結果の見せ方
+|表示方法
+|表示タイプ
+
+|集計画面に表示される項目
+|アイテム
+|Cube Tree / Cube Itemのノード
+
+|独自に定義する集計
+|独自の集計関数
+|Custom Measure / Function
+
+|キューブ集計の機能名
+|簡易BI（キューブ集計）
+|Aggregation定義（集計種別： `Cube` ）
+|===
 
 include::operationguide.adoc[]
 

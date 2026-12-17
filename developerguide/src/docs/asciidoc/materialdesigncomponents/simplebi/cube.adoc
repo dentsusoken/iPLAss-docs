@@ -2,7 +2,7 @@
 == Cubeの管理
 
 集計表やグラフに利用する各項目を設定する機能です。
-作成したCubeは、Aggregation（集計タイプ：Cube）から利用します。
+作成したCubeは、Aggregation（集計種別：Cube）から利用します。
 
 Cube定義はGEM版の簡易BIと共通です。Cubeの作成やデータソースごとの詳細な設定項目は、<<../../simplebi/index.adoc#cube, Cubeの管理（GEM）>>を参照してください。
 ここでは、MDC版の簡易BIで特に考慮が必要な内容を説明します。
@@ -40,7 +40,7 @@ Cubeタイプごとの概要は以下のとおりです。詳細な設定項目�
 NOTE: CSV、JDBCを利用する場合は、<<../../../serviceconfig/index.adoc#CubeService, CubeService>>の `enablePhysicalResourceLoading` をtrueに設定する必要があります。
 
 [[mdc_simplebi_cube_item]]
-=== Cube Itemの設定とMDCの画面
+=== Cube Itemの設定
 
 MDC版の簡易BIの `アイテム` には、Cube定義の `Cube Items` を元に作成された、アイテムのツリーが表示されます。
 ツリーに表示する内容は、Aggregation定義の<<mdc_simplebi_aggregation_cubetree, Cube Tree>>で変更できます。
@@ -77,8 +77,8 @@ Cube Itemの以下の設定は、集計画面での操作に影響します。
 [[mdc_simplebi_cube_load]]
 === データのロード
 
- メモリへのロードを使用するCubeでは、データをメモリ上にロードして集計に利用します。
- 以下は、メモリへのロードを使用する場合の説明です。Entity、JDBC、Derivedの `対象データをメモリにロード` の設定については、<<../../simplebi/index.adoc#cube_setting, 設定（GEM）>>を参照してください。
+メモリへのロードを使用するCubeでは、データをメモリ上にロードして集計に利用します。
+以下は、メモリへのロードを使用する場合の説明です。Entity、JDBC、Derivedの `対象データをメモリにロード` の設定については、<<../../simplebi/index.adoc#cube_setting, 設定（GEM）>>を参照してください。
 
 [cols="1,4a", options="header"]
 |===

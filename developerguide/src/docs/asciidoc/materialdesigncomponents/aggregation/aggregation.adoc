@@ -4,7 +4,7 @@
 [[create_aggregation]]
 === Aggregationの作成
 Aggregationアイコンを右クリックして `集計情報を作成する` を選択してください。
-集計タイプ（Simple/Crosstab）とエンティティ定義名を選択してください。
+集計種別（Simple/Crosstab/Cube）と、Entity定義名（集計種別がCubeの場合はCube定義名）を選択してください。
 
 [[aggregation_setting]]
 === 設定
@@ -19,16 +19,30 @@ Aggregationアイコンを右クリックして `集計情報を作成する` �
 |設定値
 
 |集計種別
-|集計種別を選択します。MDCのAggregationでは、 `Simple` または `Crosstab` を選択します。
+|集計種別を選択します。`Simple` 、 `Crosstab` 、 `Cube` から選択します。
 
 Simple:: 定型集計、Entityのデータを集計して一覧表示する
 Crosstab:: 定型集計、Entityのデータをクロス集計して表示する
+Cube:: キューブ集計（簡易BI）。Cubeのデータを、ユーザー自身が集計軸や集計項目を操作して集計します。 +
+集計種別を変更すると、変更後の集計種別の初期状態で画面が再構成されます。名前、表示名、説明以外の設定は引き継がれません。
 
 |Entity定義名
-|集計対象となるEntity定義名を選択します。必須項目です。
+|集計種別が `Simple` 、 `Crosstab` の場合に、集計対象となるEntity定義名を選択します。必須項目です。
+
+|Cube定義名
+|集計種別が `Cube` の場合に、集計対象のCubeを選択します。必須項目です。 +
+Cube定義名を変更すると確認ダイアログが表示されます。確定すると、変更後のCubeを元に、次の設定が初期化されます。キャンセルした場合は、変更前のCube定義名に戻ります。 +
+
+* <<../simplebi/index.adoc#mdc_simplebi_aggregation_cubetree, Cube Tree>>：変更後のCubeのアイテムを元に、ツリーが再作成されます。
+* <<../simplebi/index.adoc#mdc_simplebi_aggregation_custommeasure, Custom Measure / Function>>：設定した内容がクリアされます。
+* <<../simplebi/index.adoc#mdc_simplebi_aggregation_filter, フィルター項目>>：設定した内容がクリアされます。
+* <<../simplebi/index.adoc#mdc_simplebi_aggregation_rawdata, ローデータ設定>>の `ローデータ項目` ：設定した内容がクリアされます。
+* <<../simplebi/index.adoc#mdc_simplebi_aggregation_aggregate, 集計表設定>>：表示タイプごとの集計軸、集計項目に設定したアイテムがクリアされます。
+
+変更前のCubeに依存する設定が残らないように、Cube定義名を変更した場合は、上記の設定を再度行ってください。
 
 |集計を特権で行う
-|権限設定に関わらず集計を行います。集計対象Entityの参照権限がないユーザーにも集計結果を閲覧させる場合などに利用します。
+|権限設定に関わらず集計を行います。集計対象のEntity（集計種別が `Cube` の場合はCube）の参照権限がないユーザーにも集計結果を閲覧させる場合などに利用します。
 
 |保存リストを使用する
 |チェックを入れると保存リストを利用できます。未選択の場合は、フィルター条件と結果の絞り込みで `保存リストから` を選択できず、集計画面の `保存` ボタンとローデータメニューの `リストに保存` も表示されません。
@@ -40,11 +54,11 @@ Crosstab:: 定型集計、Entityのデータをクロス集計して表示する
 画面右側のEntityプロパティ一覧から、フィルター項目とするプロパティをフィルター項目の表へドラッグ&ドロップします。
 同じプロパティを重複して登録することはできません。登録した項目は並べ替えでき、複数選択して `削除` できます。
 
-image::../simplebi/images/mdc_simplebi_filter_setting.png[]
+image::images/mdc_aggregation_filter_setting.png[]
 
 フィルター項目をダブルクリックするか、鉛筆アイコンをクリックすると、フィルター設定ダイアログが表示されます。
 
-image::../simplebi/images/mdc_simplebi_filter_edit_dialog.png[]
+image::images/mdc_aggregation_filter_edit_dialog.png[]
 
 [cols="1,4a", options="header"]
 |===
@@ -69,7 +83,7 @@ image::../simplebi/images/mdc_simplebi_filter_edit_dialog.png[]
 集計画面のフィルター条件に初期値を設定するGroovyScriptを記述します。
 フィルター項目の設定欄にある `編集` ボタンをクリックすると、スクリプト編集ダイアログが表示されます。
 
-image::../simplebi/images/mdc_simplebi_defaultfilter_script_dialog.png[]
+image::images/mdc_aggregation_defaultfilter_script_dialog.png[]
 
 スクリプトには、`initCondMap`、`user`、`request`、`session` がバインドされます。
 
@@ -95,7 +109,7 @@ a|フィルタ時の比較演算子、指定できるのは以下となります
  * GT: より大きい
  * LE: 以下
  * GE: 以上
- * RG: 範囲指定（範囲指定の場合のみ下記のように to パラメータが必要となります）
+ * RG: 範囲指定（範囲指定の場合は `xxx_to_y` が必要です）
  * RD: 相対範囲(日付)
  * RDT: 相対範囲(日時)
  * NNL: 値が設定されている
@@ -103,17 +117,29 @@ a|フィルタ時の比較演算子、指定できるのは以下となります
  * SL: 保存リストから
 
 |xxx_y
-|フィルタ時の値、型によって指定の際の制約あり
+|フィルタ時の値（範囲指定の場合は、from値）です。型によって指定の際の制約があります。
 
 Boolean型:: trueまたはfalse
-Date型:: yyyyMMdd形式
-Datetime型:: yyyyMMddHHmmss形式
-Reference型:: エンティティのOID
+Date型:: `yyyy-MM-dd` 形式
+Datetime型:: `yyyy-MM-dd HH:mm:ss` 形式（ミリ秒 `.SSS` を付けることもできます）
+Reference型:: EntityのOID
 Select型:: SelectValueのvalue値
-Time型:: HHmmss形式
+Time型:: `HH:mm:ss` 形式
+
+|xxx_to_y
+|範囲指定（RG）の場合の、to値です。
+
+|xxx_in_y
+|いずれかと等しい（IN）の場合の値です。複数の値は、カンマ区切りで指定します。
+
+|xxx_dateRange_y
+|相対範囲(日付、日時)（RD、RDT）の場合の、相対範囲の値です。
+
+|xxx_savedList_y
+|保存リストから（SL）の場合の値です。 `oid:colIndex` の形式で指定します。 `oid` は保存リストのOID、 `colIndex` は保存リストの列インデックスです。 `保存リストを使用する` が有効な場合のみ利用できます。
 |===
 
-xxxはプロパティ名、集計定義のフィルタ設定のプロパティ定義名をそのまま設定(参照先の項目等は.付きで)
+xxxは、集計種別が `Simple` 、 `Crosstab` の場合は、フィルタ設定のプロパティ定義名をそのまま設定します（参照先の項目等は `.` 付きで指定します）。集計種別が `Cube` の場合は、Cube Treeのノードの `名前` を指定します。Cube Treeのノードの名前は、値式やプロパティ定義名ではない点に注意してください。 +
 yはインデックス（同一項目で複数指定の場合に注意）、0から指定して下さい。
 
 以下はスクリプトの記述例になります。
@@ -131,7 +157,7 @@ initCondMap.put("point_0", "50");
 
 `表示設定` タブでは、集計画面の初期表示と表示方法を設定します。
 
-image::../simplebi/images/mdc_simplebi_aggregation_display_tab.png[]
+image::images/mdc_aggregation_display_tab.png[]
 
 [cols="1,4a", options="header"]
 |===
@@ -141,24 +167,29 @@ image::../simplebi/images/mdc_simplebi_aggregation_display_tab.png[]
 |`編集` ボタンをクリックすると、集計画面内に埋め込むカスタムテンプレートの設定ダイアログが表示されます。設定済みの場合はボタンの表示が `編集(*)` になります。設定内容は<<ag_editcustomviewScript, カスタムテンプレートの編集>>を参照してください。
 
 |初期非表示
-|初期表示時には集計結果を表示せず、検索実行後に表示します。
+|初期表示時には集計結果を表示せず、検索実行後に表示します。 +
+Cube集計では、この設定が有効な場合も `検索する` ボタンが表示され、ボタンをクリックして集計を実行します。
 
 |集計表を表示する
 |集計結果の表を表示します。
 
-|グラフを表示する
+|グラフを表示する（Simple、Crosstab）
 |グラフを表示します。
 
-|集計表の上にグラフを表示する
+|集計表の上にグラフを表示する（Simple、Crosstab）
 |集計表の上部にグラフを表示します。未選択の場合は集計表の下に表示します。集計表とグラフの両方を表示する場合に利用できます。
 
 |グラフと集計表を並べて表示
 |集計表とグラフを横に並べて表示します。集計表とグラフの両方を表示する場合に利用できます。
 `集計表の上にグラフを表示する` が有効な場合は、左側に集計表、右側にグラフを表示します。
+
+|明示的な検索ボタンを表示する（Cube）
+|チェックすると、集計画面に `検索する` ボタンが表示されます。チェックした場合、 `初期非表示` の設定に関わらず、画面初期化時には検索されません。ユーザーが `検索する` をクリックして、初回の集計を実行します。 +
+初回検索後も、集計項目や集計軸、フィルター条件などを変更しただけでは自動的に再集計されません。
 |===
 
 [[ag_editcustomviewScript]]
-===== カスタムテンプレートの編集
+.カスタムテンプレートの編集
 
 `表示設定` の `カスタムテンプレート` の `編集` ボタンから、集計画面に表示するGroovyTemplateを設定します。
 HTML、スクリプト、Vue.jsのSFC形式などを利用できます。
@@ -178,7 +209,14 @@ HTML、スクリプト、Vue.jsのSFC形式などを利用できます。
 |GroovyTemplateの文法でテンプレートを記述します。詳細は<<../../customizing/index.adoc#groovytemplate, GroovyTemplate>>を参照してください。
 
 |Precompile VUE_SFC format template
-|`VUE_SFC` のテンプレートを定義保存時にプリコンパイルする場合にチェックします。プリコンパイル時にはリクエスト情報、セッション情報、ユーザー固有情報などを使用しないでください。
+|`VUE_SFC` のテンプレートを定義保存時にプリコンパイルする場合にチェックします。プリコンパイルしておくことで、コンポーネントの初期化処理を高速化できます。
+
+[NOTE]
+====
+プリコンパイルの注意点::
+- プリコンパイルを実行したい場合には、 `ComponentName` の指定が必須となります。
+- `Script` に記述したGroovyTemplateは、集計画面定義保存時に実行されてプリコンパイルされるため、リクエスト情報やセッション情報、ユーザー固有情報などを使用しないように注意してください。
+====
 |===
 
 [[ag_filedownload]]
@@ -186,7 +224,7 @@ HTML、スクリプト、Vue.jsのSFC形式などを利用できます。
 
 `ファイルダウンロード設定` タブでは、集計結果のファイルダウンロードを設定します。
 
-image::../simplebi/images/mdc_simplebi_aggregation_download_tab.png[]
+image::images/mdc_aggregation_download_tab.png[]
 
 [cols="1,4a", options="header"]
 |===
@@ -358,7 +396,7 @@ X軸の設定のグラフタイプにより設定項目が変わります。
 |グラフタイプを以下の9種類から選択します。
 各グラフタイプにより入力項目が変化します。
 
-`線グラフ` 、 `棒グラフ` 、 `円グラフ` 、 `ドーナツグラフ` 、 `バブルチャート` 、 `散布図` 、 `レーダーチャート` 、 `ピラミッド` 、 `ポーラエリア`
+`線グラフ` 、 `棒グラフ` 、 `円グラフ` 、 `ドーナツグラフ` 、 `バブルチャート` 、 `散布図` 、 `レーダーチャート` 、 `ピラミッド` 、 `ポーラーチャート`
 
 |横軸列
 |集計用EQLで指定したEQLのgroup by句を指定します。
@@ -464,8 +502,8 @@ nullのままの場合、グラフ上には表示されません。
 
 |===
 
-.円/ドーナツグラフ/ポーラエリア
-円グラフ、ドーナツグラフとポーラエリアの設定項目です。
+.円/ドーナツグラフ/ポーラーチャート
+円グラフ、ドーナツグラフとポーラーチャートの設定項目です。
 下記以外については、<<line_bar_chart,折れ線/棒グラフ>>を参照してください。
 
 [cols="1,4a", options="header"]
@@ -568,7 +606,7 @@ nullのままの場合、グラフ上には表示されません。
 グラフ上にライン、ボックス（矩形領域）、ポイント（点）のアノテーションを描画できます。
 アノテーションタイプにより設定項目が変わります。
 
-NOTE: アノテーションは円グラフ、ドーナツグラフ、ポーラエリア、レーダーチャート、ピラミッドには適用されません。
+NOTE: アノテーションは円グラフ、ドーナツグラフ、ポーラーチャート、レーダーチャート、ピラミッドには適用されません。
 
 [[ag_annotation_line]]
 .線（Line）
