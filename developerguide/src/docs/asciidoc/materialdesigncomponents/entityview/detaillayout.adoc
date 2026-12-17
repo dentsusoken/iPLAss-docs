@@ -1140,9 +1140,9 @@ propertyName:: 対象の参照プロパティ名
 [[detaillayout_reference_detail_property]]
 .参照セクションの表示プロパティ
 参照セクション内に表示する、参照先エンティティのプロパティに対する設定です。
-設定項目は<<detaillayout_property_setting, プロパティの設定>>、<<detaillayout_virtual_property, 仮想プロパティ>>と同様です。 +
+設定項目は<<detaillayout_property_setting, プロパティの設定>>、<<detaillayout_virtual_property, 仮想プロパティ>>と同様です。
 
-`必須マークを表示` 項目に関しましては、 
+`必須マークを表示` の動作は以下の通りです。
 
 * `DISPLAY` を指定した場合、エンティティのプロパティ定義で `Required` が指定されていなくても、編集画面の保存時に必須チェックを行います。
 * AutoNumber、Expression、User のプロパティエディタを指定した場合には必須マークを表示しません。
