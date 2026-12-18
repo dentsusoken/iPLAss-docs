@@ -52,7 +52,7 @@ Install and Runによる作成は推奨していません。
 
 === Eclipseの設定
 . ダウンロードしたインストーラを起動します。 +
-`JAVA_HOME` が設定されていない場合、 `javaw.exe` を選択するダイアログが表示されます。
+`JAVA_HOME` が設定されていない場合 `javaw.exe` を選択するダイアログが表示されます。
 JDKのインストール先にある `javaw.exe` を選択してください。
 
 . 起動した画面で `Eclipse IDE for Enterprise Java and Web Developers` を選択し、任意の場所にインストールします。
@@ -65,8 +65,9 @@ JDKのインストール先にある `javaw.exe` を選択してください。
 `General > Workspace` のText file encodingを `Other（UTF-8）` に変更します。
 
 .. JDKの設定 +
-`Java > Installed JREs` にインストールしたJDKがあるか確認してください。 
-ない場合はJDKを追加し、デフォルトに設定します。
+`Java > Installed JREs` にインストールしたJDKがあるか確認してください。
+ない場合は `Add...` からJDKを追加します。
+一覧でインストールしたJDKにチェックを入れ、デフォルトに設定してください。
 続いて `Java > Compiler` を開き、`Compiler compliance level` が `21` となっていることを確認してください。
 
 .. Tomcatの設定 +
@@ -74,7 +75,7 @@ JDKのインストール先にある `javaw.exe` を選択してください。
 `Apache Tomcat v10.1` を選択し、事前にインストールしたTomcatのディレクトリを指定します。
 
 +
-TIP: 本手順は、 `Eclipse IDE for Enterprise Java and Web Developers(2023-09)` および、日本語化パッチが未適用の状態であることを前提としています。
+TIP: 本手順は `Eclipse IDE for Enterprise Java and Web Developers(2023-09)` および、日本語化パッチが未適用の状態であることを前提としています。
 
 == プロジェクトの作成
 プロジェクトは https://github.com/dentsusoken/iplass-skeleton[GitHub^] 上に作成されたテンプレートリポジトリを利用します。
@@ -83,16 +84,16 @@ TIP: 本手順は、 `Eclipse IDE for Enterprise Java and Web Developers(2023-09
 === テンプレートから作成
 以下の手順でプロジェクトを作成します。
 
-.テンプレートから新しいレポジトリを作成
+.テンプレートから新しいリポジトリを作成
 . `Use this template` で `Create a new repository` をクリックし、リポジトリ作成画面に遷移します。
-. リポジトリ作成画面で `Owner` と `Repository name` を指定し、レポジトリを作成します。
+. リポジトリ作成画面で `Owner` と `Repository name` を指定し、リポジトリを作成します。
 
 .プロジェクトのインポート
 . クローン先のURLをコピーします。
 . Eclipseのメニューバーから `File > Import...` を選択します。
 . `Git > Projects from Git` を選択します。
 . `Clone URI` を選択します。
-. LocationのURIにコピーしたURIが設定されてることを確認します。AuthenticationのUserとPasswordは必要に応じて入力し、ログイン認証してください。
+. LocationのURIにコピーしたURIが設定されていることを確認します。AuthenticationのUserとPasswordは必要に応じて入力し、ログイン認証してください。
 . `master` ブランチを選択します。
 . Destinationの `Directory` にEclipse起動時に指定したワークスペースを指定します。
 . Wizard for Project importで `Import as general project` を選択します。
@@ -105,7 +106,7 @@ TIP: テンプレートから作成する場合、予めGitHubアカウントを
 以下の手順でプロジェクトを作成します。
 
 .ZIPファイルの取得
-. `Clone or download` で `Download ZIP` をクリックし、ZIPファイルをダウンロードします。
+. `Code` で `Download ZIP` をクリックし、ZIPファイルをダウンロードします。
 . ZIPファイルを解凍し、ワークスペースの直下に `iplass-skeleton` フォルダを移動します。
 
 .プロジェクトのインポート
@@ -125,7 +126,7 @@ TIP: 有償版のSDKでは `iplass-ee-skeleton` フォルダとなっていま�
 .[.eeonly]#設定ファイルの差し替え#
 . `iplass-ee-skeleton` フォルダを開き、有償版契約時に配布される `gradle.properties` を上書きします。
 
-TIP: 有償版の `gradle.properties` には、契約時に配布されるユーザ名およびパスワードを追加する必要があります。 +
+TIP: 有償版の `gradle.properties` には、契約時に配布されるユーザー名およびパスワードを追加する必要があります。 +
 `iPLAssMavenRepoUsername=xxxxx` +
 `iPLAssMavenRepoPassword=xxxxxxxx`
 
@@ -134,26 +135,26 @@ TIP: 有償版の `gradle.properties` には、契約時に配布されるユー
 . `General > Projects from Folder or Archive` を選択します。
 . `Import source` にワークスペースに移動したフォルダを指定し、`Detect and configure project nature` のチェックを外し、`Finish` をクリックします。
 
-=== インポート後の共通設定 
+=== インポート後の共通設定
 .アプリケーション名の変更
 . アプリケーション名を決め、`Refactor > Rename` でプロジェクトの名前を変更します。
 . `Refactor > Move` でプロジェクトフォルダをプロジェクト名にあわせて移動します。
-. `setting.gradle` の `rootProject.name` をプロジェクト名にあわせて変更します。
+. `settings.gradle` の `rootProject.name` をプロジェクト名にあわせて変更します。
 
-.JDBC Driverの取得
+.JDBCドライバの取得
 . Webアプリケーション実行時にはTomcatに配置したJDBCドライバを利用しますが、後述のテナントの作成にて、ツール実行時にJDBCドライバが必要になります。
 
 * Oracle（ojdbc8.jar）の場合 +
 ベンダーのダウンロードサイトからjarをダウンロードし、プロジェクト直下のlibフォルダに配置します。
 
-* MySQL、PostgreSQL、SQLServerのいずれかの場合 +
+* MySQL、PostgreSQL、SQL Serverのいずれかの場合 +
 build.gradleでコメントアウトされた該当行のコメントを解除します。
 
 .Gradleの有効化
 . プロジェクトを右クリックし、`Configure > Add Gradle Nature` をクリックし、Gradleを実行できるプロジェクトに変換します。
 . `Gradle > Refresh Gradle Project` をクリックし、依存するライブラリをダウンロードします。
 
-TIP: プロキシサーバーを利用する場合は、以下を参考に `gradle.properties` にプロキシの設定を追加した後、Refreshをしてください。 +
+TIP: プロキシサーバを利用する場合は、以下を参考に `gradle.properties` にプロキシの設定を追加した後、Refreshをしてください。 +
 `systemProp.http.proxyHost=xxx.xxx.xxx.xxx` +
 `systemProp.http.proxyPort=xxxx` +
 `systemProp.https.proxyHost=xxx.xxx.xxx.xxx` +
@@ -195,7 +196,7 @@ TIP: プロキシサーバーを利用する場合は、以下を参考に `grad
 	-->
 
 	・・・
-	
+
 	<service>
 		<interface>org.iplass.mtp.impl.rdb.connection.ConnectionFactory</interface>
 		<!-- DriverManager base ConnectionFactory -->
@@ -209,11 +210,11 @@ TIP: プロキシサーバーを利用する場合は、以下を参考に `grad
 		<property name="driver" value="oracle.jdbc.driver.OracleDriver" />
 
         ・・・
-    
+
     </service>
-    
+
     ・・・
-    
+
 	<service>
 		<interface>org.iplass.mtp.impl.lob.LobStoreService</interface>
 
@@ -233,7 +234,7 @@ TIP: プロキシサーバーを利用する場合は、以下を参考に `grad
 		-->
 
         ・・・
-    
+
     </service>
 
     ・・・
@@ -242,7 +243,7 @@ TIP: プロキシサーバーを利用する場合は、以下を参考に `grad
 		<interface>org.iplass.mtp.impl.mail.MailService</interface>
 
         ・・・
-        
+
 		<!-- ■ for develop only (additional="true) ■ -->
 		<!-- 送信メールをデバッグ出力する場合、以下を有効にしてください。 -->
 		<!--
@@ -257,8 +258,8 @@ TIP: プロキシサーバーを利用する場合は、以下を参考に `grad
 <1> 利用するDBにあわせて設定ファイルを変更
 <2> 利用するDBにあわせてコメント化またはコメント化解除
 <3> 作成したDBにあわせて変更
-<4> MySQL、PostgresSQLの場合はコメント化解除
-<5> バイナリファイルの格納先に任意のパスを設定（Windowsの場合、 `C:\iPLAss\binary` 等）
+<4> MySQL、PostgreSQLの場合はコメント化解除
+<5> バイナリファイルの格納先に任意のパスを設定（Windowsの場合 `C:\iPLAss\binary` 等）
 <6> コメント化解除、ただし開発環境のみ利用すること
 
 
@@ -271,7 +272,7 @@ TIP: プロキシサーバーを利用する場合は、以下を参考に `grad
 * 実行パス： プロジェクト直下 +
 * 実行するコマンド： `gradlew runTenantBatch` +
 . 起動した画面で `Create Default Tenant` をクリックします。
-. ダイアログで `name（テナント名）` 、 `AdminUserId（管理者ユーザーID）` 、 `AdminUserPassword（管理者ユーザーパスワード）` を入力し、 `Create` をクリックします。 +
+. ダイアログで `name（テナント名）`、`AdminUserId（管理者ユーザーID）`、`AdminUserPassword（管理者ユーザーパスワード）` を入力し `Create` をクリックします。 +
 ダイアログ画面のLogに「Execute Result : SUCCESS」が表示されたことを確認後、ダイアログを閉じてください。
 
 TIP: テナント作成時はDBA権限を持つユーザーをmtp-service-config.xmlに設定してください。
@@ -285,10 +286,10 @@ TIP: 管理者ユーザーIDには4文字以上の英数字および `-` (マイ
 サーバを起動し、ブラウザからテナントにアクセスします。
 
 === サーバの起動
-. プロジェクトのルートで右クリックし、 `Run As > Run on Server` を実行します。
+. プロジェクトのルートで右クリックし `Run As > Run on Server` を実行します。
 （次回以降は `Server` Viewから起動できます。）
 
-. `Tomcat v10.1 Server` を選択して、[Finish]をクリックしてください。
+. `Tomcat v10.1 Server` を選択して `Finish` をクリックしてください。
 `Always use this server when running this project` をチェックしておくと、次回Server起動時にそのまま実行できます。
 +
 TIP: `Tomcat admin port` の設定が「-」になっている場合、Tomcatの起動に失敗します。使用されていない適当なポート「8015」などを設定してください。

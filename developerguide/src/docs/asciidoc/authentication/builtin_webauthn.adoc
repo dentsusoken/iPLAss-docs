@@ -55,11 +55,11 @@ WebAuthnによる認証を有効化した場合、ログイン画面において
 ただし、利用するブラウザがWebAuthnによる認証に対応している必要があります。
 
 ===== 認証器・パスキーの登録機能
-パスキー認証を行うためには、事前にユーザと認証器・パスキーの紐づけを行う必要があります。
-認証器・パスキーの登録は、ユーザメニューのユーザー情報変更画面にて行うことが可能です。
+パスキー認証を行うためには、事前にユーザーと認証器・パスキーの紐づけを行う必要があります。
+認証器・パスキーの登録は、ユーザーメニューのユーザー情報変更画面にて行うことが可能です。
 
 ==== Web API
-カスタム画面などにおいてWebAuthnによる認証や登録機能の実装を容易にするため、WebAuthnによる認証・登録用のWebAPIを提供します。
+カスタム画面などでWebAuthnによる認証や、認証器・パスキーの登録・管理を行うためのWebAPIを提供します。
 
 各WebAPIのエンドポイントを以下に示します。
 
@@ -407,6 +407,7 @@ content-type: application/json
 }
 ----
 
+[[webauthn_list_api]]
 ===== リストAPI
 WebAuthnによる認証において、既に登録済みの認証器・パスキーのリストを取得するためのAPIです。
 
@@ -429,10 +430,21 @@ x-requested-with: XMLHttpRequest +
 |===
 |項目 |内容
 |status |リクエスト結果。成功時はokが返却されます。
-|list |認証器・パスキーのリスト。
+|list |認証器・パスキーのリスト。各要素の主な項目は以下のとおりです。
 |registrationLimit |認証器・パスキーの登録上限数。
 |===
 
+.listの要素の主な項目
+[caption="",cols="1,3a",options="header"]
+|===
+|項目 |内容
+|key |認証器・パスキーのキーID。
+|keyName |ユーザーが設定したキー名。キー名を設定していない場合は `authenticatorDisplayName` と同じ値が返却されます。
+|authenticatorDisplayName |AAGUIDから自動決定された認証器の表示名。
+|startDate |認証器・パスキーの登録日時。1970年1月1日00:00:00 UTCからの経過ミリ秒で返却されます。
+|lastLoginDate |認証器・パスキーによる最終認証日時。再認証も含みます。1970年1月1日00:00:00 UTCからの経過ミリ秒で返却されます。 +
+認証に使用していない場合、標準設定では項目が省略されます。<<../../serviceconfig/index.adoc#WebApiObjectMapperService,WebApiObjectMapperService>> の `writeNullValues` を `true` に設定した場合は `null` が返却されます。
+|===
 
 .リクエスト例
 [source,text]
@@ -458,7 +470,8 @@ content-type: application/json
       "type": "WAC",
       "description": "WebAuthn Authenticator:Test Passkey registered at 2025/04/22 12:25",
       "startDate": 1745292330283,
-      "authenticatorDisplayName": "Test Passkey"
+      "authenticatorDisplayName": "Test Passkey",
+      "keyName": "Work laptop"
     },
     {
       "key": "Tb67o..................",
@@ -466,12 +479,81 @@ content-type: application/json
       "description": "WebAuthn Authenticator:Another Passkey registered at 2025/04/22 11:46, last login at 2025/04/22 12:05",
       "startDate": 1745289969674,
       "lastLoginDate": 1745291101633,
-      "authenticatorDisplayName": "Another Passkey"
+      "authenticatorDisplayName": "Another Passkey",
+      "keyName": "Another Passkey"
     }
   ],
   "registrationLimit": 3
 }
 ----
+
+===== キー名変更API
+WebAuthnが有効なテナントで、ログイン中のユーザーが自身の登録済み認証器・パスキーのキー名を変更するAPIです。
+
+----
+POST
+http(s)://[server]/[appContext]/[tenantName]/api/webauthn/key/update
+----
+
+====== リクエストパラメータ
+[cols="1,3a",options="header"]
+|===
+|項目 |内容
+|リクエストヘッダー |content-type: application/json +
+x-requested-with: XMLHttpRequest +
+を指定します。
+|keyId |必須。変更対象のキーIDを指定します。<<webauthn_list_api,リストAPI>>の `key` に対応します。
+|keyName |変更後のキー名を指定します。
+|===
+
+[NOTE]
+====
+* `keyId` には、ログイン中のユーザーが登録した認証器・パスキーのキーIDを指定してください。
+* `keyName` の前後の空白はサーバーで除去されます。除去後の文字数が50文字を超える場合はエラーになります。文字数はUnicodeのコードポイント単位で数えます（絵文字などのサロゲートペアも1文字として数えます）。
+* `keyName` が未指定、空文字または空白文字のみの場合は、AAGUIDから自動決定された認証器の表示名に戻ります。
+====
+
+====== レスポンス
+[cols="1,3a",options="header"]
+|===
+|項目 |内容
+|status |リクエスト結果。成功時はokが返却されます。
+|===
+
+.リクエスト例
+[source,text]
+----
+POST
+https://localhost/app/tenant1/api/webauthn/key/update
+content-type: application/json
+x-requested-with: XMLHttpRequest
+ :
+
+{
+  "keyId": "Tb67o..................",
+  "keyName": "Work laptop"
+}
+----
+
+.レスポンス例
+[source,text]
+----
+HTTP/1.1 200 OK
+content-type: application/json
+ :
+
+{
+  "status": "ok"
+}
+----
+
+====== エラー応答
+次の場合はエラーになります。標準設定でのHTTPステータスコードは以下のとおりです。
+
+* `400`：`keyId` が未指定、空文字または空白文字のみの場合、または `keyName` の前後の空白を除去した後の文字数が50文字を超える場合。
+* `404`：`keyId` に対応する認証器・パスキーが存在しない場合、または他ユーザーが登録したものの場合。
+
+レスポンスボディはJSON形式で、`status` に `FAILURE`、`exceptionType` に例外のクラス名、`exceptionMessage` にエラーの内容が返却されます。
 
 ===== 登録解除API
 WebAuthnによる認証において、既に登録済みの認証器・パスキーを登録解除するAPIです。
