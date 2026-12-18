@@ -376,8 +376,9 @@ image::images/mdc_simplebi_custom_measure_dialog.png[]
 |===
 
 作成した集計項目は、<<mdc_simplebi_aggregation_aggregate, 集計表設定>>タブの集計項目にドラッグ&ドロップして利用できます。
+登録済みのCustom Measure / Functionの行をダブルクリックすると編集できます。
 同じ式のCustom Measure / Functionを重複して登録することはできません。
-Custom Measure / Functionを編集または削除すると、その集計項目を参照している集計軸、集計項目、ソート設定も変更内容に合わせて同期されます。参照先がなくなる場合は、該当する参照が削除されます。
+変更前の値式がCube Treeのノードや他のCustom Measure / Functionと重複していない場合、編集時はその値式を参照する集計軸、集計項目、ソート設定も変更後の値式に追随し、削除時は該当する参照が削除されます。値式が重複している場合は参照先を特定できないため、自動追随しません。編集・削除後は必要に応じて参照を確認してください。
 Cube定義名を変更して確定すると、Custom Measure / Functionの設定はクリアされます。
 
 [[mdc_simplebi_aggregation_filter]]
@@ -433,6 +434,8 @@ Cube集計のローデータ出力に関するファイル形式・ファイル�
 集計軸や集計項目には、画面右側の<<mdc_simplebi_aggregation_cubetree, Cube Tree>>からアイテムを、<<mdc_simplebi_aggregation_custommeasure, Custom Measure / Function>>から集計項目をドラッグ&ドロップして設定します。
 
 image::images/mdc_simplebi_aggregation_axis_tab.png[]
+
+設定済みの集計軸または集計項目の行をダブルクリックすると、ギャップ補間または集計関数の設定を編集できます。
 
 [cols="1,5a", options="header"]
 |===
@@ -519,7 +522,7 @@ image::images/mdc_simplebi_aggregation_rawdata_tab.png[]
 |設定項目|設定値
 
 |ローデータ取得件数
-|表示タイプがローデータの場合の取得上限を指定します。集計画面では、この件数が1ページの表示件数になります。未指定の場合は100件です。
+|表示タイプがローデータの場合の取得上限を指定します。1以上の整数を指定してください。集計画面では、この件数が1ページの表示件数になります。未指定の場合は100件です。
 
 |重複行を除外
 |重複データを１つにまとめて出力します。 +
@@ -530,7 +533,7 @@ image::images/mdc_simplebi_aggregation_rawdata_tab.png[]
 |ディメンションの値（Reference型、Select型など）を名称で出力するか、コードで出力するかを指定します。
 
 |名称で表示の選択を許可する
-|Selectプロパティの出力を名称で出力するかコードで出力するかをユーザーが指定可能にします。 +
+|ディメンションの値（Reference型、Select型など）を名称で出力するかコードで出力するかを、ユーザーが指定可能にします。 +
 有効にすると、ローデータダイアログに `名称で表示` が表示されます。
 
 |ローデータの出力を許可する
@@ -560,8 +563,9 @@ One Column Fill Null::
 1つの列にカンマ区切りでまとめて出力します。登録データが多重度分保存されていない場合にも、多重度分空を補完します。
 
 |ローデータ項目
-|ローデータとして出力する項目を指定します。画面右側の<<mdc_simplebi_aggregation_cubeitems, Cube Items>>から項目をドラッグ&ドロップして設定します。 +
-未指定の場合は、Cubeの全項目が対象になります。
+|集計表やグラフで選択したデータから開くローデータダイアログの表示項目を指定します。画面右側の<<mdc_simplebi_aggregation_cubeitems, Cube Items>>から項目をドラッグ&ドロップして設定します。 +
+未指定の場合は、Cubeの全項目が対象になります。 +
+表示方法が `ローデータ` の場合に表示する項目は、この設定ではなく、集計表設定で配置したCube Treeのノードから選択します。
 |===
 
 [[mdc_simplebi_aggregation_view]]
