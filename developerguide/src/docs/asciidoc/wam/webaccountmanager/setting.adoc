@@ -263,6 +263,15 @@ WAMプラグインモジュールに設定したものと同じ文字列を設�
 |管理対象サイトのコンテンツ閲覧権限チェックに利用されるiPLAssのAction権限設定で、Action名と管理対象サイトのコンテンツのURLパスをマッピングする際にAction名のprefixとして利用される文字列を設定します。
 |local
 
+|lowerCaseResourcePath
+|管理対象サイトのコンテンツ閲覧権限チェックで、コンテンツのURLパスを小文字に変換してからAction名にマッピングするかを設定します。なお、Action名のprefix（ `mappingActionPath` ）は変換されません。 +
+IISなど、URLパスの大文字小文字を区別しないサーバーの管理対象サイトでtrueにします。 +
+trueにする場合は、Action権限設定のAction名のうち、URLパスに当たる部分を小文字で書いてください。 +
+trueにすると、Action権限の許可条件のバインド変数 `action` も、URLパスを小文字にしたAction名になります。 +
+URLパスの大文字小文字を区別するサーバー（Apache Tomcatなど）の管理対象サイトではfalseに設定してください。 +
+WAMプラグインモジュールの `protectedPathPattern` と `protectedPattern` の照合には影響しません。
+|false
+
 |userInfoSupplier
 |`org.iplass.wam.siteauth.UserInfoSupplier` の実装クラスを指定します。ユーザー情報取得WebApiで返却する情報をカスタマイズする際に利用します。 + 
 未指定の場合、`org.iplass.wam.siteauth.DefaultUserInfoSupplier` が適用されます。DefaultUserInfoSupplierでは、 `publicUserProperty` で指定した `mtp.auth.User` エンティティのプロパティを返却するように実装されています。

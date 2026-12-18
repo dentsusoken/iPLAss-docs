@@ -167,6 +167,9 @@ Action名のprefixには、実際の<<wam_wampreference, Preference>>の当該�
 
 image::images/wam_auth_4.png[]
 
+TIP: ファイルを参照するURLパスに対しAction権限を設定する場合は、その配下のパスを対象Actionに指定することを検討してください。これにより、URLパスの後ろにパスを付けた要求にも同じAction権限が適用されます。コンテンツサーバーによっては、 `/secure/a.php/extra` のようにURLパスの後ろにパスを付けた要求でも、 `a.php` が実行されてしまう可能性があります。 +
+例： `local/secure/\*` を一般のユーザーに許可し、 `local/secure/a.php` だけを特定のロールに制限する場合は、 `local/secure/a.php/*` も特定のロールに制限するよう権限設定します。
+
 ==== ユーザー情報取得WebApi +
 WAMモジュールでは、ユーザー情報(サイト会員)の取得が可能なWebApi(`wam/auth/user`)を標準で提供しています。
 
