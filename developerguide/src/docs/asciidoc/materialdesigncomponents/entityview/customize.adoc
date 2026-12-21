@@ -500,6 +500,9 @@ false:: 汎用登録処理が自動で設定した更新対象に `getAdditional
 参照データの追加や編集時に表示される編集画面での保存処理では、実際の登録処理は実行せず、 `validate` 処理のみを行います。
 本データの保存時に、参照データ１件ごとに登録処理が実行されます。参照データは、 `ReferencePropertyEditor` で指定されているView定義の設定によって上記の登録処理が同様に行われます。
 
+<<detaillayout_reference_table_section, 参照テーブルセクション>>、<<detaillayout_reference_detail_section, 参照セクション>>の参照データの更新対象は、参照元のView定義のカスタム保存処理で制御します。
+指定方法は `getAdditionalProperties` を参照してください。
+
 [[MdcCustomize_MassReferenceSearch]]
 === カスタム検索処理（大量データ参照セクション）
 詳細画面の大量データ参照セクションで、検索処理の実行前後に独自の処理を組み込むことができます。
