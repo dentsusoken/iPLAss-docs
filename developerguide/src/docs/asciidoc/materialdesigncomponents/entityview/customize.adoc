@@ -463,7 +463,9 @@ false:: 汎用登録処理が自動で設定した更新対象に `getAdditional
 |更新対象のプロパティを指定します。
 更新対象のプロパティは `isSpecifyAllProperties` により対象範囲が変わります。
 
-* <<detaillayout_reference_table_section, 参照テーブルセクション>>、または<<detaillayout_reference_detail_section, 参照セクション>>を利用している場合、参照先エンティティの各プロパティに対する更新を制御することも可能です。
+* <<detaillayout_reference_table_section, 参照テーブルセクション>>、<<detaillayout_reference_detail_section, 参照セクション>>の参照先データの更新対象も指定できます。
+** `参照プロパティ名.プロパティ名` の形式で指定してください。
+** `isSpecifyAllProperties` が `true` の場合、参照先データも戻り値で指定したプロパティのみが更新対象になります。
 
 |beforeRegister
 |SaveEntityContext
