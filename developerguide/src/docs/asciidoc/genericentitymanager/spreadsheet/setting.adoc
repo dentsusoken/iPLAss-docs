@@ -12,7 +12,7 @@ Spreadsheet定義は、Admin Consoleのメタデータ管理から作成しま�
 image::images/spreadsheet_set_create.png[]
 
 作成後、編集画面が表示されます。
-編集画面では、左側のプロパティドラッグエリアに対象Entityのプロパティ一覧が表示され、フィルタ項目や列定義にドラッグ&ドロップで追加できます。
+編集画面では、右側のプロパティドラッグエリアに対象Entityのプロパティ一覧が表示され、フィルタ項目や列定義にドラッグ&ドロップで追加できます。
 
 NOTE: 対象Entityを変更すると、設定済みのフィルタ項目と列定義はクリアされます。
 
@@ -29,10 +29,10 @@ image::images/spreadsheet_set_edit.png[]
 |セクション|説明
 
 |基本設定
-|対象Entity、デフォルト検索条件、グリッドオプション、カスタム処理、機能フラグ、アップロード設定を設定します。
+|対象Entity、グリッドオプション、機能フラグ、アップロード設定、カスタム処理を設定します。
 
 |フィルタ項目
-|フィルタ条件エリアに表示する検索条件の項目を設定します。
+|フィルタ条件エリアに表示する検索条件の項目と、デフォルトの検索条件を設定します。
 対象Entityのプロパティをドラッグ&ドロップで追加できます。
 
 |列定義
@@ -44,18 +44,7 @@ image::images/spreadsheet_set_edit.png[]
 [[spreadsheet_setting_basic]]
 ==== 基本設定
 
-対象Entityとデフォルト検索条件を設定します。
-
-[cols="1,5a", options="header"]
-|===
-|設定項目|説明
-
-|対象Entity
-|Spreadsheetの対象となるEntityを選択します。
-
-|デフォルト検索条件
-|画面表示時に初期適用する検索条件をGroovyスクリプトで指定します。
-|===
+Spreadsheetの対象となるEntityを選択します。
 
 [[spreadsheet_setting_gridoptions]]
 ==== グリッドオプション
@@ -100,6 +89,11 @@ image::images/spreadsheet_set_uploadsetting.png[]
 
 フィルタ条件エリアに表示する項目を設定します。
 プロパティドラッグエリアからプロパティをドラッグ&ドロップで追加し、各項目の編集ダイアログで表示ラベル、プロパティエディタ、利用可能な比較演算子、必須設定を行います。
+
+次のボタンで、検索条件も設定できます。
+
+* <<spreadsheet_basic_defaultcondition,デフォルト検索条件>>: 画面には表示されず、検索時に自動的に付与される検索条件を指定します。
+* <<spreadsheet_basic_defaultcond,デフォルトプロパティ条件設定スクリプト>>: 画面表示時にフィルタ条件エリアへ設定する、初期の検索条件を指定します。
 
 image::images/spreadsheet_set_filter.png[]
 
