@@ -110,10 +110,8 @@ image::images/spreadsheet_set_filter.png[]
 image::images/spreadsheet_set_column.png[]
 
 [[spreadsheet_view]]
-=== 表示方法
-
 [[spreadsheet_menu]]
-==== メニューへの登録
+=== メニューへの登録
 
 Spreadsheet画面を表示するにはメニューにActionMenuItemを登録します。
 

@@ -36,7 +36,7 @@ SpreadsheetはExcelライクな画面を提供しますが、Excelのすべて�
 データのソートは、機能フラグのソート許可と列定義のソート可能が有効な列のみ可能です。
 詳細は<<spreadsheet_gridoperation,グリッド操作>>を参照してください。
 
-==== 表示上の制限事項:
+==== 表示上の制限事項
 
 * TopViewのパーツとしては未対応です。Spreadsheet画面はメニューから表示してください。
 
@@ -366,6 +366,7 @@ NOTE: 出力されるのは、表示中のページのデータだけです。1�
 
 * スナップショットを保存：保存時点の検索結果データを保存します。
   保存後にデータが更新または削除された場合でも、保存時点のデータを参照できます。
+
 保存リスト機能の詳細は<<../../entitylisting/index.adoc#savedlist, 保存リスト>>を参照してください。
 
 image::images/spreadsheet_ope_savedlist.png[]
@@ -437,6 +438,7 @@ WARNING: 更新する行のセルを空欄にすると、その項目の登録�
 |削除します。判定キーが一致するデータがない場合は、エラーになります。判定キー以外の列は空欄で構いません。
 |===
 
+[[spreadsheet_upload_example]]
 .ファイルの例
 判定キーが「顧客コード」で、C0000003 と C0000010 が登録済みの場合は、次のように処理されます（一部の列だけを示しています）。
 
@@ -496,7 +498,7 @@ image::images/spreadsheet_ope_uploaddialog.png[]
 ==== 読み込んだ内容の確認
 
 読み込んだ行は、プレビューとしてグリッドの先頭に表示されます。
-次の画面は、<<spreadsheet_upload_ctrl,ファイルの例>>を読み込み、エラーのセルを選択した状態です。
+次の画面は、<<spreadsheet_upload_example,ファイルの例>>を読み込み、エラーのセルを選択した状態です。
 
 image::images/spreadsheet_ope_uploaderror.png[]
 
