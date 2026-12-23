@@ -957,6 +957,7 @@ STRING（文字列）、INTEGER（整数）、DECIMAL（小数）、FLOAT（浮�
 === カスタム処理の組み込み
 
 Spreadsheetの保存処理（登録・更新・削除）にカスタム処理を組み込むことができます。
+画面で編集した行と、ファイルアップロードで読み込んだ行の両方が対象です。
 カスタム処理クラスは `org.iplass.mtp.view.spreadsheet.SpreadSheetRegistrationInterceptor` インターフェースを実装して作成し、基本設定のカスタム登録処理クラス名にUtility Class名を指定します。
 
 [[spreadsheet_interrupter_methods]]
