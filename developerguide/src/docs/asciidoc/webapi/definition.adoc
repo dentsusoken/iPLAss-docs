@@ -121,3 +121,35 @@ NOTE: メタデータ定義パスについては、 AdminConsoleのMetaDataExplo
 * 返却値 +
 +
 <<WebApi-Result,共通の返却値>>のみ返ります。
+
+=== Check Status
+メタデータの状態をチェックする場合は、以下のURLにGETでアクセスします。 +
+Groovyのコンパイルエラーなど、メタデータ定義に問題がないかを確認できます。メタデータの更新は行いません。
+
+[cols="1,1a",options="header"]
+|===
+|METHOD + パス|処理
+|GET api/mtp/definition/checkStatus/[メタデータ定義パス]| 指定されたメタデータ定義の状態をチェック
+|===
+
+実行するユーザーには、管理者としての権限が必要です。
+
+* パラメータ +
+パラメータはありません。
+
+* 返却値 +
++
+[cols="1,5a",options="header"]
+|===
+|項目|内容
+|definitionState|メタデータの状態がセットされます。
+
+* `SUCCESS` : 問題は検出されなかった
+* `ILLEGAL` : 定義に問題がある
+* `NOT_FOUND` : 指定されたメタデータが存在しない
+|message|definitionState が `ILLEGAL` の場合に、原因を示すメッセージがセットされます
+|===
++
+この他に<<WebApi-Result,共通の返却値>>があります。
+
+NOTE: 共通の返却値の `status` は、チェック処理の実行結果を表します。定義に問題がある場合や、メタデータが存在しない場合も `SUCCESS` となるため、メタデータの状態は `definitionState` で確認してください。
