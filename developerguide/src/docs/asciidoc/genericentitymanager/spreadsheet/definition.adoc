@@ -519,7 +519,7 @@ NOTE: 多重度表示モードが複数列展開（MULTI_COL）の列は、セ�
 
 指定できるのは、多重度が1で、型がString、Integer、Decimal、Float、Boolean、Select、Date、Time、DateTimeのいずれかのプロパティです。
 
-NOTE: DateTimeはミリ秒まで一致した場合だけ、同じデータと判定されます。
+NOTE: Stringは大文字・小文字と空白まで、DateTimeはミリ秒まで一致した場合だけ、同じデータと判定されます。
 
 |最大行数
 |1つのファイルで読み込める最大データ行数（見出し行を除く）を指定します。

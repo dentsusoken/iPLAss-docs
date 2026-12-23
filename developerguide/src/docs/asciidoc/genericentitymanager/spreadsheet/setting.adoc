@@ -57,15 +57,11 @@ image::images/spreadsheet_set_edit.png[]
 |画面表示時に初期適用する検索条件をGroovyスクリプトで指定します。
 |===
 
-image::images/spreadsheet_set_basic.png[]
-
 [[spreadsheet_setting_gridoptions]]
 ==== グリッドオプション
 
 グリッドの表示・操作に関する設定を行います。
 行の高さ、デフォルト列幅、検索件数上限、列幅自動調整、固定列・固定行、選択モード、編集許可などの項目を設定できます。
-
-image::images/spreadsheet_set_gridoptions.png[]
 
 [[spreadsheet_setting_custom]]
 ==== カスタム処理
@@ -88,18 +84,14 @@ SpreadSheetRegistrationInterceptorインターフェースを実装するクラ�
 ==== 機能フラグ
 
 グリッド上で許可する操作を設定します。
-アップロード許可、行追加許可、行削除許可、エクスポート許可、コピー許可、貼り付け許可、ソート許可、結合許可、保存リスト使用許可を設定できます。
+アップロード許可、行追加許可、行削除許可、エクスポート許可、コピー許可、貼り付け許可、ソート許可、結合許可と、保存リストを使用するかどうかを設定できます。
 結合許可を有効にした場合は、セル結合設定（セルレイアウトまたはExpression）もあわせて設定します。
 アップロード許可を有効にした場合は、アップロード設定もあわせて設定します。
-
-image::images/spreadsheet_set_featureflags.png[]
 
 [[spreadsheet_setting_upload]]
 ==== アップロード設定
 
-ファイルアップロード（一括登録・更新・削除）における行の判定方法と上限を設定します。
-アップロード許可を有効にした場合に使用します。
-判定キー、最大行数を設定できます。
+アップロード許可を有効にした場合に、行の追加・更新・削除の判定に使用する判定キーと、最大行数を設定します。
 
 image::images/spreadsheet_set_uploadsetting.png[]
 
