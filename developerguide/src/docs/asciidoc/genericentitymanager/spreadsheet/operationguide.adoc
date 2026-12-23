@@ -603,4 +603,7 @@ image::images/spreadsheet_ope_uploadsaveconfirm.png[]
 
 |データ行数の上限を超えて読み込めない
 |<<spreadsheet_uploadsetting,アップロード設定>>の最大行数
+
+|ファイルサイズやデータ量の上限を超えて読み込めない、保存する行数の上限を超えて保存できない
+|<<../../../serviceconfig/index.adoc#SpreadSheetService, SpreadSheetService>>の各上限
 |===

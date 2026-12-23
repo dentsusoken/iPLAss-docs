@@ -25,7 +25,10 @@ SpreadSheetService can be configured with the following items.
  If the maximum number of rows is specified in the upload settings of the Spreadsheet definition, the smaller value is applied.
 | uploadMaxFileSize | long | The maximum file size (in bytes) that can be read by file upload. The default value is 15728640 (15 MB).
 | uploadMaxExpandedSize | long | The maximum expanded size (in bytes) of an xlsx file read by file upload. The default value is 157286400 (150 MB). +
- The size is checked for each XML part (sheet, shared strings, and styles) in the xlsx file.
+ The size is checked for each XML part (sheet, shared strings, and styles) in the xlsx file. The following two limits also apply to the styles and shared strings.
+| uploadMaxStylesExpandedSize | long | The maximum expanded size (in bytes) of the styles in an xlsx file. The default value is 4194304 (4 MB).
+| uploadMaxSharedStringsExpandedSize | long | The maximum expanded size (in bytes) of the shared strings in an xlsx file. The default value is 0. +
+ If the value is 0, the limit is 10 times the file size (at least 10 MB).
 | saveMaxRows | int | The maximum number of rows that can be processed in a single save, counting both uploaded rows and rows edited on the screen. The default value is 10000.
 |===
 
