@@ -440,7 +440,7 @@ addYear / addMonth / addWeek / addDay / addHour / addMinute / addSecond / addMil
 
 |ギャップを埋める
 |ディメンションの値に欠落がある場合に、<<mdc_simplebi_cube_item, Cube Itemの設定>>に基づいて値を補完します。 +
-例えば、「1,3,5」というディメンジョン値があった場合、「1,2,3,4,5」というように補完します。
+例えば、「1,3,5」というディメンション値があった場合、「1,2,3,4,5」というように補完します。
 
 NOTE: 補完後の値の数が、<<../../../serviceconfig/index.adoc#CubeService, CubeService>>の `gapFillLimit` を超える場合は、補完されません。
 
@@ -475,7 +475,7 @@ image::images/mdc_simplebi_aggregation_result_tab.png[]
 |表示タイプがローデータの場合の、1ページの表示件数を指定します。1以上の整数を指定してください。未指定の場合は100件です。
 
 |重複行を除外
-|重複データを１つにまとめて出力します。 +
+|重複データを1つにまとめて出力します。 +
 有効にすると、ローデータダイアログの `重複行を除く` が初期状態でチェックされます。
 
 NOTE: ダイアログに `重複行を除く` を表示するかどうかは、<<../../../serviceconfig/index.adoc#CubeService, CubeService>>の `enableDistinctRows` の設定に従います。重複行の判定にはメモリを使用するため、取得する行数が多いほどメモリ使用量が増えます。

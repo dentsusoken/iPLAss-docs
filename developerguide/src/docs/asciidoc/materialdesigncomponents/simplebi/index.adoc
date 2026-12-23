@@ -19,11 +19,11 @@ NOTE: GEM版の簡易BIについては<<../../simplebi/index.adoc#simplebi, 簡�
 
 管理者が簡易BIを利用可能にするまでの流れは、次のとおりです。
 
-. <<mdc_simplebi_cube_create, Cubeの作成>>し、<<mdc_simplebi_cube_setting, 設定>>します。
+. <<mdc_simplebi_cube_create, Cubeを作成>>し、<<mdc_simplebi_cube_setting, 設定>>します。
 . Cubeのデータを<<mdc_simplebi_cube_load, ロード>>します。メモリへのロードを使用する場合に必要です。
-. <<mdc_simplebi_aggregation_create, Aggregationの作成>>します（集計種別： `Cube` ）。
+. <<mdc_simplebi_aggregation_create, Aggregationを作成>>します（集計種別： `Cube` ）。
 . <<mdc_simplebi_aggregation_setting, Aggregation定義を設定>>します（Cube Tree、フィルター項目、表示設定、集計表設定など）。
-. <<../aggregation/index.adoc#viewaggregation, メニューへの登録>>をします。
+. <<../aggregation/index.adoc#viewaggregation, メニューに登録>>します。
 . <<mdc_simplebi_cube_permission, 権限>>を設定します。
 
 利用者の操作方法は、<<mdc_simplebi_operationguide, 操作説明>>を参照してください。
