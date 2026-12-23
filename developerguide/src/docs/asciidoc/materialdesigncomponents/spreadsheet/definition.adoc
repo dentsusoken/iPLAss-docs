@@ -932,10 +932,10 @@ STRING（文字列）、INTEGER（整数）、DECIMAL（小数）、FLOAT（浮�
 === カスタム処理の組み込み
 
 MDCのSpreadsheetの保存処理（登録・更新・削除）にカスタム処理を組み込むことができます。
-カスタム処理クラスは `org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetRegistrationInterrupter` インターフェースを実装して作成し、基本設定のカスタム登録処理クラス名にUtility Class名を指定します。
+カスタム処理クラスは `org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetRegistrationInterceptor` インターフェースを実装して作成し、基本設定のカスタム登録処理クラス名にUtility Class名を指定します。
 
 [[mdc_spreadsheet_interrupter_methods]]
-==== MdcSpreadSheetRegistrationInterrupterのメソッド
+==== MdcSpreadSheetRegistrationInterceptorのメソッド
 
 実装可能なメソッドは以下となります。
 すべてのメソッドはdefaultメソッドのため、必要なメソッドのみオーバーライドしてください。
@@ -992,10 +992,10 @@ import org.iplass.mtp.entity.Entity;
 import org.iplass.mtp.entity.ValidateError;
 import org.iplass.mtp.entity.definition.EntityDefinition;
 import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetDefinition;
-import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetRegistrationInterrupter;
-import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetRegistrationInterrupter.RegistrationType;
+import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetRegistrationInterceptor;
+import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetRegistrationInterceptor.RegistrationType;
 
-public class SampleSpreadSheetInterrupter implements MdcSpreadSheetRegistrationInterrupter {
+public class SampleSpreadSheetInterrupter implements MdcSpreadSheetRegistrationInterceptor {
 
     @Override
     public void dataMapping(Entity entity, RequestContext request,
@@ -1035,10 +1035,10 @@ import org.iplass.mtp.entity.Entity;
 import org.iplass.mtp.entity.ValidateError;
 import org.iplass.mtp.entity.definition.EntityDefinition;
 import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetDefinition;
-import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetRegistrationInterrupter;
-import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetRegistrationInterrupter.RegistrationType;
+import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetRegistrationInterceptor;
+import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetRegistrationInterceptor.RegistrationType;
 
-public class SampleValidationInterrupter implements MdcSpreadSheetRegistrationInterrupter {
+public class SampleValidationInterrupter implements MdcSpreadSheetRegistrationInterceptor {
 
     @Override
     public List<ValidateError> beforeRegister(Entity entity, RequestContext request,

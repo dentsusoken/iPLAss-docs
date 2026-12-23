@@ -81,7 +81,7 @@ image::images/spreadsheet_set_gridoptions.png[]
 
 |カスタム登録処理クラス名
 |データ登録時に行うカスタム登録処理のクラス名を指定します。
-MdcSpreadSheetRegistrationInterrupterインターフェースを実装するクラスを指定してください。
+MdcSpreadSheetRegistrationInterceptorインターフェースを実装するクラスを指定してください。
 
 |グリッド初期化スクリプト
 |グリッド生成後に実行する初期化JavaScriptを指定します。
