@@ -51,6 +51,15 @@ NOTE: GEM版の簡易BIについては<<../../simplebi/index.adoc#simplebi, 簡�
 |キューブ集計の機能名
 |簡易BI（キューブ集計）
 |Aggregation定義（集計種別： `Cube` ）
+
+|集計軸と集計項目
+|集計表設定
+
+|フィルター条件
+|フィルター項目
+
+|絞り込み条件
+|－
 |===
 
 include::operationguide.adoc[]

@@ -18,7 +18,7 @@ image::images/mdc_simplebi_aggregation_create.png[]
 
 |集計種別
 |`Simple` 、 `Crosstab` 、 `Cube` から選択します。簡易BIの場合は `Cube` を選択します。 +
-`Simple` 、 `Crosstab` の場合は、<<../aggregation/index.adoc#mdc_aggregation, MDC Aggregationの概要>>を参照してください。
+`Simple` 、 `Crosstab` の場合は、<<../aggregation/index.adoc#mdc_aggregation, MDC Aggregation>>を参照してください。
 
 |Cube定義名
 |集計種別が `Cube` の場合に表示されます。集計対象のCubeを選択します。必須項目です。 +
@@ -55,12 +55,6 @@ image::images/mdc_simplebi_aggregation_edit_structure.png[]
 
 集計種別、Cube定義名、保存リストを使用する、集計を特権で行う の設定は、<<../aggregation/index.adoc#aggregation_common_setting, MDC Aggregationの共通項目>>と共通です。
 Cube定義名を変更した場合に初期化される設定（Cube Tree、Custom Measure / Function、フィルター項目、ローデータ項目、集計表設定）も、同項目の `Cube定義名` を参照してください。
-
-`保存リストを使用する` を有効にすると、次の機能が利用できるようになります。
-
-* 集計画面の `保存` ボタン
-* 集計表やグラフのメニュー、ローデータダイアログの `リストに保存`
-* フィルター項目の `利用可能な比較演算子` で `保存リストから` を許可した項目では、保存リストを条件値として参照できます。
 
 [[mdc_simplebi_aggregation_cubetree]]
 ==== Cube Tree
@@ -340,7 +334,7 @@ image::images/mdc_simplebi_cubeitems.png[]
 * `ローデータ設定` タブを選択している間は、 `Cube Tree` ではなく、 `Cube Items` が表示されます。他のタブを選択している間は、 `Cube Tree` が表示されます。
 * Cube定義のすべてのアイテムが、 `名前(表示ラベル)` の形式で、フラットなリストとして表示されます。
 * Cube Itemsの内容は、Cube定義を元に表示されます。ここでは編集できません。アイテムを追加、変更する場合は、Cube定義を変更してください。
-* Cube定義名を変更すると、変更後のCubeのアイテムが表示されます。
+* Cube定義名を変更した後、Aggregation定義（集計種別：Cube）を開き直すと、変更後のCubeのアイテムが表示されます。
 * アイテムはドラッグして、<<mdc_simplebi_aggregation_rawdata, ローデータ設定>>タブの `ローデータ項目` に追加できます。
 * Cube Tree編集ダイアログの左側にも、同じ内容が `キューブアイテム` として表示されます。ドラッグして、<<mdc_simplebi_aggregation_cubetree_dialog, Cube Tree編集ダイアログ>>のキューブツリーにノードとして追加できます。
 
@@ -375,11 +369,16 @@ image::images/mdc_simplebi_custom_measure_dialog.png[]
 |集計表に表示する際の列の幅を指定します。
 |===
 
-作成した集計項目は、<<mdc_simplebi_aggregation_aggregate, 集計表設定>>タブの集計項目にドラッグ&ドロップして利用できます。
-登録済みのCustom Measure / Functionの行をダブルクリックすると編集できます。
-同じ式のCustom Measure / Functionを重複して登録することはできません。
-変更前の値式がCube Treeのノードや他のCustom Measure / Functionと重複していない場合、編集時はその値式を参照する集計軸、集計項目、ソート設定も変更後の値式に追随し、削除時は該当する参照が削除されます。値式が重複している場合は参照先を特定できないため、自動追随しません。編集・削除後は必要に応じて参照を確認してください。
-Cube定義名を変更して確定すると、Custom Measure / Functionの設定はクリアされます。
+Custom Measure / Functionの各項目の動作は、次のとおりです。 +
+
+* 作成した集計項目は、<<mdc_simplebi_aggregation_aggregate, 集計表設定>>タブの集計項目にドラッグ&ドロップして利用できます。
+* 登録済みのCustom Measure / Functionは、行をダブルクリックすると編集できます。
+* 同じ式のCustom Measure / Functionを重複して登録することはできません。
+* 編集・削除時の参照の扱いは、次のとおりです。
+** 変更前の値式がCube Treeのノードや他のCustom Measure / Functionと重複していない場合、編集時は参照先の集計軸、集計項目、ソート設定も変更後の値式に追随し、削除時は該当する参照が削除されます。
+** 値式が重複している場合は、参照先を特定できないため、自動追随しません。
+** 編集・削除後は、必要に応じて参照を確認してください。
+* Cube定義を変更すると、Custom Measure / Functionの設定はクリアされます。
 
 [[mdc_simplebi_aggregation_filter]]
 ==== フィルター項目
@@ -389,13 +388,14 @@ Cube定義名を変更して確定すると、Custom Measure / Functionの設定
 
 image::images/mdc_simplebi_filter_setting.png[]
 
-Cube集計では、次の点が異なります。
+Cube集計では、次の点が異なります。 +
+
 * `Cube Tree` から、フィルター項目としたいアイテムを、フィルター項目の表にドラッグ&ドロップします。フォルダなど、値式を持たないノードは設定できません。
 * `プロパティ定義名` には、Cube Treeのノードの値式が表示されます。
 * 初期表示する条件の値（初期値）は、<<mdc_simplebi_aggregation_defaultfilter, デフォルトフィルタ条件設定スクリプト>>で指定します。
 * 集計画面で、値を入力する際の入力方法は、ノードの<<mdc_simplebi_aggregation_cubetree_editor, プロパティエディタ>>の設定に従います。 `Cube Tree` でプロパティエディタを変更した場合は、同じ値式のフィルター項目にも反映されます。
 * `必須項目` を有効にすると、集計画面で該当項目の条件行が初期状態で表示され、項目名に `必須` と表示されます。
-* `利用可能な比較演算子` で許可した演算子のみ、集計画面で選択できます。
+* `利用可能な比較演算子` を1つ以上選択した場合は、 `必須項目` の有無に関係なく、選択した演算子のみ集計画面で選択できます。選択していない場合は、プロパティの型に応じたすべての演算子を選択できます。
 
 image::images/mdc_simplebi_filter_edit_dialog.png[]
 
@@ -527,7 +527,7 @@ image::images/mdc_simplebi_aggregation_rawdata_tab.png[]
 |重複行を除外
 |重複データを１つにまとめて出力します。 +
 有効にすると、ローデータダイアログの `重複行を除く` が初期状態でチェックされます。 +
-ダイアログに `重複行を除く` を表示するかどうかは、<<../../../serviceconfig/index.adoc#CubeService, CubeService>>の `enableDistinctRows` の設定に従います。既定値は `true` です。重複行の判定にはメモリを使用するため、取得する行数が多いほどメモリ使用量が増えます。
+既定値は有効です。ダイアログに `重複行を除く` を表示するかどうかは、<<../../../serviceconfig/index.adoc#CubeService, CubeService>>の `enableDistinctRows` の設定に従います。重複行の判定にはメモリを使用するため、取得する行数が多いほどメモリ使用量が増えます。
 
 |名称で表示
 |ディメンションの値（Reference型、Select型など）を名称で出力するか、コードで出力するかを指定します。
@@ -571,30 +571,9 @@ One Column Fill Null::
 [[mdc_simplebi_aggregation_view]]
 === 表示方法
 
-Aggregationはメニューとして登録して表示します。
+Aggregationはメニューとして登録して表示します。メニューへの登録方法は、<<../aggregation/index.adoc#viewaggregation, MDC Aggregationの表示方法>>を参照してください。
 
 [[mdc_simplebi_aggregation_menu]]
 ==== メニューへの登録
 
-集計画面を表示するには、メニューにActionMenuItemを登録します。
-ActionMenuItemには雛型として `mdc/aggregation/unit/viewAggregation/index` というメニューアイテムがあります。
-このActionMenuItemをコピーして、メニューアイテムを編集してください。
-
-[cols="2,9a", options="header"]
-|===
-|項目
-|設定値
-
-|Name
-|管理しやすいように設定してください。
-
-|DisplayName
-|メニューの表示名になります。
-
-|Execute Action
-|`mdc/aggregation/unit/viewAggregation/index` を指定してください。
-
-|Parameter
-|集計定義名を設定します。 +
-`defName=XXX`
-|===
+メニューへの登録方法は、<<../aggregation/index.adoc#viewaggregation, MDC Aggregationの表示方法>>を参照してください。

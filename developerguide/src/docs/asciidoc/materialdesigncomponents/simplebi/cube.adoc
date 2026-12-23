@@ -37,7 +37,7 @@ Cubeタイプごとの概要は以下のとおりです。詳細な設定項目�
 |登録済みのCubeのアイテムを組み合わせて、新しいCubeを構成します。参照先のCubeは、事前にロードしておく必要があります。
 |===
 
-NOTE: CSV、JDBCを利用する場合は、<<../../../serviceconfig/index.adoc#CubeService, CubeService>>の `enablePhysicalResourceLoading` をtrueに設定する必要があります。
+NOTE: <<../../../serviceconfig/index.adoc#CubeService, CubeService>> の `enablePhysicalResourceLoading` は、JDBC、およびファイルシステム上のCSVを利用する場合にtrueに設定する必要があります。EntityのLOBプロパティに格納したCSVは、falseのままでも利用できます。
 
 [[mdc_simplebi_cube_item]]
 === Cube Itemの設定
@@ -91,8 +91,17 @@ Cube Itemの以下の設定は、集計画面での操作に影響します。
 |Cubeのデータは、アプリケーション側のバッチ等で事前にロードしておく必要があります。集計画面には `検索する` ボタンが表示され、ボタンをクリックした時のみ集計されます。
 
 |リロード間隔（秒）
-|指定した間隔で、Cubeのデータを自動的にリロードします。集計画面には、ステータスと最後に集計した日時が表示されます。
+|指定した間隔で、Cubeのデータを自動的にリロードします。集計画面には、ステータスと集計日時が表示されます。
 |===
+
+集計画面に表示されるステータスは、次のいずれかです。
+
+* 未ロード
+* ロード処理中
+* データロード済
+* アンロード処理中
+
+ロード処理中またはアンロード処理中の場合は、処理が完了してから集計結果を確認してください。
 
 NOTE: 実際の運用では、なるべく自動ロードは使わず、アプリケーション側でロードする時間（毎朝5:00など）を決め、バッチ等で事前にロードする運用を推奨します。ロードの詳細は<<../../simplebi/index.adoc#cube, Cubeの管理（GEM）>>を参照してください。
 
@@ -100,4 +109,4 @@ NOTE: 実際の運用では、なるべく自動ロードは使わず、アプ�
 === 権限
 
 Cubeの参照には、Cube定義に対する権限が必要です。
-Aggregation定義の<<mdc_simplebi_aggregation_common_setting, `集計を特権で行う`>>をチェックしない場合は、集計を実行するユーザーに、Cubeの参照権限が必要です。
+<<../aggregation/index.adoc#aggregation_common_setting, MDC Aggregation定義の共通項目>>の`集計を特権で行う`をチェックしない場合は、集計を実行するユーザーに、Cubeの参照権限が必要です。
