@@ -505,29 +505,30 @@ NOTE: 多重度表示モードが複数列展開（MULTI_COL）の列は、セ�
 [[spreadsheet_uploadsetting]]
 === アップロード設定
 
-ファイルアップロード（一括登録・更新・削除）に関する設定を行います。
-機能フラグのアップロード許可を有効にした場合に使用します。
-
-アップロードでは、読み込んだファイルの各行を、追加・更新・削除のいずれとして処理するかを判定します。
-行ごとの処理の指定方法（制御列）については、<<spreadsheet_upload_template,テンプレートの様式>>を参照してください。
-
-設定項目は以下となります。
+機能フラグのアップロード許可を有効にした場合に、ファイルアップロードの動作を設定します。
+利用者の操作は、<<spreadsheet_upload,ファイルアップロード>>を参照してください。
 
 [cols="1,5a", options="header"]
 |===
 |設定項目|設定値
 
 |判定キー
-|アップロード行の追加・更新の判定に使用するプロパティ名を指定します。
-業務キー（コードなど）の指定を推奨します。
-未指定の場合は、oidで判定します。
+|ファイルの行が登録済みのデータかどうかを判定するプロパティを指定します。未指定の場合は、oidで判定します。
+
+「顧客コード」のように、利用者が値を知っていて、データごとに異なるプロパティを推奨します。
+同じ値のデータが複数あると、更新・削除の対象を特定できず、エラーになります。
+
+指定できるのは、多重度が1で、次のいずれかの型のプロパティです。
+
+* String、Integer、Decimal、Float、Boolean、Select、Date、Time、DateTime
+
+NOTE: DateTimeはミリ秒まで一致した場合だけ、同じデータと判定されます。
 
 |最大行数
-|アップロードできる最大データ行数（見出し行を除く）を指定します。
-未指定の場合はサービスの設定値が適用されます。サービスの設定値を超える値を指定した場合も、サービスの設定値に制限されます。
-|===
+|1つのファイルで読み込める最大データ行数（見出し行を除く）を指定します。
 
-NOTE: 読み込んだ行のうち、対象Entityの登録・更新・削除の権限がない行は、権限なしとして保存対象から除外されます。
+NOTE: 未指定の場合や、<<../../../serviceconfig/index.adoc#SpreadSheetService, SpreadSheetService>>の `uploadMaxRows` を超える値を指定した場合は、 `uploadMaxRows` の値が適用されます。
+|===
 
 [[spreadsheet_filteritem]]
 === フィルタ項目
@@ -1006,7 +1007,7 @@ NOTE: 登録処理の種類はRegistrationType（INSERT：新規追加、UPDATE�
 ===== 例1：登録時に更新ユーザーを自動的に設定したい
 
 ユースケース：画面から入力させずに、保存処理を実行したユーザーを更新ユーザーとして自動的に設定します。
-次の `SampleSpreadSheetInterrupter` は、`dataMapping` のタイミングで実行ユーザーのアカウント情報をEntityにセットします。
+次の `SampleSpreadSheetInterceptor` は、`dataMapping` のタイミングで実行ユーザーのアカウント情報をEntityにセットします。
 
 [source,java]
 ----
@@ -1019,13 +1020,13 @@ import java.util.Map;
 import org.iplass.mtp.auth.AuthContext;
 import org.iplass.mtp.command.RequestContext;
 import org.iplass.mtp.entity.Entity;
-import org.iplass.mtp.entity.EntityDefinition;
 import org.iplass.mtp.entity.ValidateError;
+import org.iplass.mtp.entity.definition.EntityDefinition;
 import org.iplass.mtp.view.spreadsheet.SpreadSheetDefinition;
 import org.iplass.mtp.view.spreadsheet.SpreadSheetRegistrationInterceptor;
 import org.iplass.mtp.view.spreadsheet.SpreadSheetRegistrationInterceptor.RegistrationType;
 
-public class SampleSpreadSheetInterrupter implements SpreadSheetRegistrationInterceptor {
+public class SampleSpreadSheetInterceptor implements SpreadSheetRegistrationInterceptor {
 
     @Override
     public void dataMapping(Entity entity, RequestContext request,
@@ -1049,7 +1050,7 @@ public class SampleSpreadSheetInterrupter implements SpreadSheetRegistrationInte
 ===== 例2：特定の条件に該当する行の登録を拒否したい
 
 ユースケース：価格が未入力の行など、特定の条件に該当する行の登録を拒否し、エラーとして差し戻します。
-次の `SampleValidationInterrupter` は、`beforeRegister` で価格が未設定の行をチェックします。
+次の `SampleValidationInterceptor` は、`beforeRegister` で価格が未設定の行をチェックします。
 戻り値のリストにValidateErrorが含まれる場合、該当行の登録処理は中断されます。
 
 [source,java]
@@ -1068,7 +1069,7 @@ import org.iplass.mtp.view.spreadsheet.SpreadSheetDefinition;
 import org.iplass.mtp.view.spreadsheet.SpreadSheetRegistrationInterceptor;
 import org.iplass.mtp.view.spreadsheet.SpreadSheetRegistrationInterceptor.RegistrationType;
 
-public class SampleValidationInterrupter implements SpreadSheetRegistrationInterceptor {
+public class SampleValidationInterceptor implements SpreadSheetRegistrationInterceptor {
 
     @Override
     public List<ValidateError> beforeRegister(Entity entity, RequestContext request,

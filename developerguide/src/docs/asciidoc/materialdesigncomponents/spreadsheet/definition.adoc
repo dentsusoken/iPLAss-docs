@@ -976,7 +976,7 @@ NOTE: 登録処理の種類はRegistrationType（INSERT：新規追加、UPDATE�
 ===== 例1：登録時に更新ユーザーを自動的に設定したい
 
 ユースケース：画面から入力させずに、保存処理を実行したユーザーを更新ユーザーとして自動的に設定します。
-次の `SampleSpreadSheetInterrupter` は、`dataMapping` のタイミングで実行ユーザーのアカウント情報をEntityにセットします。
+次の `SampleSpreadSheetInterceptor` は、`dataMapping` のタイミングで実行ユーザーのアカウント情報をEntityにセットします。
 
 [source, java]
 ----
@@ -995,7 +995,7 @@ import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetDefinition;
 import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetRegistrationInterceptor;
 import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetRegistrationInterceptor.RegistrationType;
 
-public class SampleSpreadSheetInterrupter implements MdcSpreadSheetRegistrationInterceptor {
+public class SampleSpreadSheetInterceptor implements MdcSpreadSheetRegistrationInterceptor {
 
     @Override
     public void dataMapping(Entity entity, RequestContext request,
@@ -1019,7 +1019,7 @@ public class SampleSpreadSheetInterrupter implements MdcSpreadSheetRegistrationI
 ===== 例2：特定の条件に該当する行の登録を拒否したい
 
 ユースケース：価格が未入力の行など、特定の条件に該当する行の登録を拒否し、エラーとして差し戻します。
-次の `SampleValidationInterrupter` は、`beforeRegister` で価格が未設定の行をチェックします。
+次の `SampleValidationInterceptor` は、`beforeRegister` で価格が未設定の行をチェックします。
 戻り値のリストにValidateErrorが含まれる場合、該当行の登録処理は中断されます。
 
 [source, java]
@@ -1038,7 +1038,7 @@ import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetDefinition;
 import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetRegistrationInterceptor;
 import org.iplass.mtp.mdc.view.spreadsheet.definition.MdcSpreadSheetRegistrationInterceptor.RegistrationType;
 
-public class SampleValidationInterrupter implements MdcSpreadSheetRegistrationInterceptor {
+public class SampleValidationInterceptor implements MdcSpreadSheetRegistrationInterceptor {
 
     @Override
     public List<ValidateError> beforeRegister(Entity entity, RequestContext request,
