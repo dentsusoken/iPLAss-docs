@@ -392,10 +392,7 @@ Cube集計では、次の点が異なります。 +
 
 * `Cube Tree` から、フィルター項目としたいアイテムを、フィルター項目の表にドラッグ&ドロップします。フォルダなど、値式を持たないノードは設定できません。
 * `プロパティ定義名` には、Cube Treeのノードの値式が表示されます。
-* 初期表示する条件の値（初期値）は、<<mdc_simplebi_aggregation_defaultfilter, デフォルトフィルタ条件設定スクリプト>>で指定します。
-* 集計画面で、値を入力する際の入力方法は、ノードの<<mdc_simplebi_aggregation_cubetree_editor, プロパティエディタ>>の設定に従います。 `Cube Tree` でプロパティエディタを変更した場合は、同じ値式のフィルター項目にも反映されます。
-* `必須項目` を有効にすると、集計画面で該当項目の条件行が初期状態で表示され、項目名に `必須` と表示されます。
-* `利用可能な比較演算子` を1つ以上選択した場合は、 `必須項目` の有無に関係なく、選択した演算子のみ集計画面で選択できます。選択していない場合は、プロパティの型に応じたすべての演算子を選択できます。
+* Cubeのフィルター設定ダイアログではプロパティエディタを設定できません。集計画面で値を入力する方法は、Cube Treeノードの<<mdc_simplebi_aggregation_cubetree_editor, プロパティエディタ>>で設定します。Cube Treeでプロパティエディタを変更すると、同じ値式のフィルター項目にも反映されます。
 
 image::images/mdc_simplebi_filter_edit_dialog.png[]
 
@@ -573,7 +570,4 @@ One Column Fill Null::
 
 Aggregationはメニューとして登録して表示します。メニューへの登録方法は、<<../aggregation/index.adoc#viewaggregation, MDC Aggregationの表示方法>>を参照してください。
 
-[[mdc_simplebi_aggregation_menu]]
-==== メニューへの登録
 
-メニューへの登録方法は、<<../aggregation/index.adoc#viewaggregation, MDC Aggregationの表示方法>>を参照してください。
