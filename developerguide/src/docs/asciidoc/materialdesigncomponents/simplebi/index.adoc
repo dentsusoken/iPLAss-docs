@@ -23,7 +23,7 @@ NOTE: GEM版の簡易BIについては<<../../simplebi/index.adoc#simplebi, 簡�
 . Cubeのデータを<<mdc_simplebi_cube_load, ロード>>します。メモリへのロードを使用する場合に必要です。
 . <<mdc_simplebi_aggregation_create, Aggregationの作成>>します（集計種別： `Cube` ）。
 . <<mdc_simplebi_aggregation_setting, Aggregation定義を設定>>します（Cube Tree、フィルター項目、表示設定、集計表設定など）。
-. <<mdc_simplebi_aggregation_menu, メニューへの登録>>をします。
+. <<../aggregation/index.adoc#viewaggregation, メニューへの登録>>をします。
 . <<mdc_simplebi_cube_permission, 権限>>を設定します。
 
 利用者の操作方法は、<<mdc_simplebi_operationguide, 操作説明>>を参照してください。
@@ -52,12 +52,15 @@ NOTE: GEM版の簡易BIについては<<../../simplebi/index.adoc#simplebi, 簡�
 |簡易BI（キューブ集計）
 |Aggregation定義（集計種別： `Cube` ）
 
+|グラフや集計表を構成する軸と値
 |集計軸と集計項目
 |集計表設定
 
+|集計前のデータの絞り込み
 |フィルター条件
 |フィルター項目
 
+|集計後のデータの絞り込み
 |絞り込み条件
 |－
 |===
