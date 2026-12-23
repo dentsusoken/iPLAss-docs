@@ -74,8 +74,9 @@ image::images/mdc_simplebi_cubetree.png[]
 |Cube Tree編集ダイアログを表示します。
 
 |ツリーアイテム初期化
-|Cubeの定義を元に、ツリーを初期状態に戻します。 +
-独自に追加したノードやフォルダは削除されるため、実行前に確認してください。
+|Cubeの定義を元に、ツリーを初期状態に戻します。
+
+NOTE: 独自に追加したノードやフォルダは削除されるため、実行前に確認してください。
 |===
 
 [[mdc_simplebi_aggregation_cubetree_dialog]]
@@ -410,9 +411,11 @@ image::images/mdc_simplebi_aggregation_display_tab.png[]
 
 ファイルダウンロード設定は、Simple/Crosstabと共通です。設定内容は<<../aggregation/index.adoc#ag_filedownload, MDC Aggregationのファイルダウンロード設定>>を参照してください。
 
-`ファイルダウンロードを許可` を有効にすると、集計画面に `ダウンロード` ボタンが表示されます。無効にすると、ダウンロードボタンは表示されません。ローデータダイアログの `ダウンロード` も、この設定が有効な場合に表示されます。
+`ファイルダウンロードを許可` を有効にすると、集計画面に `ダウンロード` ボタンが表示されます。無効にすると、ダウンロードボタンは表示されません。ローデータダイアログの `データダウンロード` も、この設定が有効な場合に表示されます。
 
-ファイル形式を `SPECIFY` にすると、利用者はダウンロード時にCSVまたはExcelを選択できます。CSVの文字コードの選択肢は、<<../../../serviceconfig/index.adoc#MdcConfigService, MdcConfigService>> の `csvDownloadCharacterCode` で設定します。
+ファイル形式を `SPECIFY` にすると、利用者はダウンロード時にCSVまたはExcelを選択できます。
+
+NOTE: CSVの文字コードの選択肢は、<<../../../serviceconfig/index.adoc#MdcConfigService, MdcConfigService>> の `csvDownloadCharacterCode` で設定します。
 
 Cube集計のローデータ出力に関するファイル形式・ファイル名Formatは、<<mdc_simplebi_aggregation_rawdata, ローデータ設定>>で個別に設定します。
 
@@ -494,10 +497,6 @@ image::images/mdc_simplebi_aggregation_result_tab.png[]
 
 各項目の内容と、利用者が画面で行う操作は、操作説明の<<mdc_simplebi_ope_displaysettings, 表示方法と表示設定>>を参照してください。
 
-
-
-
-
 [[mdc_simplebi_aggregation_rawdata]]
 ==== ローデータ設定
 
@@ -515,8 +514,9 @@ image::images/mdc_simplebi_aggregation_rawdata_tab.png[]
 
 |重複行を除外
 |重複データを１つにまとめて出力します。 +
-有効にすると、ローデータダイアログの `重複行を除く` が初期状態でチェックされます。 +
-既定値は有効です。ダイアログに `重複行を除く` を表示するかどうかは、<<../../../serviceconfig/index.adoc#CubeService, CubeService>>の `enableDistinctRows` の設定に従います。重複行の判定にはメモリを使用するため、取得する行数が多いほどメモリ使用量が増えます。
+有効にすると、ローデータダイアログの `重複行を除く` が初期状態でチェックされます。
+
+NOTE: ダイアログに `重複行を除く` を表示するかどうかは、<<../../../serviceconfig/index.adoc#CubeService, CubeService>>の `enableDistinctRows` の設定に従います。重複行の判定にはメモリを使用するため、取得する行数が多いほどメモリ使用量が増えます。
 
 |名称で表示
 |ディメンションの値（Reference型、Select型など）を名称で出力するか、コードで出力するかを指定します。
