@@ -505,8 +505,7 @@ NOTE: 多重度表示モードが複数列展開（MULTI_COL）の列は、セ�
 [[spreadsheet_uploadsetting]]
 === アップロード設定
 
-機能フラグのアップロード許可を有効にした場合に、ファイルアップロードの動作を設定します。
-利用者の操作は、<<spreadsheet_upload,ファイルアップロード>>を参照してください。
+機能フラグのアップロード許可を有効にした場合に、<<spreadsheet_upload,ファイルアップロード>>の動作を設定します。
 
 [cols="1,5a", options="header"]
 |===
@@ -518,9 +517,7 @@ NOTE: 多重度表示モードが複数列展開（MULTI_COL）の列は、セ�
 「顧客コード」のように、利用者が値を知っていて、データごとに異なるプロパティを推奨します。
 同じ値のデータが複数あると、更新・削除の対象を特定できず、エラーになります。
 
-指定できるのは、多重度が1で、次のいずれかの型のプロパティです。
-
-* String、Integer、Decimal、Float、Boolean、Select、Date、Time、DateTime
+指定できるのは、多重度が1で、型がString、Integer、Decimal、Float、Boolean、Select、Date、Time、DateTimeのいずれかのプロパティです。
 
 NOTE: DateTimeはミリ秒まで一致した場合だけ、同じデータと判定されます。
 
