@@ -26,7 +26,7 @@ EntityViewや各種アクションを呼び出すためのメニューを管理�
 == <<./treeview/index.adoc#, TreeView>>
 参照プロパティを含めたエンティティの構造をツリー形式で表示できます。
 
-== <<./spreadsheet/index.adoc#, Spreadsheet>>
+== <<./spreadsheet/index.adoc#, [.eeonly]#Spreadsheet#>>
 エンティティをExcelライクなスプレッドシート形式（グリッド）で表示・編集します。
 
 == <<./gemauth/index.adoc#, 権限制御>>
