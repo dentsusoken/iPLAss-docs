@@ -17,9 +17,12 @@ PCモードとモバイルモードの2種類の表示モードをサポート�
 . 集計するデータを限定する場合は、<<mdc_simplebi_ope_filter, フィルター条件>>を追加します。
 . 同じ集計を後でもう一度使う場合は、<<mdc_simplebi_ope_save, 保存>>します。
 
+この手順で設定した画面は、次の<<mdc_simplebi_ope_structure, 画面構成>>のとおりです。
+
 設定を変更すると、自動的に再集計されます。
 `条件が変更されています。検索すると反映されます` と表示された場合は、 `検索する` をクリックしてください。
 
+[[mdc_simplebi_ope_structure]]
 ==== 画面構成（PCモード）
 
 image::images/mdc_simplebi_structure.png[]
@@ -81,8 +84,6 @@ image::images/mdc_simplebi_structure_mobile.png[]
 .アイテム追加ダイアログ
 集計軸やフィルター条件の `追加` ボタンをクリックすると、アイテム追加ダイアログが表示されます。
 アイテムを選択して `確認` をクリックすると、対象の集計軸またはフィルター条件に追加されます。
-
-image::images/mdc_simplebi_item_add_dialog.png[]
 
 * 集計軸に追加できるアイテムの種類は、軸によって異なります。詳細は<<mdc_simplebi_ope_axis, 集計軸と集計項目>>を参照してください。
 * フィルター条件には、アイテムのみ追加できます。
@@ -271,6 +272,8 @@ image::images/mdc_simplebi_chip_menu.png[]
 |ギャップを埋める
 |集計軸のチップに表示されます。集計軸の値にギャップがある場合に、欠けた値を補完して表示します。 +
 例えば、注文が1件もない月がある場合に、その月も軸に表示します。
+
+image::images/mdc_simplebi_fill_gap.png[]
 |===
 
 チップの `×` をクリックすると、集計軸から削除されます。
@@ -392,8 +395,6 @@ NOTE: 日時のアイテムの値は、テナントのタイムゾーンの日�
 
 `絞り込み` ボタンをクリックすると、絞り込み条件を指定するダイアログが表示されます。
 
-image::images/mdc_simplebi_resultfilter_dialog.png[]
-
 ダイアログ上部の `対象項目` には、 `集計軸と集計項目` に指定したアイテムが表示されます。
 項目をクリックすると、 `フィルター条件` のエリアに条件行が追加されます。
 条件行の構成は<<mdc_simplebi_ope_filter, フィルター条件>>と同じです。
@@ -424,9 +425,7 @@ NOTE: 集計結果が10,000行を超えると、10,000行までのデータで�
 
 集計データを行列形式で表示します。
 
-* 単純集計表 +
-image:images/mdc_simplebi_result_simple.png[]
-+
+* 単純集計表
 ** 列ヘッダーをクリックすると、その列を基準に昇順・降順のソートを切り替えられます。ヘッダーは集計が完了した後に操作できます。
 ** `合計を表示する` が有効な場合は、合計行が表示されます。累計関数（累計、カウントの累計）を使用している場合は表示されません。設定の詳細は<<mdc_simplebi_aggregation_graph_common_settings, グラフ共通設定>>を参照してください。
 
@@ -444,28 +443,15 @@ image:images/mdc_simplebi_result_crosstab.png[]
 .グラフ
 `表示方法` で選択したグラフを表示します。
 
-[cols="1a,1a,1a"]
+形をイメージしにくいグラフの表示例は、次のとおりです。
+
+[cols="1a,1a"]
 |===
-|折れ線グラフ +
-image:images/mdc_simplebi_chart_line.png[]
-
-|棒グラフ +
-image:images/mdc_simplebi_chart_bar.png[]
-
-|円グラフ +
-image:images/mdc_simplebi_chart_pie.png[]
-
-|ドーナツグラフ +
-image:images/mdc_simplebi_chart_doughnut.png[]
-
 |ポーラーチャート +
 image:images/mdc_simplebi_chart_polararea.png[]
 
 |バブルチャート +
 image:images/mdc_simplebi_chart_bubble.png[]
-
-|散布図 +
-image:images/mdc_simplebi_chart_scatter.png[]
 
 |レーダーチャート +
 image:images/mdc_simplebi_chart_radar.png[]
@@ -478,8 +464,6 @@ image:images/mdc_simplebi_chart_pyramid.png[]
 .ローデータ
 
 `表示方法` で `ローデータ` を選択した場合は、 `項目` に指定したアイテムの、集計していないデータが表示されます。
-
-image::images/mdc_simplebi_result_rawdata.png[]
 
 ローデータはページ単位で表示され、ページャーで前後のページに移動できます。
 
@@ -497,7 +481,7 @@ image::images/mdc_simplebi_context_menu.png[]
 |ローデータ > 表示
 |選択した集計データの元となったローデータを、<<mdc_simplebi_ope_rawdata_dialog, ダイアログ>>で表示します。
 
-|ローデータ > ダウンロード
+|ローデータ > データダウンロード
 |選択した集計データの元となったローデータを、ファイルとしてダウンロードします。
 
 |ローデータ > リストに保存
@@ -866,6 +850,8 @@ NOTE: `Y軸2` の `グラフタイプ` を指定した場合、`積み上げ` �
 
 折れ線グラフまたは棒グラフで `Y軸2` に集計項目を設定した場合、第2軸の設定が利用できます。
 例えば、金額を `Y軸1` の棒グラフ、数量を `Y軸2` の折れ線グラフにすると、単位の異なる2つの値を1つのグラフで確認できます。
+
+image::images/mdc_simplebi_secondary_axis.png[]
 
 [cols="1,4a", options="header"]
 |===

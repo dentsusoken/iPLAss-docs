@@ -64,8 +64,6 @@ Cube定義名を変更した場合に初期化される設定（Cube Tree、Cust
 画面右側の `Cube Tree` に、集計画面の `アイテム` として表示するツリーを設定します。
 Aggregation定義を新規作成すると、Cube定義のアイテムを元に、既定のツリーが作成されます。
 
-image::images/mdc_simplebi_cubetree.png[]
-
 `Cube Tree` セクションの右上には、以下のボタンが表示されます。
 
 [cols="1,4a", options="header"]
@@ -309,8 +307,6 @@ NOTE: Date（日付）、Integer、Decimal、Floatなどのエディタには、
 
 `Cube Items` は、Cube定義に登録されているアイテムの一覧です。
 
-image::images/mdc_simplebi_cubeitems.png[]
-
 * `ローデータ設定` タブを選択している間、 `Cube Tree` の代わりに表示されます。
 * 内容は編集できません。変更する場合は、Cube定義を変更してください。
 * アイテムをドラッグして、<<mdc_simplebi_aggregation_rawdata, ローデータ設定>>タブの `ローデータ項目` に追加できます。
@@ -475,8 +471,6 @@ image::images/mdc_simplebi_aggregation_result_tab.png[]
 
 `ローデータ設定` タブでは、ローデータの表示や出力に関する設定を行います。
 このタブを選択している間は、画面右側に `Cube Tree` の代わりに<<mdc_simplebi_aggregation_cubeitems, Cube Items>>が表示されます。
-
-image::images/mdc_simplebi_aggregation_rawdata_tab.png[]
 
 [cols="1,4a", options="header"]
 |===
