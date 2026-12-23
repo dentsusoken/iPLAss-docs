@@ -253,7 +253,8 @@ image::images/mdc_aggregation_download_tab.png[]
 
 CSV:: CSVファイルを利用します。
 EXCEL:: EXCELファイルを利用します。
-SPECIFY:: CSVファイルかEXCELファイルのどちらを利用するかを画面で選択します。
+SPECIFY:: CSVファイルかEXCELファイルのどちらを利用するかを画面で選択します。 +
+ファイル形式を `SPECIFY` にすると、利用者はダウンロード時にCSVまたはExcelを選択できます。CSVの文字コードの選択肢は、<<../../../serviceconfig/index.adoc#MdcConfigService, MdcConfigService>> の `csvDownloadCharacterCode` で設定します。
 
 未指定の場合は、<<../../../serviceconfig/index.adoc#MdcConfigService, MdcConfigService>> の `aggregationFileSupportType` に従います。
 

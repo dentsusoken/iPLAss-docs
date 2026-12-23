@@ -381,10 +381,6 @@ image::images/mdc_simplebi_aggregation_display_tab.png[]
 
 `ファイルダウンロードを許可` を有効にすると、集計画面の `ダウンロード` ボタンと、ローデータダイアログの `データダウンロード` ボタンが表示されます。
 
-ファイル形式を `SPECIFY` にすると、利用者はダウンロード時にCSVまたはExcelを選択できます。
-
-NOTE: CSVの文字コードの選択肢は、<<../../../serviceconfig/index.adoc#MdcConfigService, MdcConfigService>> の `csvDownloadCharacterCode` で設定します。
-
 Cube集計のローデータ出力に関するファイル形式・ファイル名Formatは、<<mdc_simplebi_aggregation_rawdata, ローデータ設定>>で個別に設定します。
 
 [[mdc_simplebi_aggregation_aggregate]]
@@ -527,6 +523,7 @@ One Column Fill Null::
 [[mdc_simplebi_aggregation_view]]
 === 表示方法
 
-Aggregationはメニューとして登録して表示します。メニューへの登録方法は、<<../aggregation/index.adoc#viewaggregation, MDC Aggregationの表示方法>>を参照してください。
+[[mdc_simplebi_aggregation_menu]]
+==== メニューへの登録
 
-
+Aggregationを集計画面に表示するには、メニューにActionMenuItemを登録します。設定方法は、<<../aggregation/index.adoc#viewaggregation, MDC Aggregationの表示方法>>を参照してください。
