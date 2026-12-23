@@ -32,23 +32,25 @@ Aggregation定義の編集画面は、以下のエリアで構成されます。
 
 image::images/mdc_simplebi_aggregation_edit_structure.png[]
 
-.A.共通項目
-集計種別、Cube定義名、保存リストの利用、特権集計の設定です。
+[cols="1,3a", options="header"]
+|===
+|エリア|説明
 
-.B.フィルター項目
-集計画面で利用するフィルター項目を設定します。
-`Cube Tree` のアイテムをドラッグ&ドロップして追加し、フィルター項目ごとに、表示名、必須指定、利用可能な比較演算子を設定します。
+|A. <<mdc_simplebi_aggregation_common_setting, 共通項目>>
+|集計種別、Cube定義名、保存リストの利用、特権集計を設定します。
 
-.C.デフォルトフィルタ条件設定スクリプト
-集計画面を初期表示した際に、フィルター条件へ初期値として設定する条件を、GroovyScriptで指定します。
-フィルター項目と組み合わせて利用します。
+|B. <<mdc_simplebi_aggregation_filter, フィルター項目>>
+|集計画面で利用するフィルター項目を設定します。
 
-.D.設定タブ
-`表示設定` 、 `ファイルダウンロード設定` 、 `集計表設定` 、 `集計結果設定` 、 `ローデータ設定` の各タブで、集計画面の動作を設定します。
+|C. <<mdc_simplebi_aggregation_defaultfilter, デフォルトフィルタ条件設定スクリプト>>
+|フィルター条件の初期値を、GroovyScriptで指定します。
 
-.E.Cube Tree、 Cube Items、 Custom Measure / Function
-画面右側に表示されます。集計画面の `アイテム` と `独自の集計関数` に表示する内容を設定します。 +
-`ローデータ設定` タブを選択している場合は、 `Cube Tree` の代わりにCubeの全アイテム（ `Cube Items` ）が表示されます。
+|D. 設定タブ
+|<<mdc_simplebi_aggregation_displaysetting, 表示設定>>、<<mdc_simplebi_aggregation_filedownload, ファイルダウンロード設定>>、<<mdc_simplebi_aggregation_aggregate, 集計表設定>>、<<mdc_simplebi_aggregation_result, 集計結果設定>>、<<mdc_simplebi_aggregation_rawdata, ローデータ設定>>の各タブで、集計画面の動作を設定します。
+
+|E. <<mdc_simplebi_aggregation_cubetree, Cube Tree>>、<<mdc_simplebi_aggregation_cubeitems, Cube Items>>、<<mdc_simplebi_aggregation_custommeasure, Custom Measure / Function>>
+|集計画面の `アイテム` と `独自の集計関数` に表示する内容を設定します。
+|===
 
 [[mdc_simplebi_aggregation_common_setting]]
 ==== 共通項目
@@ -103,8 +105,7 @@ image::images/mdc_simplebi_cubetree_edit_dialog.png[]
 ノードの編集ダイアログが表示されるので、内容を設定します。名前には、重複しない値（ `customItem0` など）が初期値として設定されます。また、プロパティエディタは文字列エディタが初期値として設定されます。
 
 |ノードを編集
-|選択したノードの編集ダイアログを表示します。ツリーのノードをダブルクリックしても編集できます。 +
-値式を持つノードの場合は、<<mdc_simplebi_aggregation_cubetree_node, ノードの編集>>ダイアログが、フォルダの場合は、<<mdc_simplebi_aggregation_cubetree_folder_create, フォルダの編集>>ダイアログが表示されます。
+|<<mdc_simplebi_aggregation_cubetree_node, ノードの編集>>ダイアログ、または<<mdc_simplebi_aggregation_cubetree_folder_create, フォルダの編集>>ダイアログを表示します。ツリーのノードをダブルクリックしても編集できます。
 
 |ノードを削除
 |選択したノードを削除します。確認のメッセージが表示されます。フォルダ、または子ノードを持つノードを削除した場合は、配下のノードも合わせて削除されます。 +
@@ -112,12 +113,10 @@ image::images/mdc_simplebi_cubetree_edit_dialog.png[]
 
 |フォルダ追加
 |選択したノードの子として、フォルダを追加します。 +
-フォルダの編集ダイアログが表示されるので、名前と表示ラベルを設定します。 +
-詳細は<<mdc_simplebi_aggregation_cubetree_folder_create, フォルダの編集>>を参照してください。
+フォルダの編集ダイアログが表示されるので、内容を設定します。
 
 |フォルダ化
-|選択したアイテムをフォルダ化します。 +
-詳細は<<mdc_simplebi_aggregation_cubetree_folder, フォルダとフォルダ化>>を参照してください。
+|選択したアイテムを<<mdc_simplebi_aggregation_cubetree_folder, フォルダ化>>します。
 |===
 
 [[mdc_simplebi_aggregation_cubetree_node]]
@@ -140,16 +139,8 @@ image::images/mdc_simplebi_cubetree_node_dialog.png[]
 |値式
 |対象アイテムの名前（値式）を指定します。ツリー内で、他のノードの値式と重複することはできません。
 
-|フォーマッタ
-|集計表に表示する際の数値のフォーマッタを指定します。 +
-未指定、整数、小数の中から選択します。
-
-|配置
-|集計表に表示する際の数値の配置を指定します。 +
-未指定、左寄せ、中央寄せ、右寄せの中から選択します。
-
-|列幅
-|集計表に表示する際の列の幅を指定します。
+|フォーマッタ / 配置 / 列幅
+|集計表に表示する際の、数値の表示形式、配置、列の幅を指定します。
 
 |プロパティエディタ
 |集計画面のフィルター条件で、このアイテムの値を入力する際の入力方法を設定します。 +
@@ -268,11 +259,8 @@ image::images/mdc_simplebi_cubetree_editor_string.png[]
 |===
 |設定項目|設定値
 
-|trueの表示ラベル
-|真の値の表示ラベルを指定します。言語ごとの表示名を設定できます。
-
-|falseの表示ラベル
-|偽の値の表示ラベルを指定します。言語ごとの表示名を設定できます。
+|trueの表示ラベル / falseの表示ラベル
+|真、偽の値の表示ラベルを指定します。言語ごとの表示名を設定できます。
 |===
 
 *Timestamp（日時）、Time（時刻）エディタ*
@@ -301,24 +289,17 @@ image::images/mdc_simplebi_cubetree_editor_reference.png[]
 |表示タイプ
 |`リンク` または `プルダウン` を選択します。
 
-|リストのフィルタ条件
-|参照するEntityのデータを選択肢にする際の、絞り込み条件を指定します。EQLのWhere句のみ記述します。Whereは不要です。 +
-表示タイプが `プルダウン` の場合に利用されます。
+|リストのフィルタ条件（プルダウンのみ）
+|選択肢にするデータの絞り込み条件を、EQLのWhere句の形式で指定します。 `where` の記述は不要です。
 
-|ソート種別
-|選択肢の並び順を `昇順` または `降順` で指定します。 +
-表示タイプが `プルダウン` の場合に利用されます。
-
-|ソートアイテム
-|選択肢の並び順の基準とするアイテム（参照先Entityのプロパティ）を選択します。 +
-表示タイプが `プルダウン` の場合に利用されます。
+|ソートアイテム / ソート種別（プルダウンのみ）
+|選択肢の並び順の基準とする、参照先Entityのプロパティと、 `昇順` または `降順` を指定します。
 
 |表示ラベルアイテム
 |参照データの表示名として扱う、参照先Entityのプロパティを選択します。未指定の場合は、 `name` が利用されます。
 
-|ビュー名
-|参照データを選択、表示する際に使用する、参照先Entityのビュー名を指定します。 +
-表示タイプが `リンク` の場合に利用されます。
+|ビュー名（リンクのみ）
+|参照データを選択、表示する際に使用する、参照先Entityのビュー名を指定します。
 |===
 
 NOTE: Date（日付）、Integer、Decimal、Floatなどのエディタには、設定項目はありません。また、Expression（式）エディタの場合は、式の結果タイプ（ `BOOLEAN` 、 `DATE` 、 `DATETIME` 、 `DECIMAL` 、 `FLOAT` 、 `INTEGER` 、 `SELECT` 、 `STRING` 、 `TIME` ）を選択し、結果タイプに応じた設定項目を設定します。
@@ -337,9 +318,8 @@ image::images/mdc_simplebi_cubeitems.png[]
 [[mdc_simplebi_aggregation_custommeasure]]
 ==== Custom Measure / Function
 
-`Custom Measure / Function` セクションの `+` をクリックすると、管理者が定義する独自の集計項目や関数を追加できます。
-既存のCubeアイテムを関数と組み合わせて、独自の集計項目を作成します。
-作成した集計項目は、集計画面の `独自の集計関数` に表示されます。
+`Custom Measure / Function` セクションの `+` をクリックすると、Cubeアイテムと関数を組み合わせた独自の集計項目や関数を追加できます。
+追加した内容は、集計画面の `独自の集計関数` に表示されます。
 
 image::images/mdc_simplebi_custom_measure_dialog.png[]
 
@@ -355,17 +335,9 @@ image::images/mdc_simplebi_custom_measure_dialog.png[]
 式内にアイテム名ではなく置換用文字列 `${1}` を指定すると、独自の関数を作成できます。この関数は、集計画面の集計項目チップの `関数` から選択できます。 +
 詳細は、ダイアログ下部に表示されるヘルプを参照してください。
 
-|フォーマッタ
-|集計表に表示する際の数値のフォーマッタを指定します。未指定、整数、小数の中から選択します。
-
-|配置
-|集計表に表示する際の数値の配置を指定します。未指定、左寄せ、中央寄せ、右寄せの中から選択します。
-
-|列幅
-|集計表に表示する際の列の幅を指定します。
+|フォーマッタ / 配置 / 列幅
+|集計表に表示する際の、数値の表示形式、配置、列の幅を指定します。
 |===
-
-Custom Measure / Functionの各項目の動作は、次のとおりです。 +
 
 * 作成した集計項目は、<<mdc_simplebi_aggregation_aggregate, 集計表設定>>タブの集計項目にドラッグ&ドロップして利用できます。
 * 登録済みのCustom Measure / Functionは、行をダブルクリックすると編集できます。
@@ -411,7 +383,7 @@ image::images/mdc_simplebi_aggregation_display_tab.png[]
 
 ファイルダウンロード設定は、Simple/Crosstabと共通です。設定内容は<<../aggregation/index.adoc#ag_filedownload, MDC Aggregationのファイルダウンロード設定>>を参照してください。
 
-`ファイルダウンロードを許可` を有効にすると、集計画面に `ダウンロード` ボタンが表示されます。無効にすると、ダウンロードボタンは表示されません。ローデータダイアログの `データダウンロード` も、この設定が有効な場合に表示されます。
+`ファイルダウンロードを許可` を有効にすると、集計画面の `ダウンロード` ボタンと、ローデータダイアログの `データダウンロード` ボタンが表示されます。
 
 ファイル形式を `SPECIFY` にすると、利用者はダウンロード時にCSVまたはExcelを選択できます。
 
@@ -457,13 +429,12 @@ toIn(Collection/Array):: 引数をinの文字列表現に変換します。例�
 addYear / addMonth / addWeek / addDay / addHour / addMinute / addSecond / addMillisecond(Date, int):: 指定量を加減算した `java.util.Date` を取得します。
 
 |表示タイプ
-|集計画面を表示した際の、初期の表示方法を選択します。必須項目です。デフォルトは `クロス集計` です。 +
-ローデータ、単純集計、クロス集計、折れ線グラフ、棒グラフ、円グラフ、ポーラーチャート、ドーナツグラフ、バブルチャート、散布図、ピラミッド、レーダーチャートが選択できます。 +
+|集計画面を表示した際の、初期の<<mdc_simplebi_ope_displaysettings, 表示方法>>を選択します。必須項目です。デフォルトは `クロス集計` です。 +
 `ローデータ` は、<<mdc_simplebi_aggregation_rawdata, ローデータ設定>>の `ローデータの出力を許可する` が有効な場合に、画面で選択できます。 +
 表示タイプを選択すると、表示タイプごとの集計軸の設定項目が切り替わります。
 |===
 
-表示タイプごとの集計軸、集計項目、設定可能な項目は、操作説明の<<mdc_simplebi_ope_axis, 集計軸と集計項目>>に記載しています。ここでは、表示タイプの初期値を設定します。
+表示タイプごとの集計軸、集計項目、設定可能な項目は、操作説明の<<mdc_simplebi_ope_axis, 集計軸と集計項目>>を参照してください。
 
 .アイテムチップの設定
 
