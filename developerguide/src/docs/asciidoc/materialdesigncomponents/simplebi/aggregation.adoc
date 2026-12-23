@@ -440,7 +440,7 @@ addYear / addMonth / addWeek / addDay / addHour / addMinute / addSecond / addMil
 
 |ギャップを埋める
 |ディメンションの値に欠落がある場合に、<<mdc_simplebi_cube_item, Cube Itemの設定>>に基づいて値を補完します。 +
-例えば、「1,3,5」というディメンション値があった場合、「1,2,3,4,5」というように補完します。
+例えば「1,3,5」というディメンション値があった場合「1,2,3,4,5」というように補完します。
 
 NOTE: 補完後の値の数が、<<../../../serviceconfig/index.adoc#CubeService, CubeService>>の `gapFillLimit` を超える場合は、補完されません。
 
