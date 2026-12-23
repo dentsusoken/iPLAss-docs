@@ -495,7 +495,7 @@ addYear / addMonth / addWeek / addDay / addHour / addMinute / addSecond / addMil
 
 image::images/mdc_simplebi_aggregation_result_tab.png[]
 
-各項目の内容と、利用者が画面で行う操作は、操作説明の<<mdc_simplebi_ope_displaysettings, 表示方法と表示設定>>を参照してください。
+各項目の内容と、利用者が画面で行う操作は、操作説明の<<mdc_simplebi_ope_display_items, 表示設定の項目一覧>>を参照してください。
 
 [[mdc_simplebi_aggregation_rawdata]]
 ==== ローデータ設定
